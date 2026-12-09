@@ -1,6 +1,6 @@
 {
-  "name": "Estado de Cuenta Chivi",
-  "short_name": "Estado de Cuenta",
+  "name": "Estados de Cuenta",
+  "short_name": "Estados de Cuenta",
   "description": "Estado de cuenta de clientes y proveedores a partir del extracto de HIOFFICE.",
   "lang": "es-UY",
   "start_url": "./",
