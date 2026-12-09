@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261127143029">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209175014">
 </head><body>
 <title>Estado de Cuenta Chivi</title>
 <meta name="theme-color" content="#2E43A3">
@@ -675,7 +675,7 @@ const plural = (n, a, b) => `${int(n)} ${n === 1 ? a : b}`;
 const tip = t => `<button type="button" class="tip" aria-label="Ayuda" data-tip="${esc(t)}">?</button>`;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const TIPS = {
-  pEstados: 'Qué documentos mostrar. Sin pago: ninguna fila Cobro/Pago menciona ese Nº de factura. Pago parcial: se pagó una parte. NC sin aplicar: nota de crédito que todavía no se descontó ni de la factura con su mismo Nº ni en ningún pago. Pagado de más: los pagos superan el importe. Revisar: las filas Cobro/Pago de ese documento van en el sentido contrario (suben la deuda en vez de bajarla). Cobrado sin N/S: tiene su cobro, pero sin N/S, así que no forma parte de un pago consolidado. Sin Nº de factura: no se puede cruzar con los pagos.',
+  pEstados: 'Qué documentos mostrar. Sin pago: ninguna fila Cobro/Pago menciona ese Nº de factura. Pago parcial: se pagó una parte. NC sin aplicar: nota de crédito que todavía no se descontó ni de la factura con su mismo Nº ni en ningún pago. Pagado de más: los pagos superan el importe. Revisar: las filas Cobro/Pago de ese documento van en el sentido contrario (suben la deuda en vez de bajarla). Cobrado sin N/S: ya está pagado (pendiente 0), pero el cobro no tiene N/S, así que no forma parte de un pago consolidado; arranca oculto. Sin Nº de factura: no se puede cruzar con los pagos.',
   pImporte: 'Importe del documento: lo facturado (en negativo si es nota de crédito).',
   pPagado: 'Lo que suman las filas Cobro/Pago que mencionan este Nº de factura (del mismo proveedor o cliente y almacén). Si hay una nota de crédito con el mismo Nº, primero se descuenta de la factura.',
   pPend: 'Lo que falta pagar: Importe − Pagado. En notas de crédito, lo que falta descontar (en negativo).',
@@ -2025,12 +2025,13 @@ function syncControls() {
   renderDDLabels();
 }
 function setQuery(v) { F.q = v; F.qn = normS(v); F.qc = F.qn.replace(/[\s\/]/g, ''); F.isRef = /^[a-z]{1,6}\s*\/?\s*\d+$/.test(norm(v)); }
-// Cobros sin N/S (y «Cobrado sin N/S» en Pendientes): con clientes arrancan tildados (se ven), con proveedores destildados. No se recuerda entre aperturas.
+// Cobros sin N/S: con clientes arrancan tildados (se ven), con proveedores destildados. No se recuerda entre aperturas.
+// En Pendientes, «Cobrado sin N/S» arranca siempre apagado: esos documentos ya están pagados (Pendiente 0).
 const sueltoOff = () => S.dir === 'prov';
 function resetFilters(full) {
   Object.assign(F, { q: '', qn: '', qc: '', isRef: false, prov: '', desde: '', hasta: '', multi: false, nc: false, mezcla: false });
   F.offCats = new Set(sueltoOff() ? ['suelto'] : []); F.offTipos = new Set(); F.offMedios = new Set(); F.offAlms = new Set(); F.emp = true; F.onlyEmp = false;
-  if (full) { populate(); S.pendOff[sueltoOff() ? 'add' : 'delete']('sinns'); } // «Cobrado sin N/S» en Pendientes: igual que «Cobro sin N/S»
+  if (full) { populate(); S.pendOff.add('sinns'); } // Pendientes muestra por defecto solo lo que se debe
   syncControls();
 }
 
