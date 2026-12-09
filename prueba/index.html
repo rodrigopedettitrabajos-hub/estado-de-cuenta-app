@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209175014">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209180748">
 </head><body>
 <title>Estado de Cuenta Chivi</title>
 <meta name="theme-color" content="#2E43A3">
@@ -77,10 +77,10 @@ h1{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(26px
 .alert b{color:var(--fail)}
 
 /* Resumen */
-.summary{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.kpi{background:var(--surface);padding:15px 18px 16px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.kpi{background:var(--surface);padding:15px 16px 16px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .kpi-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.kpi-value{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-value{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,1.55vw,24px);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi-value.neg{color:var(--haber)}
 .kpi-sub{font-size:12.5px;color:var(--muted)}
 .kpi-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -470,9 +470,11 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
 .hint-x:hover{background:var(--sunken-2);color:var(--ink)}
 #rulesModal .rules-body{margin:0;display:flex;flex-direction:column;gap:12px}
 #rulesModal .modal-box{max-height:calc(100vh - 32px);overflow:auto}
-@media (max-width:900px){.summary{grid-template-columns:1fr 1fr}}
+@media (max-width:1150px){.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.summary .kpi:last-child{grid-column:span 2}}
+@media (max-width:900px){.summary{grid-template-columns:1fr 1fr}.summary .kpi:last-child{grid-column:span 2}}
 @media (max-width:520px){
   .summary{grid-template-columns:1fr}
+  .summary .kpi:last-child{grid-column:auto}
   .file-chip{align-items:flex-start;text-align:left}
   #prov{max-width:100%}
   .field:not(.grow):not(.inline){flex:1 1 140px}
@@ -699,6 +701,7 @@ const TIPS = {
   kSaldo: 'Debe menos Haber de las líneas que estás viendo. Negativo = se le debe a los proveedores. Sin filtros coincide con el saldo final del extracto.',
   kFact: 'Haber de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Debe.',
   kPag: 'Debe − Haber de las líneas de pago: lo pagado, descontando las notas de crédito aplicadas dentro de cada pago.',
+  kPend: 'Lo que todavía falta pagar de los documentos que se ven (lo mismo que la pestaña «Pendientes sin pagar», con sus botones de Mostrar). Respeta el proveedor o cliente, período y almacén elegidos. Tocá «Ver detalle» para ir a esa pestaña.',
   kCons: 'Cuántas filas Cobro/Pago tenía el extracto y en cuántas líneas de pago quedaron. «Cuadra» indica que pasaron todos los controles de la pestaña Verificación.',
   cats: 'Tipos de línea del estado de cuenta. Tocá un chip para ocultarlo; tocalo de nuevo para volver a incluirlo.',
   tipos: 'Tipo de documento del extracto. Un pago se muestra si alguna de sus facturas es del tipo elegido.',
@@ -1798,11 +1801,13 @@ function renderSummary() {
   const pg = list.filter(L => L.cat === 'pago' || L.cat === 'suelto');
   const pagado = netp(sum(pg, 'debe'), sum(pg, 'haber')), pgRows = pg.reduce((a, L) => a + L.rows.length, 0);
   const totalLines = S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length;
+  const pl = S.pend.filter(pendMatch), pend = pl.reduce((a, mv) => a + mv.pend.pend, 0);
   const hidS = F.offCats.has('suelto') ? S.lines.filter(L => L.cat === 'suelto' && lineMatch(L, true)) : [];
   $('#summary').innerHTML = `
     <div class="kpi"><span class="kpi-label lbl">Saldo ${fil ? 'de la selección' : 'final'}${tip(TIPS.kSaldo)}</span><span class="kpi-value ${saldo < 0 ? 'neg' : ''}">${moneyS(saldo)}</span><span class="kpi-sub">Debe ${money(D)} − Haber ${money(H)}</span>${hidS.length ? `<span class="kpi-note">No incluye ${plural(hidS.length, 'cobro sin N/S', 'cobros sin N/S')} (neto ${money(netp(sum(hidS, 'debe'), sum(hidS, 'haber')))})</span>` : ''}</div>
     <div class="kpi"><span class="kpi-label lbl">Facturado${tip(TIPS.kFact)}</span><span class="kpi-value">${moneyS(fact)}</span><span class="kpi-sub">${plural(docs.length, 'documento', 'documentos')}${nc ? ` · NC ${money(nc)}` : ''}</span></div>
     <div class="kpi"><span class="kpi-label lbl">${DT().kPagLabel}${tip(TIPS.kPag)}</span><span class="kpi-value">${moneyS(pagado)}</span><span class="kpi-sub">${plural(pg.length, 'pago', 'pagos')} · ${plural(pgRows, 'fila', 'filas')} del extracto</span></div>
+    <div class="kpi"><span class="kpi-label lbl">Pendiente sin pagar${tip(TIPS.kPend)}</span><span class="kpi-value">${moneyS(pend)}</span><span class="kpi-sub">${plural(pl.length, 'documento', 'documentos')}${S.tab !== 'pend' ? ' · <button type="button" class="linkbtn" data-tab-go="pend">Ver detalle →</button>' : ''}</span></div>
     <div class="kpi"><span class="kpi-label lbl">Consolidación${tip(TIPS.kCons)}</span><div class="kpi-flow"><span class="kpi-value">${int(C.nCobros)} → ${int(totalLines)}</span><span class="status ${C.allOk ? 'ok' : 'fail'}">${C.allOk ? 'Cuadra' : 'Revisar'}</span></div><span class="kpi-sub">filas Cobro/Pago → líneas de pago · ${int(C.okGroups)}/${int(C.nPagos)} verificados</span></div>`;
 }
 
@@ -2642,6 +2647,7 @@ $('#provClear').addEventListener('click', () => { chooseProv(''); $('#prov').foc
 $('#byRut').addEventListener('change', e => { S.byRut = e.target.checked; S.open.clear(); F.prov = ''; build(); populate(); syncControls(); render(); });
 $('#dirSel').addEventListener('change', e => { S.forceDir = e.target.value; S.open.clear(); build(); resetFilters(true); render(); });
 $('#groupBy').addEventListener('change', e => { F.groupBy = e.target.value; render(); });
+$('#summary').addEventListener('click', e => { const b = e.target.closest('[data-tab-go]'); if (b) setTab(b.dataset.tabGo, true); });
 $('#clear').addEventListener('click', () => { resetFilters(false); S.colSort = {}; render(); });
 $('#toggleAll').addEventListener('click', () => {
   const anyOpen = $$('[data-sec]').some(x => x.getAttribute('aria-expanded') === 'true');
