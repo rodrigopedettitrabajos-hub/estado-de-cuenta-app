@@ -1,6 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209181126">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209181927">
 </head><body>
-<title>Estado de Cuenta Chivi</title>
+<title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -788,7 +788,7 @@ function applyDirTexts() {
   for (const k of ['debe', 'haber', 'saldo', 'kSaldo', 'kFact', 'kPag', 'pNeto', 'mImporte']) TIPS[k] = d[k];
   $('#guide1').textContent = d.guide1; $('#guide3').textContent = d.guide3;
   const dn = S.dir === 'cli' ? 'Clientes' : 'Proveedores';
-  $('#titleDir').textContent = ' - ' + dn; document.title = `Estado de Cuenta Chivi - ${dn}`;
+  $('#titleDir').textContent = ' - ' + dn; document.title = `Estados de Cuenta - ${dn}`;
 }
 const HINTS = {
   pend: () => `Documentos que <b>no quedaron pagados</b>: se cruza cada factura con las filas Cobro/Pago que tienen su mismo <b>Nº de factura</b> (mismo proveedor o cliente y almacén). <b>Pendiente</b> es lo que falta pagar. Elegí arriba qué estados ver; los filtros generales también se aplican. Los días se cuentan hasta el ${isoDisp(S.isoMax)}, la última fecha del extracto.${pendGrouped() ? ' Sin un proveedor o cliente elegido se ve <b>uno por renglón con su deuda total</b>: tocalo para ver sus documentos (o usá «Expandir todo»). Si buscás algo, se muestran los documentos directamente.' : ''}`,
@@ -2269,7 +2269,7 @@ function PDFDoc(orient) {
       objs[pagesId - 1] = `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
       const cat = add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
       const d = new Date(), z = v => String(v).padStart(2, '0');
-      const info = add(`<< /Title ${pstr(title)} /Producer (Estado de Cuenta Chivi) /CreationDate (D:${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}) >>`);
+      const info = add(`<< /Title ${pstr(title)} /Producer (Estados de Cuenta) /CreationDate (D:${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}) >>`);
       let out = '%PDF-1.4\n%' + String.fromCharCode(0xE2, 0xE3, 0xCF, 0xD3) + '\n';
       const offs = [];
       objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
