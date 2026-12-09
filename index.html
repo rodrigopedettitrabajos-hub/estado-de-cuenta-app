@@ -1,6 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209183119">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209185942">
 </head><body>
-<title>Estados de Cuenta V0.33</title>
+<title>Estados de Cuenta V0.34</title>
 <meta name="theme-color" content="#2E43A3">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +78,7 @@ h1{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(26px
 
 /* Resumen */
 .summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.kpi{background:var(--surface);padding:15px 16px 16px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kpi{background:var(--surface);padding:15px 16px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .kpi-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kpi-value{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,1.55vw,24px);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi-value.neg{color:var(--haber)}
@@ -262,6 +262,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:12.5px;background:var(-
 /* Cliente empleado, nota de saldo, modo oscuro */
 .tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:1px 5px;border-radius:4px;background:var(--warn-soft);color:var(--warn);vertical-align:1px;font-family:var(--font-body)}
 .kpi-note{font-size:12px;color:var(--warn);margin-top:2px}
+.kpi-note.mez{color:var(--fail);font-weight:600}
 .prov-field{flex:0 1 520px}
 .prov-field>.lbl{display:flex;flex-wrap:wrap;row-gap:4px;width:100%}
 .prov-field #prov{width:100%;max-width:none}
@@ -500,7 +501,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
   <header class="top">
     <div class="title-block">
       <p class="eyebrow" id="entity">Extracto de tesorería</p>
-      <h1>Estado de cuenta<span id="titleDir"></span> <button type="button" class="ver" id="verBtn" title="Ver novedades de esta versión">V0.33</button></h1>
+      <h1>Estado de cuenta<span id="titleDir"></span> <button type="button" class="ver" id="verBtn" title="Ver novedades de esta versión">V0.34</button></h1>
       <p class="meta" id="meta"></p>
     </div>
     <div class="file-block">
@@ -667,7 +668,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
 </div>
 <div class="modal" id="newsModal" hidden>
   <div class="modal-box news" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
-    <span class="modal-title" id="newsTitle">Estados de Cuenta · V0.33</span>
+    <span class="modal-title" id="newsTitle">Estados de Cuenta · V0.34</span>
     <div class="news-body">
       <h3>Qué es</h3>
       <p>Una página que arma el estado de cuenta de proveedores o clientes a partir del CSV del extracto de tesorería. Se abre con doble clic en cualquier navegador, no necesita instalación y el archivo no se envía a ningún lado.</p>
@@ -678,7 +679,16 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
         <li>Revisá la pestaña Verificación: si todo está en verde, los importes cuadran con el extracto.</li>
         <li>Exportá con Copiar, CSV, Excel o PDF. Respetan los filtros y columnas elegidos.</li>
       </ol>
-      <p class="sub">Para seguir el proyecto: guardá cada versión como un archivo aparte (V0.33, V1.0…) y sumá sus cambios acá y en el LEEME.</p>
+      <p class="sub">Para seguir el proyecto: guardá cada versión como un archivo aparte (V0.34, V1.0…) y sumá sus cambios acá y en el LEEME.</p>
+      <h3>V0.34 <span class="sub">· diciembre 2026</span></h3>
+      <h4>Tabla</h4>
+      <ul>
+        <li>Si hay cobros cuyo S/N también tiene filas de otro cliente (o proveedor), el cuadro Consolidación del resumen lo avisa en rojo (por ejemplo «1 cobro con otro cliente») con un «Ver →» que abre esa pestaña.</li>
+      </ul>
+      <h4>Comodidad</h4>
+      <ul>
+        <li>Los datos de los cuadros del resumen quedan centrados de arriba a abajo, así no queda espacio vacío cuando uno es más alto.</li>
+      </ul>
       <h3>V0.33 <span class="sub">· diciembre 2026</span></h3>
       <h4>Comodidad</h4>
       <ul>
@@ -988,6 +998,7 @@ const TIPS = {
   kFact: 'Haber de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Debe.',
   kPag: 'Debe − Haber de las líneas de pago: lo pagado, descontando las notas de crédito aplicadas dentro de cada pago.',
   kPend: 'Lo que todavía falta pagar de los documentos que se ven (lo mismo que la pestaña «Pendientes sin pagar», con sus botones de Mostrar). Respeta el proveedor o cliente, período y almacén elegidos. Tocá «Ver detalle» para ir a esa pestaña.',
+  kMez: 'Cobros o pagos cuyo S/N también tiene filas de otro proveedor o cliente (suele ser un error al cargarlo en HIOFFICE). Respeta los filtros elegidos. «Ver» abre la pestaña con esos cobros.',
   kCons: 'Cuántas filas Cobro/Pago tenía el extracto y en cuántas líneas de pago quedaron. «Cuadra» indica que pasaron todos los controles de la pestaña Verificación.',
   cats: 'Tipos de línea del estado de cuenta. Tocá un chip para ocultarlo; tocalo de nuevo para volver a incluirlo.',
   tipos: 'Tipo de documento del extracto. Un pago se muestra si alguna de sus facturas es del tipo elegido.',
@@ -2088,6 +2099,7 @@ function renderSummary() {
   const pg = list.filter(L => L.cat === 'pago' || L.cat === 'suelto');
   const pagado = netp(sum(pg, 'debe'), sum(pg, 'haber')), pgRows = pg.reduce((a, L) => a + L.rows.length, 0);
   const totalLines = S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length;
+  const nMez = S.lines.filter(L => L.mezcla && lineMatch(L)).length;
   const pl = S.pend.filter(pendMatch), pend = pl.reduce((a, mv) => a + mv.pend.pend, 0);
   const hidS = F.offCats.has('suelto') ? S.lines.filter(L => L.cat === 'suelto' && lineMatch(L, true)) : [];
   $('#summary').innerHTML = `
@@ -2095,7 +2107,7 @@ function renderSummary() {
     <div class="kpi"><span class="kpi-label lbl">Facturado${tip(TIPS.kFact)}</span><span class="kpi-value">${moneyS(fact)}</span><span class="kpi-sub">${plural(docs.length, 'documento', 'documentos')}${nc ? ` · NC ${money(nc)}` : ''}</span></div>
     <div class="kpi"><span class="kpi-label lbl">${DT().kPagLabel}${tip(TIPS.kPag)}</span><span class="kpi-value">${moneyS(pagado)}</span><span class="kpi-sub">${plural(pg.length, 'pago', 'pagos')} · ${plural(pgRows, 'fila', 'filas')} del extracto</span></div>
     <div class="kpi"><span class="kpi-label lbl">Pendiente sin pagar${tip(TIPS.kPend)}</span><span class="kpi-value pend">${moneyS(pend)}</span><span class="kpi-sub">${plural(pl.length, 'documento', 'documentos')}${S.tab !== 'pend' ? ' · <button type="button" class="linkbtn" data-tab-go="pend">Ver detalle →</button>' : ''}</span></div>
-    <div class="kpi"><span class="kpi-label lbl">Consolidación${tip(TIPS.kCons)}</span><div class="kpi-flow"><span class="kpi-value">${int(C.nCobros)} → ${int(totalLines)}</span><span class="status ${C.allOk ? 'ok' : 'fail'}">${C.allOk ? 'Cuadra' : 'Revisar'}</span></div><span class="kpi-sub">filas Cobro/Pago → líneas de pago · ${int(C.okGroups)}/${int(C.nPagos)} verificados</span></div>`;
+    <div class="kpi"><span class="kpi-label lbl">Consolidación${tip(TIPS.kCons)}</span><div class="kpi-flow"><span class="kpi-value">${int(C.nCobros)} → ${int(totalLines)}</span><span class="status ${C.allOk ? 'ok' : 'fail'}">${C.allOk ? 'Cuadra' : 'Revisar'}</span></div><span class="kpi-sub">filas Cobro/Pago → líneas de pago · ${int(C.okGroups)}/${int(C.nPagos)} verificados</span>${nMez ? `<span class="kpi-note mez">⚠ ${plural(nMez, S.dir === 'prov' ? 'pago' : 'cobro', S.dir === 'prov' ? 'pagos' : 'cobros')} con otro proveedor o cliente${tip(TIPS.kMez)}${S.tab !== 'mezcla' ? ' · <button type="button" class="linkbtn" data-tab-go="mezcla">Ver →</button>' : ''}</span>` : ''}</div>`;
 }
 
 function renderCounts() {
