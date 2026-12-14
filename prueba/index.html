@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261214193122">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261214195043">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -386,6 +386,20 @@ body.no-data .summary,body.no-data .tabs,body.no-data .panel,body.no-data .file-
 .ledger thead th[data-sort]{cursor:pointer;user-select:none}
 .ledger thead th[data-sort]:hover{color:var(--ink)}
 .sort-ar{display:inline-block;margin-left:4px;font-size:9px;color:var(--accent);vertical-align:1px}
+.cf-btn{appearance:none;border:0;background:none;color:var(--faint);cursor:pointer;width:18px;height:18px;margin:-3px 0 -3px 3px;padding:0;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;opacity:.55}
+.cf-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+th:hover .cf-btn,.cf-btn:focus-visible,.cf-btn[aria-expanded="true"]{opacity:1}
+.cf-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.cf-btn.on{opacity:1;color:#fff;background:var(--accent)}
+.cf-btn.on svg{fill:currentColor}
+.pop.pop-wide{width:min(380px,calc(100vw - 24px));max-height:min(520px,75vh)}
+.cf-head{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;font-size:13px;color:var(--ink)}
+.cf-search{padding:6px 10px 2px}
+.cf-search input{width:100%}
+.xl-opts{display:flex;flex-direction:column;gap:4px}
+.xl-opt{appearance:none;border:1px solid transparent;background:none;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font:inherit;font-size:13.5px}
+.xl-opt:hover,.xl-opt:focus-visible{background:var(--sunken);border-color:var(--line)}
+.xl-opt .sub{display:block;margin-top:2px}
 .ledger thead th.sorted{color:var(--accent)}
 
 /* Franjas, columna fija y nombres largos */
@@ -591,8 +605,8 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
         <div class="export">
           <button class="btn" id="copyBtn" title="Copia la tabla de esta pestaña para pegarla en Excel o Sheets">Copiar tabla</button>
           <button class="btn" id="csvBtn" title="Descarga la tabla de esta pestaña como CSV" hidden>CSV</button>
-          <button class="btn" id="xlsxBtn" title="Libro con estado de cuenta, pagos, detalle y verificación" hidden>Excel</button>
-          <button class="btn" id="pdfBtn" title="Documento listo para imprimir o enviar" hidden>PDF</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Copiar tabla: copia lo que ves para pegarlo en Excel o Sheets. CSV: descarga la tabla de esta pestaña. Excel: un libro con estado de cuenta, pagos, detalle y verificación. PDF: documento listo para imprimir o enviar; en las pestañas Pendientes sin pagar y Saldos a fecha, arma ese listado. Todo respeta los filtros y columnas elegidos.">?</button>
+          <button class="btn" id="xlsxBtn" title="Elegí: solo la tabla en pantalla o el libro completo" aria-haspopup="true" aria-expanded="false" hidden>Excel ▾</button>
+          <button class="btn" id="pdfBtn" title="Documento listo para imprimir o enviar" hidden>PDF</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Copiar tabla: copia lo que ves para pegarlo en Excel o Sheets. CSV: descarga la tabla de esta pestaña. Excel: elegís «Solo la tabla en pantalla» (lo que ves, con filtros, orden y columnas) o «Libro completo» (una hoja por pestaña). PDF: documento listo para imprimir o enviar; en las pestañas Pendientes sin pagar y Saldos a fecha, arma ese listado. Todo respeta los filtros y columnas elegidos.">?</button>
         </div>
       </div>
     </div>
@@ -689,6 +703,7 @@ const plural = (n, a, b) => `${int(n)} ${n === 1 ? a : b}`;
 const tip = t => `<button type="button" class="tip" aria-label="Ayuda" data-tip="${esc(t)}">?</button>`;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const TIPS = {
+  cf: 'Filtro de esta columna, como en Excel: destildá los valores que no querés ver, o tocá «solo» para dejar uno. En las columnas de fecha podés poner desde y hasta. El embudo queda azul mientras el filtro está puesto; «Limpiar filtros» los saca todos. Se suma a los demás filtros y también se aplica a lo que exportás.',
   sFechas: 'Elegí el día: el saldo es lo que quedaba al terminar ese día. Con «+ Otra fecha» sumás hasta 4 fechas para compararlas (cada una agrega el cierre del mes anterior; podés cambiarla). La × la quita.',
   sCero: 'Esconde a los que tienen saldo 0 en todas las fechas elegidas (ya no debían nada o no tenían movimientos).',
   sSaldo: 'Debe − Haber de todas sus filas del extracto hasta el final de ese día. Las facturas cuentan por su fecha y los pagos por su fecha de pago (si el extracto la trae).',
@@ -1571,7 +1586,7 @@ const thead = (cols, tab) => `<thead><tr>${cols.map(c => {
   const sortable = tab && SORTV[tab] && SORTV[tab][c.k], cs = tab && S.colSort[tab], on = cs && cs.k === c.k;
   const cls = [c.num ? 'num' : '', c.k === 'prov' ? 'stick' : '', on ? 'sorted' : ''].filter(Boolean).join(' ');
   const words = WHO(c.t).split(' '), last = words.pop();
-  return `<th${cls ? ` class="${cls}"` : ''}${sortable ? ` data-sort="${c.k}" title="Ordenar por ${esc(c.t.toLowerCase())}" aria-sort="${on ? (cs.dir > 0 ? 'ascending' : 'descending') : 'none'}"` : ''}>${words.length ? words.join(' ') + ' ' : ''}<span class="lw">${last}${on ? `<span class="sort-ar" aria-hidden="true">${cs.dir > 0 ? '▲' : '▼'}</span>` : ''}${c.tip ? tip(TIPS[c.tip]) : ''}</span></th>`;
+  return `<th${cls ? ` class="${cls}"` : ''}${sortable ? ` data-sort="${c.k}" title="Ordenar por ${esc(c.t.toLowerCase())}" aria-sort="${on ? (cs.dir > 0 ? 'ascending' : 'descending') : 'none'}"` : ''}>${words.length ? words.join(' ') + ' ' : ''}<span class="lw">${last}${on ? `<span class="sort-ar" aria-hidden="true">${cs.dir > 0 ? '▲' : '▼'}</span>` : ''}${c.tip ? tip(TIPS[c.tip]) : ''}${tab && cfOk(tab, c.k) ? `<button type="button" class="cf-btn${cfOn((S.colF[tab] || {})[c.k]) ? ' on' : ''}" data-cf="${c.k}" aria-label="Filtrar ${esc(WHO(c.t).toLowerCase())}" title="Filtrar esta columna" aria-expanded="false">${CF_ICON}</button>` : ''}</span></th>`;
 }).join('')}</tr></thead>`;
 const tableWidth = cols => cols.reduce((a, c) => a + (c.w || 260), 0);
 /* Fila con etiqueta a la izquierda y totales debajo de sus columnas (subtotales y totales) */
@@ -1584,8 +1599,106 @@ function spanRow(cols, label, vals, attrs = '', tdCls = '') {
   return `<tr ${attrs}><td colspan="${lead}" class="${tdCls}">${label}</td>${cols.slice(lead).map(c => vals[c.k] != null ? `<td class="num ${c.cls ?? c.k}">${vals[c.k]}</td>` : '<td></td>').join('')}</tr>`;
 }
 
+/* ---------- filtro por columna (estilo Excel): el embudo del encabezado ----------
+   S.colF[tab][k] = { off: Set de valores ocultos, desde, hasta (solo columnas de fecha) }. No se guarda entre aperturas. */
+S.colF = {};
+const CF_MONEY = new Set(['debe', 'haber', 'neto', 'imp', 'pag', 'pend', 'var', 'd0', 'd1', 'd2', 'd3', 'saldo']);
+const CF_DATE = {
+  estado: { fecha: L => L.dIso }, pagos: { fpago: L => L.isoPago, fechas: L => L.iso }, pend: { fecha: mv => mv.iso },
+  extracto: { fecha: mv => mv.iso, fpago: mv => mv.isoPago }, saldos: { ult: r => r.last[r.last.length - 1] }
+};
+const CF_TXT = {
+  estado: { saldo: null },
+  pagos: { ref: L => L.cat === 'pago' ? L.ref : 'Sin S/N', control: L => { const k = S.checks.per.get(L.id); return L.cat === 'suelto' ? 'Individual' : k && k.ok ? 'Cuadra' : 'Revisar'; },
+    fechas: L => L.isoMin && L.isoMin !== L.iso ? `${isoDisp(L.isoMin)} – ${isoDisp(L.iso)}` : isoDisp(L.iso) },
+  pend: { est: mv => PEND_EST.find(d => d.k === mv.pend.est).label, dias: mv => mv.pend.dias == null ? '' : String(mv.pend.dias) },
+  extracto: { ns: mv => mv.ns || '', va: mv => mv.line.cat === 'pago' ? mv.line.ref : 'Línea propia', saldo: mv => mv.saldo == null ? '' : money(mv.saldo) }
+};
+const cfOk = (tab, k) => !!(SORTV[tab] && SORTV[tab][k]) && !(CF_TXT[tab] && CF_TXT[tab][k] === null);
+function cfText(tab, k, x) {
+  const o = CF_TXT[tab] && CF_TXT[tab][k]; if (o) return o(x);
+  const d = CF_DATE[tab] && CF_DATE[tab][k]; if (d) return isoDisp(d(x)) || '';
+  const v = SORTV[tab][k](x);
+  if (typeof v === 'number' && CF_MONEY.has(k)) return money(v);
+  return Array.isArray(v) ? v.join(' ') : String(v ?? '');
+}
+const cfOn = f => !!f && (f.off.size > 0 || !!f.desde || !!f.hasta);
+const cfActive = tab => Object.values(S.colF[tab] || {}).some(cfOn);
+function cfPass(tab, x, skip) {
+  const fs = S.colF[tab]; if (!fs) return true;
+  for (const k in fs) {
+    const f = fs[k]; if (k === skip || !cfOn(f)) continue;
+    if (f.off.size && f.off.has(cfText(tab, k, x))) return false;
+    if (f.desde || f.hasta) { const iso = CF_DATE[tab][k](x) || ''; if (!iso || (f.desde && iso < f.desde) || (f.hasta && iso > f.hasta)) return false; }
+  }
+  return true;
+}
+const cfApply = (tab, list) => cfActive(tab) ? list.filter(x => cfPass(tab, x)) : list;
+/* Lo que ve la tabla antes de los filtros de columna (para armar la lista de valores) */
+function cfBase(tab) {
+  if (tab === 'estado') return S.lines.filter(lineMatch);
+  if (tab === 'pagos') { const mez = S.tab === 'mezcla'; return S.lines.filter(L => (mez ? L.mezcla : L.cat === 'pago') && lineMatch(L)); }
+  if (tab === 'extracto') return S.movs.filter(movMatch);
+  if (tab === 'pend') return S.pend.filter(pendMatch);
+  if (tab === 'saldos') return saldoModel(true).rows;
+  return [];
+}
+const CF_MAX = 300;
+function cfValues(tab, k) {
+  const map = new Map(), sv = SORTV[tab][k], dg = CF_DATE[tab] && CF_DATE[tab][k];
+  for (const x of cfBase(tab)) {
+    if (!cfPass(tab, x, k)) continue;
+    const t = cfText(tab, k, x); let o = map.get(t);
+    if (!o) { o = { t, s: dg ? (dg(x) || '') : sv(x), n: 0 }; map.set(t, o); }
+    o.n++;
+  }
+  const f = S.colF[tab] && S.colF[tab][k];
+  if (f) for (const t of f.off) if (!map.has(t)) map.set(t, { t, s: t, n: 0 }); // lo oculto sigue en la lista para poder volver a tildarlo
+  return [...map.values()].sort((a, b) => (a.t === '') - (b.t === '') || cmpVal(a.s, b.s));
+}
+const cfCol = (tab, k) => (tab === 'saldos' ? salCols(S.salDates) : COLS[tab] || []).find(c => c.k === k);
+function cfListHTML() {
+  const { tab, k, q } = POP.cf, f = (S.colF[tab] || {})[k], off = f ? f.off : new Set();
+  const qn = normS(q || ''), all = POP.cf.vals, vals = qn ? all.filter(v => normS(v.t).includes(qn)) : all;
+  const allOn = vals.length && vals.every(v => !off.has(v.t)), someOn = vals.some(v => !off.has(v.t));
+  const head = vals.length ? `<label class="pop-opt po-grp"><input type="checkbox" name="cfall" ${allOn ? 'checked' : ''} ${!allOn && someOn ? 'data-ind' : ''}><span class="po-l">${qn ? 'Todos los que coinciden' : 'Seleccionar todo'}</span></label>` : '<div class="sub" style="padding:8px">Ningún valor coincide.</div>';
+  const rows = vals.slice(0, CF_MAX).map(v => optRow('checkbox', 'cfv', v.t, v.t === '' ? '(vacías)' : v.t, !off.has(v.t), '', v.n, true)).join('');
+  const more = vals.length > CF_MAX ? `<div class="sub" style="padding:6px 8px">Se muestran ${int(CF_MAX)} de ${int(vals.length)} valores: escribí arriba para buscar.</div>` : '';
+  return head + rows + more;
+}
+function cfPopHTML() {
+  const { tab, k } = POP.cf, c = cfCol(tab, k), f = (S.colF[tab] || {})[k] || {}, dg = CF_DATE[tab] && CF_DATE[tab][k];
+  POP.cf.vals = cfValues(tab, k);
+  const isos = dg ? POP.cf.vals.map(v => v.s).filter(Boolean) : [], mn = isos.length ? isos.reduce((a, b) => a < b ? a : b) : '', mx = isos.length ? isos.reduce((a, b) => a > b ? a : b) : '';
+  const dates = dg ? `<div class="pop-dates"><div class="field"><label for="cfDesde">Desde</label><input type="date" id="cfDesde" name="cfdesde" value="${f.desde || ''}" min="${mn}" max="${mx}"></div><div class="field"><label for="cfHasta">Hasta</label><input type="date" id="cfHasta" name="cfhasta" value="${f.hasta || ''}" min="${mn}" max="${mx}"></div></div>` : '';
+  return `<div class="cf-head"><b>${esc(WHO(c ? c.t : k))}</b>${tip(TIPS.cf)}</div>${dates}
+    <div class="cf-search"><input type="search" name="cfq" placeholder="Buscar valor…" value="${esc(POP.cf.q || '')}" aria-label="Buscar valor" autocomplete="off"></div>
+    <div class="pop-list cf-list">${cfListHTML()}</div>
+    <div class="pop-foot"><button type="button" class="btn btn-ghost" data-cf-clear ${cfOn(f.off ? f : null) ? '' : 'disabled'}>Quitar filtro de esta columna</button><span class="sub" style="align-self:center">«solo» deja ese valor</span></div>`;
+}
+function cfGet(tab, k) { S.colF[tab] = S.colF[tab] || {}; return S.colF[tab][k] = S.colF[tab][k] || { off: new Set(), desde: '', hasta: '' }; }
+/* Después de cambiar el filtro: redibuja la tabla y el popover, que vuelve a anclarse al embudo nuevo */
+function cfRefresh(listOnly) {
+  S.keepScroll = true; POP.t = Date.now(); render();
+  const { k } = POP.cf, b = $(`#view [data-cf="${CSS.escape(k)}"]`); if (b) { POP.btn = b; b.setAttribute('aria-expanded', 'true'); }
+  if (listOnly) { POP.cf.vals = cfValues(POP.cf.tab, k); const l = $('#pop .cf-list'), sc = l.scrollTop; l.innerHTML = cfListHTML(); l.scrollTop = sc; l.querySelectorAll('[data-ind]').forEach(i => { i.indeterminate = true; }); $('#pop [data-cf-clear]').disabled = !cfOn(S.colF[POP.cf.tab][k]); }
+  else openPop(POP.kind, POP.btn, true);
+}
+function cfDescribe(tab) {
+  const fs = S.colF[tab] || {}, out = [];
+  for (const k in fs) {
+    const f = fs[k]; if (!cfOn(f)) continue;
+    const c = cfCol(tab, k), p = [];
+    if (f.desde) p.push('desde ' + isoDisp(f.desde)); if (f.hasta) p.push('hasta ' + isoDisp(f.hasta));
+    if (f.off.size) { const vals = [...new Set(cfBase(tab).map(x => cfText(tab, k, x)))].filter(t => !f.off.has(t)).map(t => ({ t })); p.push(vals.length <= 3 ? 'solo ' + (vals.map(v => v.t || '(vacías)').join(', ') || 'ninguno') : `sin ${[...f.off].slice(0, 3).map(t => t || '(vacías)').join(', ')}${f.off.size > 3 ? ` y ${f.off.size - 3} más` : ''}`); }
+    out.push(`${c ? c.t : k}: ${p.join(', ')}`);
+  }
+  return out;
+}
+const CF_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>';
+
 function estadoModel() {
-  const list = orderedLines(S.lines.filter(lineMatch)), fil = filtersActive();
+  const list = orderedLines(cfApply('estado', S.lines.filter(lineMatch))), fil = filtersActive() || cfActive('estado');
   const secs = sections(list).map(sec => {
     let s = (sec.label == null && !fil) ? S.meta.saldoIni : 0;
     const items = sec.lines.map(L => ({ L, saldo: (s += L.debe - L.haber) }));
@@ -1636,7 +1749,7 @@ function renderEstado() {
 }
 
 function pagosList(mez = S.tab === 'mezcla') {
-  const list = S.lines.filter(L => (mez ? L.mezcla : L.cat === 'pago') && lineMatch(L)); // solo pagos con S/N (los sueltos están en Estado de cuenta)
+  const list = cfApply('pagos', S.lines.filter(L => (mez ? L.mezcla : L.cat === 'pago') && lineMatch(L))); // solo pagos con S/N (los sueltos están en Estado de cuenta)
   const numCmp = (a, b) => (a.cat === 'suelto') - (b.cat === 'suelto') || String(a.serie || '').localeCompare(String(b.serie || '')) || (+a.numero || 0) - (+b.numero || 0) || a.ord - b.ord;
   return colSorted('pagos', list.sort(numCmp));
 }
@@ -1667,7 +1780,7 @@ function renderPagos() {
 }
 
 function extractoList() {
-  return colSorted('extracto', S.movs.filter(movMatch).sort((a, b) => (a.iso || '').localeCompare(b.iso || '') || a.i - b.i));
+  return colSorted('extracto', cfApply('extracto', S.movs.filter(movMatch)).sort((a, b) => (a.iso || '').localeCompare(b.iso || '') || a.i - b.i));
 }
 const EXT_CELL = {
   fila: mv => `<td class="mono">#${esc(mv.n)}</td>`,
@@ -1697,7 +1810,7 @@ function renderExtracto() {
 }
 
 function pendList() {
-  return colSorted('pend', S.pend.filter(pendMatch).sort((a, b) => (a.iso || '').localeCompare(b.iso || '') || a.i - b.i));
+  return colSorted('pend', cfApply('pend', S.pend.filter(pendMatch)).sort((a, b) => (a.iso || '').localeCompare(b.iso || '') || a.i - b.i));
 }
 const pendPill = mv => { const d = PEND_EST.find(x => x.k === mv.pend.est); return `<span class="pill ${d.pill}">${d.label}</span>`; };
 const PEND_CELL = {
@@ -1752,14 +1865,15 @@ function renderPend() {
 /* Saldos a fecha: saldo de cada proveedor o cliente (Debe − Haber de sus filas) al final de cada fecha elegida.
    Usa todas las filas (también cobros sin S/N), sin período ni «Más filtros»: solo buscador por nombre/RUT, el elegido y almacén. */
 const SAL_MAX = 4;
-const salFix = () => { S.salDates = [...new Set(S.salDates.filter(Boolean))].sort(); };
+const salCfClear = () => { const f = S.colF.saldos; if (f) for (const k of Object.keys(f)) if (/^d\d$|^var$/.test(k)) delete f[k]; };
+const salFix = () => { S.salDates = [...new Set(S.salDates.filter(Boolean))].sort(); salCfClear(); };
 const prevMonthEnd = iso => isoOf(new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 0));
 function salProvMatch(r) {
   if (!F.qn) return true;
   const pi = S.provInfo.get(r.prov), t = normS([r.prov, r.rut, ...(pi ? pi.aliases : [])].join(' '));
   return t.includes(F.qn) || (!!F.qc && t.replace(/[\s\/.\-]/g, '').includes(F.qc.replace(/[.\-]/g, '')));
 }
-function saldoModel() {
+function saldoModel(noCf) {
   const ds = S.salDates, map = new Map();
   for (const mv of S.movs) {
     if ((F.prov && mv.prov !== F.prov) || F.offAlms.has(mv.alk)) continue;
@@ -1773,6 +1887,7 @@ function saldoModel() {
   const nAll = rows.length;
   for (const r of rows) r.var = r.v.length ? r.v[r.v.length - 1] - r.v[0] : 0;
   if (S.salZero) rows = rows.filter(r => r.v.some(x => x !== 0));
+  if (!noCf) rows = cfApply('saldos', rows);
   rows = colSorted('saldos', rows.sort((a, b) => a.prov.localeCompare(b.prov, 'es')));
   const tot = ds.map((_, i) => rows.reduce((a, r) => a + r.v[i], 0));
   return { ds, rows, tot, nAll };
@@ -1985,6 +2100,10 @@ function optRow(type, name, k, label, checked, extra = '', n = null, only = fals
   return `<label class="pop-opt"${h ? ` data-hint="${esc(h)}"` : ''}><input type="${type}" name="${name}" value="${esc(k)}" ${checked ? 'checked' : ''} ${extra}><span class="po-l"${h ? '' : ` title="${esc(label)}"`}>${esc(label)}</span>${only ? `<button type="button" class="po-only" data-only-k="${esc(k)}">solo</button>` : ''}${n != null ? `<span class="po-n">${int(n)}</span>` : ''}</label>`;
 }
 function popHTML(kind) {
+  if (kind.startsWith('cf:')) return cfPopHTML();
+  if (kind === 'xlsx') return `<div class="pop-list xl-opts">
+    <button type="button" class="xl-opt" data-xlsx="tabla"><b>Solo la tabla en pantalla</b><span class="sub">La tabla de esta pestaña tal como la ves: filtros, orden y columnas elegidas.</span></button>
+    <button type="button" class="xl-opt" data-xlsx="libro"><b>Libro completo</b><span class="sub">Una hoja por cada pestaña: estado de cuenta, pagos, pendientes, saldos, medios, detalle y verificación.</span></button></div>`;
   if (kind === 'period') {
     const [, , cur] = [0, 0, PERIODS.find(([k]) => { const [d, h] = periodRange(k); return F.desde === d && F.hasta === h; })];
     return `<div class="pop-list">${PERIODS.map(([k, l]) => optRow('radio', 'per', k, l, cur && cur[0] === k)).join('')}${optRow('radio', 'per', 'custom', 'Personalizado', !cur)}
@@ -2014,7 +2133,7 @@ function almGroupHTML(G) {
 function openPop(kind, btn, refresh) {
   if (!refresh && POP.kind === kind) return closePop();
   if (!refresh) closePop();
-  const pop = $('#pop'), sc = refresh ? pop.querySelector('.pop-list')?.scrollTop : 0; if (tipEl && tipEl.dataset.hint) hideTip(); pop.innerHTML = popHTML(kind); pop.hidden = false;
+  const pop = $('#pop'), sc = refresh ? pop.querySelector('.pop-list')?.scrollTop : 0; if (tipEl && tipEl.dataset.hint) hideTip(); pop.innerHTML = popHTML(kind); pop.classList.toggle('pop-wide', kind.startsWith('cf:')); pop.hidden = false;
   pop.querySelectorAll('[data-ind]').forEach(i => { i.indeterminate = true; });
   if (sc) pop.querySelector('.pop-list').scrollTop = sc;
   POP.kind = kind; POP.btn = btn; btn.setAttribute('aria-expanded', 'true');
@@ -2022,10 +2141,18 @@ function openPop(kind, btn, refresh) {
   let x = Math.max(12, Math.min(r.left, innerWidth - w - 12)), y = r.bottom + 6;
   if (y + h > innerHeight - 12) y = Math.max(12, r.top - h - 6);
   pop.style.left = x + 'px'; pop.style.top = y + 'px';
-  if (!refresh) pop.querySelector('input:checked:not([disabled]), input:not([disabled])')?.focus();
+  if (!refresh) (pop.querySelector('input[name=cfq], .xl-opt') || pop.querySelector('input:checked:not([disabled]), input:not([disabled])'))?.focus();
 }
 function popChange(e) {
   const t = e.target, kind = POP.kind; if (!kind || !t.name) return;
+  if (kind.startsWith('cf:')) {
+    if (t.name === 'cfq') return;
+    const { tab, k } = POP.cf, f = cfGet(tab, k);
+    if (t.name === 'cfdesde') f.desde = t.value; else if (t.name === 'cfhasta') f.hasta = t.value;
+    else if (t.name === 'cfv') { if (t.checked) f.off.delete(t.value); else f.off.add(t.value); }
+    else if (t.name === 'cfall') { const qn = normS(POP.cf.q || ''); for (const v of POP.cf.vals) if (!qn || normS(v.t).includes(qn)) { if (t.checked) f.off.delete(v.t); else f.off.add(v.t); } }
+    cfRefresh(true); return;
+  }
   if (kind === 'period') {
     if (t.id === 'desde') F.desde = t.value; else if (t.id === 'hasta') F.hasta = t.value;
     else if (t.value !== 'custom') [F.desde, F.hasta] = periodRange(t.value);
@@ -2132,6 +2259,7 @@ const sueltoOff = () => S.dir === 'prov';
 function resetFilters(full) {
   Object.assign(F, { q: '', qn: '', qc: '', isRef: false, prov: '', desde: '', hasta: '', multi: false, nc: false, mezcla: false });
   F.offCats = new Set(sueltoOff() ? ['suelto'] : []); F.offTipos = new Set(); F.offMedios = new Set(); F.offAlms = new Set(); F.emp = true; F.onlyEmp = false;
+  S.colF = {}; // filtros de columna (embudo del encabezado)
   if (full) { populate(); S.pendOff.add('sinns'); } // Pendientes muestra por defecto solo lo que se debe
   syncControls();
 }
@@ -2260,16 +2388,21 @@ function loadXLSX() {
   if (window.XLSX) return Promise.resolve(window.XLSX);
   return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.integrity = 'sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA=='; s.crossOrigin = 'anonymous'; s.onload = () => res(window.XLSX); s.onerror = () => rej(new Error('load')); document.head.appendChild(s); });
 }
-async function exportXLSX() {
+async function exportXLSX(soloTabla) {
   const btn = $('#xlsxBtn'); btn.disabled = true; const prev = btn.textContent; btn.textContent = 'Preparando…';
   try {
     const X = await loadXLSX();
     const wb = X.utils.book_new();
-    const est = estadoExport(), ids = new Set(S.lines.filter(lineMatch).map(L => L.id));
-    const det = extractoExport(S.movs.filter(mv => ids.has(mv.line.id)));
-    det.sheet = 'Detalle trazabilidad';
-    const extra = S.hasMedio ? [mediosResumenExport(), ...(medioModel().nCheques ? [chequesExport()] : []), mediosExport()] : [];
-    for (const t of [est, pagosExport(), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport()].map(whoT)) {
+    let tables;
+    if (soloTabla) tables = [currentExport()];
+    else {
+      const est = estadoExport(), ids = new Set(estadoModel().list.map(L => L.id));
+      const det = extractoExport(S.movs.filter(mv => ids.has(mv.line.id)));
+      det.sheet = 'Detalle trazabilidad';
+      const extra = S.hasMedio ? [mediosResumenExport(), ...(medioModel().nCheques ? [chequesExport()] : []), mediosExport()] : [];
+      tables = [est, pagosExport(), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport()].map(whoT);
+    }
+    for (const t of tables) {
       const aoa = [t.header, ...t.rows.map(r => r.map(v => (v && typeof v === 'object') ? v.c / 100 : v))];
       const ws = X.utils.aoa_to_sheet(aoa);
       const range = X.utils.decode_range(ws['!ref']);
@@ -2278,7 +2411,7 @@ async function exportXLSX() {
       X.utils.book_append_sheet(wb, ws, t.sheet.slice(0, 31));
     }
     const buf = X.write(wb, { bookType: 'xlsx', type: 'array' });
-    await offer('estado-de-cuenta.xlsx', new Uint8Array(buf));
+    await offer((soloTabla ? tables[0].name : 'estado-de-cuenta') + '.xlsx', new Uint8Array(buf));
   } catch (e) { toast(STANDALONE && !window.XLSX ? 'Para el Excel hace falta conexión a internet. El CSV y el PDF funcionan sin conexión.' : 'No se pudo armar el Excel. Probá con CSV.'); }
   finally { btn.disabled = false; btn.textContent = prev; }
 }
@@ -2375,6 +2508,7 @@ function describeFilters(pend) {
   if (F.desde) p.push(`${dw}desde ${isoDisp(F.desde)}`);
   if (F.hasta) p.push(`${dw}hasta ${isoDisp(F.hasta)}`);
   if (F.offAlms.size) p.push('almacenes: ' + almOnLabels().join(', '));
+  p.push(...cfDescribe(pend ? 'pend' : 'estado').map(WHO));
   if (pend) {
     if (F.offTipos.size) p.push('sin ' + [...F.offTipos].join(', '));
     return p.length ? `Filtros: ${p.join(' · ')}.` : 'Sin filtros: todos los documentos del extracto.';
@@ -2786,7 +2920,16 @@ function setFull(on) {
 $('#moreBtn').addEventListener('click', () => setFiltersOpen($('#fBody').hidden));
 $('#filters').addEventListener('click', e => { const b = e.target.closest('.dd[data-dd]'); if (b) { e.stopPropagation(); openPop(b.dataset.dd, b); } });
 $('#pop').addEventListener('change', popChange);
+$('#pop').addEventListener('input', e => { if (e.target.name === 'cfq' && POP.cf) { POP.cf.q = e.target.value; const l = $('#pop .cf-list'); l.innerHTML = cfListHTML(); l.scrollTop = 0; l.querySelectorAll('[data-ind]').forEach(i => { i.indeterminate = true; }); } });
 $('#pop').addEventListener('click', e => {
+  const xl = e.target.closest('[data-xlsx]');
+  if (xl) { closePop(); exportXLSX(xl.dataset.xlsx === 'tabla'); return; }
+  if (POP.kind.startsWith('cf:')) {
+    const { tab, k } = POP.cf, oc = e.target.closest('[data-only-k]');
+    if (oc) { e.preventDefault(); const f = cfGet(tab, k); f.off = new Set(POP.cf.vals.map(v => v.t).filter(t => t !== oc.dataset.onlyK)); cfRefresh(true); return; }
+    if (e.target.closest('[data-cf-clear]')) { if (S.colF[tab]) delete S.colF[tab][k]; POP.cf.q = ''; cfRefresh(false); return; }
+    return;
+  }
   const o = e.target.closest('[data-only-k]');
   const og = e.target.closest('[data-only-g]');
   if (og) { e.preventDefault(); const G = S.almGroups.find(x => x.g === og.dataset.onlyG); F.offAlms = new Set(S.almDefs.filter(d => !G.defs.includes(d)).map(d => d.k)); S.keepScroll = true; render(); openPop('alm', POP.btn, true); return; }
@@ -2795,9 +2938,9 @@ $('#pop').addEventListener('click', e => {
   if (o) { e.preventDefault(); const kind = POP.kind, off = offFor(kind); off.clear(); for (const d of defsFor(kind)) if (d.k !== o.dataset.onlyK) off.add(d.k); S.keepScroll = true; render(); openPop(kind, POP.btn, true); return; }
   if (e.target.closest('[data-pop-all]')) { if (POP.kind === 'cols') { S.hidden[TV()].clear(); saveHidden(); S.keepScroll = true; renderView(); renderColMenu(); renderDDLabels(); return; } offFor(POP.kind).clear(); S.keepScroll = true; render(); openPop(POP.kind, POP.btn, true); }
 });
-document.addEventListener('mousedown', e => { if (POP.kind && !e.target.closest('#pop') && !e.target.closest('.dd[data-dd]')) closePop(); });
+document.addEventListener('mousedown', e => { if (POP.kind && !e.target.closest('#pop') && !e.target.closest('.dd[data-dd], [data-cf], #xlsxBtn')) closePop(); });
 window.addEventListener('resize', closePop);
-window.addEventListener('scroll', e => { if (POP.kind && !(e.target.closest && e.target.closest('#pop'))) closePop(); }, true);
+window.addEventListener('scroll', e => { if (POP.kind && !(e.target.closest && e.target.closest('#pop')) && Date.now() - (POP.t || 0) > 400) closePop(); }, true); // POP.t: la tabla recién cambió por el filtro y movió la página
 $('#rulesBtn').addEventListener('click', () => { $('#rulesModal').hidden = false; $('#rulesClose').focus(); });
 $('#rulesClose').addEventListener('click', () => { $('#rulesModal').hidden = true; });
 $('#rulesModal').addEventListener('click', e => { if (e.target.id === 'rulesModal') $('#rulesModal').hidden = true; });
@@ -2805,7 +2948,7 @@ setFiltersOpen(store.get('filtros-abiertos') === '1');
 $('#fullBtn').addEventListener('click', () => setFull(!document.body.classList.contains('fullview')));
 $('#copyBtn').addEventListener('click', copyTable);
 $('#csvBtn').addEventListener('click', () => { const t = currentExport(); offer(t.name + '.csv', '﻿' + toDelimited(t, ';')); });
-$('#xlsxBtn').addEventListener('click', exportXLSX);
+$('#xlsxBtn').addEventListener('click', e => { e.stopPropagation(); openPop('xlsx', $('#xlsxBtn')); });
 $('#copyClose').addEventListener('click', () => { $('#copyModal').hidden = true; });
 $('#copyModal').addEventListener('click', e => { if (e.target.id === 'copyModal') $('#copyModal').hidden = true; });
 
@@ -2819,9 +2962,11 @@ $('#view').addEventListener('click', e => {
   if (pc) { const k = pc.dataset.pend; S.pendOff.has(k) ? S.pendOff.delete(k) : S.pendOff.add(k); store.set('pendientes-ocultos', JSON.stringify([...S.pendOff].filter(k => k !== 'sinns'))); render(); return; }
   if (e.target.closest('[data-sal-add]')) { S.salDates.push(prevMonthEnd(S.salDates[0] || S.isoMax)); salFix(); render(); return; }
   const sx = e.target.closest('[data-sal-x]');
-  if (sx) { S.salDates.splice(+sx.dataset.salX, 1); render(); return; }
+  if (sx) { S.salDates.splice(+sx.dataset.salX, 1); salCfClear(); render(); return; }
   const sp = e.target.closest('tr[data-sal-prov]');
   if (sp) { chooseProv(sp.dataset.salProv); setTab('estado', true); return; }
+  const cfb = e.target.closest('[data-cf]');
+  if (cfb) { const k = cfb.dataset.cf, kind = 'cf:' + k; if (POP.kind !== kind) POP.cf = { tab: TV(), k, q: '' }; openPop(kind, cfb); return; }
   const th = e.target.closest('th[data-sort]');
   if (th) { cycleSort(TV(), th.dataset.sort); S.keepScroll = true; render(); return; }
   const tile = e.target.closest('[data-mtile]');
