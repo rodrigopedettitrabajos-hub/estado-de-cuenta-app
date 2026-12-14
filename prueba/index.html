@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261214192741">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261214193122">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -2494,9 +2494,10 @@ function buildPDF(opts) {
     const legend = `Saldo = Debe − Haber de todas las filas del extracto hasta el final de cada día${S.hasFPago ? ' (los pagos por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente debe.' : 'Negativo: se le debe al proveedor.'}${n > 1 ? ' Variación = último saldo − primero.' : ''}`;
     for (const l of wrap(fl.join(' ') + ' ' + legend, false, 7.8, UW)) { y += 11; doc.text(M, y, l, { size: 7.8, color: PC.muted }); }
     y += 14;
-    const aw = land ? 86 : 74;
-    const cols = [{ t: WHO('Proveedor o Cliente') }, { t: 'RUT/CI', w: land ? 72 : 62 }, ...SM.ds.map(d => ({ t: 'Saldo al ' + isoDisp(d), w: aw, a: 'r' })),
-      ...(n > 1 ? [{ t: 'Variación', w: aw, a: 'r' }] : []), { t: 'Último mov.', w: land ? 58 : 52 }];
+    // Importes angostos si son muchas fechas, para que el nombre tenga al menos 130 pt (4 fechas en vertical)
+    const rw = land ? 72 : 62, uw = land ? 58 : 52, na = n + (n > 1 ? 1 : 0), aw = Math.min(land ? 86 : 74, Math.floor((UW - 130 - rw - uw) / na));
+    const cols = [{ t: WHO('Proveedor o Cliente') }, { t: 'RUT/CI', w: rw }, ...SM.ds.map(d => ({ t: (aw < 84 ? 'Al ' : 'Saldo al ') + isoDisp(d), w: aw, a: 'r' })),
+      ...(n > 1 ? [{ t: 'Variación', w: aw, a: 'r' }] : []), { t: 'Último mov.', w: uw }];
     const sty = (k0) => Object.assign([], { 1: { color: PC.muted } }, ...SM.ds.map((_, i) => ({ [2 + i]: k0 })), { [cols.length - 1]: { color: PC.muted } });
     const rows = SM.rows.map(r => ({ type: 'row', cells: [r.prov + (r.emp ? ' (empleado)' : ''), r.rut, ...r.v.map(money), ...(n > 1 ? [money(r.var)] : []), isoDisp(r.last[n - 1])], st: sty({ bold: true }) }));
     rows.push({ type: 'total', span: 2, cells: [`Total · ${plural(SM.rows.length, S.dir === 'cli' ? 'cliente' : 'proveedor', who.toLowerCase())}`, '', ...SM.tot.map(money), ...(n > 1 ? [money(SM.tot[n - 1] - SM.tot[0])] : []), ''] });
@@ -2854,7 +2855,7 @@ function salLater(v, ms) {
     if (had) { const i = S.salDates.indexOf(v), el = i >= 0 && $(`#view [data-sal-i="${i}"]`); if (el) el.focus({ preventScroll: true }); }
   }, ms);
 }
-$('#view').addEventListener('focusout', e => { if (salT && e.target.matches && e.target.matches('[data-sal-i]')) salLater(e.target.value, 0); });
+$('#view').addEventListener('focusout', e => { if (salT && e.target.matches && e.target.matches('[data-sal-i]')) salLater(e.target.value, 250); }); // 250 ms: deja terminar un clic en otro botón
 $('#view').addEventListener('change', e => {
   const di = e.target.closest('[data-sal-i]');
   // Mientras se escribe el año el navegador avisa fechas como 0002-…: se espera a que tenga 4 cifras de verdad
