@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261209185406">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261214191839">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -122,6 +122,15 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .pend-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .pend-sum{font-size:12.5px;color:var(--muted)}
+/* Saldos a fecha */
+.saldo-mode .fmain .ddw:has(> #dd-period),.saldo-mode #moreBtn,.saldo-mode .fadv{display:none!important}
+.sal-date{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 4px 0 8px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft)}
+.sal-date input{border:0;background:none;color:var(--accent);font:600 12.5px/1 var(--font-body);font-variant-numeric:tabular-nums;padding:0;height:26px;color-scheme:light dark}
+.sal-date input:focus{outline:none}
+.sal-date:focus-within{box-shadow:0 0 0 2px var(--accent-soft)}
+.sal-x{appearance:none;border:0;background:none;color:var(--accent);font-size:15px;line-height:1;cursor:pointer;padding:0 4px;border-radius:50%}
+.sal-x:hover{background:var(--surface)}
+.sal-zero{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
 .pend-sum b{color:var(--ink);font-variant-numeric:tabular-nums}
 .chip .n{font-family:var(--font-mono);font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
 .tools{align-items:center;gap:8px 14px}
@@ -544,6 +553,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
     <button class="tab" role="tab" id="tab-medios" data-tab="medios" aria-selected="false" hidden>Medios de pago <span class="count" id="c-medios"></span></button>
     <button class="tab" role="tab" id="tab-extracto" data-tab="extracto" aria-selected="false">Extracto original <span class="count" id="c-extracto"></span></button>
     <button class="tab" role="tab" id="tab-pend" data-tab="pend" aria-selected="false">Pendientes sin pagar <span class="count" id="c-pend"></span></button>
+    <button class="tab" role="tab" id="tab-saldos" data-tab="saldos" aria-selected="false">Saldos a fecha <span class="count" id="c-saldos"></span></button>
     <button class="tab tab-mez" role="tab" id="tab-mezcla" data-tab="mezcla" aria-selected="false" hidden>Otro cliente <span class="count" id="c-mezcla"></span></button>
     <button class="tab" role="tab" id="tab-verificacion" data-tab="verificacion" aria-selected="false">Verificación <span class="count" id="c-verificacion"></span></button>
   </nav>
@@ -582,7 +592,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
           <button class="btn" id="copyBtn" title="Copia la tabla de esta pestaña para pegarla en Excel o Sheets">Copiar tabla</button>
           <button class="btn" id="csvBtn" title="Descarga la tabla de esta pestaña como CSV" hidden>CSV</button>
           <button class="btn" id="xlsxBtn" title="Libro con estado de cuenta, pagos, detalle y verificación" hidden>Excel</button>
-          <button class="btn" id="pdfBtn" title="Documento listo para imprimir o enviar" hidden>PDF</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Copiar tabla: copia lo que ves para pegarlo en Excel o Sheets. CSV: descarga la tabla de esta pestaña. Excel: un libro con estado de cuenta, pagos, detalle y verificación. PDF: documento listo para imprimir o enviar; en la pestaña Pendientes sin pagar, arma el listado de pendientes. Todo respeta los filtros y columnas elegidos.">?</button>
+          <button class="btn" id="pdfBtn" title="Documento listo para imprimir o enviar" hidden>PDF</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Copiar tabla: copia lo que ves para pegarlo en Excel o Sheets. CSV: descarga la tabla de esta pestaña. Excel: un libro con estado de cuenta, pagos, detalle y verificación. PDF: documento listo para imprimir o enviar; en las pestañas Pendientes sin pagar y Saldos a fecha, arma ese listado. Todo respeta los filtros y columnas elegidos.">?</button>
         </div>
       </div>
     </div>
@@ -679,6 +689,11 @@ const plural = (n, a, b) => `${int(n)} ${n === 1 ? a : b}`;
 const tip = t => `<button type="button" class="tip" aria-label="Ayuda" data-tip="${esc(t)}">?</button>`;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const TIPS = {
+  sFechas: 'Elegí el día: el saldo es lo que quedaba al terminar ese día. Con «+ Otra fecha» sumás hasta 4 fechas para compararlas (cada una agrega el cierre del mes anterior; podés cambiarla). La × la quita.',
+  sCero: 'Esconde a los que tienen saldo 0 en todas las fechas elegidas (ya no debían nada o no tenían movimientos).',
+  sSaldo: 'Debe − Haber de todas sus filas del extracto hasta el final de ese día. Las facturas cuentan por su fecha y los pagos por su fecha de pago (si el extracto la trae).',
+  sVar: 'Saldo de la última fecha menos el de la primera: cuánto subió (o bajó, si es negativo) en ese tiempo.',
+  sUlt: 'Fecha del último movimiento (factura o pago) hasta la última fecha elegida.',
   pEstados: 'Qué documentos mostrar. Sin pago: ninguna fila Cobro/Pago menciona ese Nº de factura. Pago parcial: se pagó una parte. NC sin aplicar: nota de crédito que todavía no se descontó ni de la factura con su mismo Nº ni en ningún pago. Pagado de más: los pagos superan el importe. Revisar: las filas Cobro/Pago de ese documento van en el sentido contrario (suben la deuda en vez de bajarla). Cobrado sin S/N: ya está pagado (pendiente 0), pero el cobro no tiene S/N, así que no forma parte de un pago consolidado; arranca oculto. Sin Nº de factura: no se puede cruzar con los pagos.',
   pImporte: 'Importe del documento: lo facturado (en negativo si es nota de crédito).',
   pPagado: 'Lo que suman las filas Cobro/Pago que mencionan este Nº de factura (del mismo proveedor o cliente y almacén). Si hay una nota de crédito con el mismo Nº, primero se descuenta de la factura.',
@@ -793,6 +808,7 @@ function applyDirTexts() {
   $('#titleDir').textContent = ' - ' + dn; document.title = `Estados de Cuenta - ${dn}`;
 }
 const HINTS = {
+  saldos: () => `Cuánto quedaba <b>al final de cada día elegido</b> con cada proveedor o cliente: Debe − Haber de todas sus filas del extracto hasta esa fecha${S.hasFPago ? ' (los pagos cuentan por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente te debe.' : 'Negativo: le debés al proveedor.'} Sumá fechas para comparar; <b>Variación</b> es la diferencia entre la primera y la última. Se aplican el buscador (nombre o RUT), el proveedor o cliente elegido y el almacén; el período y «Más filtros» no, para que el saldo sea completo. Tocá un renglón para ver su estado de cuenta.${S.meta.saldoIni ? ` El extracto arranca con un saldo inicial de ${moneyS(S.meta.saldoIni)} que no viene separado por proveedor o cliente: no está sumado acá.` : ''}`,
   pend: () => `Documentos que <b>no quedaron pagados</b>: se cruza cada factura con las filas Cobro/Pago que tienen su mismo <b>Nº de factura</b> (mismo proveedor o cliente y almacén). <b>Pendiente</b> es lo que falta pagar. Elegí arriba qué estados ver; los filtros generales también se aplican. Los días se cuentan hasta el ${isoDisp(S.isoMax)}, la última fecha del extracto.${pendGrouped() ? ' Sin un proveedor o cliente elegido se ve <b>uno por renglón con su deuda total</b>: tocalo para ver sus documentos (o usá «Expandir todo»). Si buscás algo, se muestran los documentos directamente.' : ''}`,
   estado: () => `Cada <b>factura</b> es una línea. Las filas Cobro/Pago con el mismo S/N Pago se suman en una línea <span class="pill p-pago">Pago</span>: tocala para ver de qué filas del extracto sale. <span class="pill p-suelto">Sin S/N</span> es un cobro sin referencia que queda solo. El <b>saldo</b> se acumula línea por línea (Debe − Haber).${S.hasMedio ? ` La columna <b>${MEDIO_T()}</b> dice cómo se hizo cada ${S.dir === 'cli' ? 'cobro' : 'pago'}; en cheques muestra el número.` : ''}${S.hasIPend ? ' <b>Medio Pago Documento</b> dice si cada factura fue Contado o Crédito.' : ''}${F.groupBy !== 'none' ? ' Tocá el encabezado gris de cada bloque para abrirlo o cerrarlo.' : ''}${F.offCats.has('suelto') && S.catDefs.some(c => c.k === 'suelto') ? ' Los <b>cobros sin S/N</b> están ocultos: activá «Cobro sin S/N» en Movimiento para sumarlos; con ellos el saldo coincide con el del extracto.' : ''}`,
   mezcla: () => `Pagos que juntan facturas de <b>más de un proveedor o cliente</b> bajo el mismo S/N Pago, casi siempre por un error al cobrar en HIOFFICE. Elegí arriba un proveedor o cliente para ver solo los suyos. Tocá un pago para ver de quién es cada factura.`,
@@ -890,7 +906,7 @@ function parseRef(s) {
 /* ---------- estado ---------- */
 const S = { almGroups: [], almOpen: new Set(), almShut: new Set(), fileName: '', raw: null, meta: {}, movs: [], lines: [], concepts: [], concept: '', splitProv: false,
   tab: 'estado', open: new Set(), toggled: new Set(), collapseDefault: { prov: true, mes: false, mov: false, tipo: false, pend: true },
-  pend: [], pendDefs: [], pendOff: new Set(['demas', 'sinns', 'sinnro']), checks: null, catDefs: [], tiposAll: [], openMedio: new Set(), openMItem: new Set(), hasMedio: false, medioDefs: [], hasTcli: false, empSet: new Set(), dir: 'prov', dirAuto: 'prov', forceDir: 'auto', byRut: true, almDefs: [], provInfo: new Map(), provList: [], colSort: {}, loaded: false };
+  pend: [], pendDefs: [], pendOff: new Set(['demas', 'sinns', 'sinnro']), checks: null, catDefs: [], tiposAll: [], openMedio: new Set(), openMItem: new Set(), hasMedio: false, medioDefs: [], hasTcli: false, empSet: new Set(), dir: 'prov', dirAuto: 'prov', forceDir: 'auto', byRut: true, almDefs: [], provInfo: new Map(), provList: [], colSort: {}, salDates: [], salZero: true, loaded: false };
 const F = { q: '', qn: '', qc: '', prov: '', desde: '', hasta: '', offCats: new Set(), offTipos: new Set(), offMedios: new Set(), offAlms: new Set(), emp: true, onlyEmp: false, multi: false, nc: false, mezcla: false, groupBy: 'none' };
 
 function loadText(text, name) {
@@ -1533,7 +1549,8 @@ const SORTV = {
   extracto: { fila: mv => mv.i, fecha: mv => mv.iso, prov: mv => mv.prov, fac: mv => mv.fac, orig: mv => origOf(mv), ns: mv => mv.ref ? [mv.ref.serie, +mv.ref.numero || 0] : ['~', 0], medio: mv => mv.medioRaw, docref: mv => mv.docref, fpago: mv => mv.isoPago,
     concepto: mv => mv.concepto, tipo: mv => mv.tipo, debe: mv => mv.debe, haber: mv => mv.haber, saldo: mv => mv.saldo ?? 0, va: mv => mv.line.ref || '~' }
 };
-const NUMSORT = new Set(['debe', 'haber', 'saldo', 'neto', 'filas', 'imp', 'pag', 'pend', 'dias']);
+SORTV.saldos = { prov: r => r.prov, rut: r => r.rut, ult: r => r.last[r.last.length - 1], var: r => r.var, d0: r => r.v[0], d1: r => r.v[1], d2: r => r.v[2], d3: r => r.v[3] };
+const NUMSORT = new Set(['debe', 'haber', 'saldo', 'neto', 'filas', 'imp', 'pag', 'pend', 'dias', 'var', 'd0', 'd1', 'd2', 'd3']);
 function cmpVal(a, b) {
   if (Array.isArray(a)) { for (let i = 0; i < a.length; i++) { const c = cmpVal(a[i], b[i]); if (c) return c; } return 0; }
   if (typeof a === 'number' && typeof b === 'number') return a - b;
@@ -1732,6 +1749,62 @@ function renderPend() {
   </table></div>`;
 }
 
+/* Saldos a fecha: saldo de cada proveedor o cliente (Debe − Haber de sus filas) al final de cada fecha elegida.
+   Usa todas las filas (también cobros sin S/N), sin período ni «Más filtros»: solo buscador por nombre/RUT, el elegido y almacén. */
+const SAL_MAX = 4;
+const salFix = () => { S.salDates = [...new Set(S.salDates.filter(Boolean))].sort(); };
+const prevMonthEnd = iso => isoOf(new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 0));
+function salProvMatch(r) {
+  if (!F.qn) return true;
+  const pi = S.provInfo.get(r.prov), t = normS([r.prov, r.rut, ...(pi ? pi.aliases : [])].join(' '));
+  return t.includes(F.qn) || (!!F.qc && t.replace(/[\s\/.\-]/g, '').includes(F.qc.replace(/[.\-]/g, '')));
+}
+function saldoModel() {
+  const ds = S.salDates, map = new Map();
+  for (const mv of S.movs) {
+    if ((F.prov && mv.prov !== F.prov) || F.offAlms.has(mv.alk)) continue;
+    let r = map.get(mv.prov);
+    if (!r) { r = { prov: mv.prov, rut: '', emp: false, v: ds.map(() => 0), last: ds.map(() => '') }; map.set(mv.prov, r); }
+    if (!r.rut && mv.rut) r.rut = mv.rut; if (mv.emp) r.emp = true;
+    const d = mv.dIso || '', net = mv.debe - mv.haber;
+    for (let i = 0; i < ds.length; i++) if (d <= ds[i]) { r.v[i] += net; if (d > r.last[i]) r.last[i] = d; }
+  }
+  let rows = [...map.values()].filter(salProvMatch);
+  const nAll = rows.length;
+  for (const r of rows) r.var = r.v.length ? r.v[r.v.length - 1] - r.v[0] : 0;
+  if (S.salZero) rows = rows.filter(r => r.v.some(x => x !== 0));
+  rows = colSorted('saldos', rows.sort((a, b) => a.prov.localeCompare(b.prov, 'es')));
+  const tot = ds.map((_, i) => rows.reduce((a, r) => a + r.v[i], 0));
+  return { ds, rows, tot, nAll };
+}
+const salCols = ds => [{ k: 'prov', t: 'Proveedor o Cliente', w: 290 }, { k: 'rut', t: 'RUT/CI', w: 134 },
+  ...ds.map((d, i) => ({ k: 'd' + i, t: 'Saldo al ' + isoDisp(d), w: 150, num: 1, cls: 'saldo', tip: 'sSaldo' })),
+  ...(ds.length > 1 ? [{ k: 'var', t: 'Variación', w: 140, num: 1, cls: 'saldo', tip: 'sVar' }] : []),
+  { k: 'ult', t: 'Último movimiento', w: 130, tip: 'sUlt' }];
+function renderSaldos() {
+  const M = saldoModel(), cols = salCols(M.ds), n = M.ds.length, last = M.ds[n - 1];
+  const dates = S.salDates.map((d, i) => `<span class="sal-date"><input type="date" value="${d}" min="1900-01-01" max="2999-12-31" data-sal-i="${i}" aria-label="Saldo al">${n > 1 ? `<button type="button" class="sal-x" data-sal-x="${i}" aria-label="Quitar esta fecha" title="Quitar esta fecha">×</button>` : ''}</span>`).join('');
+  const bar = `<div class="pend-bar"><div class="chipset"><span class="chip-label">Saldo al${tip(TIPS.sFechas)}</span>${dates}${n < SAL_MAX ? '<button type="button" class="chip" data-sal-add>+ Otra fecha</button>' : ''}</div>
+    <label class="sal-zero"><input type="checkbox" data-sal-zero ${S.salZero ? 'checked' : ''}>Ocultar saldos en cero</label>${tip(TIPS.sCero)}
+    ${last ? `<span class="pend-sum">Saldo al ${isoDisp(last)} <b>${moneyS(M.tot[n - 1])}</b> · ${plural(M.rows.length, 'proveedor o cliente', 'proveedores o clientes')}</span>` : ''}</div>`;
+  if (!M.rows.length) return hintHTML('saldos') + bar + emptyState(n ? (S.salZero ? ' Nadie tiene saldo distinto de 0 en esas fechas. Destildá «Ocultar saldos en cero» para verlos igual.' : '') : ' Elegí una fecha.');
+  const ult = r => r.last[n - 1] ? isoDisp(r.last[n - 1]) : '<span class="zero">—</span>';
+  const rowOf = r => `<tr class="ln clickable" data-sal-prov="${esc(r.prov)}" tabindex="0" title="Ver su estado de cuenta"><td class="stick"><span class="prov" title="${esc(r.prov)}"><span class="pn">${esc(r.prov)}</span>${r.emp ? '<span class="tag">Empleado</span>' : ''}</span></td>
+    <td class="mono">${r.rut ? esc(r.rut) : '<span class="zero">—</span>'}</td>${r.v.map(c => `<td class="num saldo">${moneyH(c)}</td>`).join('')}${n > 1 ? `<td class="num saldo">${moneyH(r.var)}</td>` : ''}<td class="c-fecha">${ult(r)}</td></tr>`;
+  const vals = Object.fromEntries(M.tot.map((c, i) => ['d' + i, moneyH(c)]));
+  if (n > 1) vals.var = moneyH(M.tot[n - 1] - M.tot[0]);
+  return hintHTML('saldos') + bar + `<div class="tablewrap"><table class="ledger saldos">${thead(cols, 'saldos')}
+    <tbody>${M.rows.map(rowOf).join('')}</tbody>
+    <tfoot>${spanRow(cols, `Total · ${plural(M.rows.length, 'proveedor o cliente', 'proveedores o clientes')}`, vals)}</tfoot>
+  </table></div>`;
+}
+function saldosExport() {
+  const M = saldoModel(), n = M.ds.length;
+  return { name: 'saldos-a-fecha', sheet: 'Saldos a fecha',
+    header: ['Proveedor o Cliente', 'RUT/CI', ...M.ds.map(d => 'Saldo al ' + isoDisp(d)), ...(n > 1 ? ['Variación'] : []), 'Último movimiento'],
+    rows: M.rows.map(r => [r.prov, r.rut, ...r.v.map(c => ({ c })), ...(n > 1 ? [{ c: r.var }] : []), isoDisp(r.last[n - 1])]) };
+}
+
 /* Selector de columnas */
 function renderColMenu() {
   const t = TV(); if (!COLS[t]) return;
@@ -1817,18 +1890,19 @@ function renderSummary() {
 
 function renderCounts() {
   const nE = S.lines.filter(lineMatch).length, nP = S.lines.filter(L => (L.cat === 'pago' || L.cat === 'suelto') && lineMatch(L)).length, nX = S.movs.filter(movMatch).length;
-  const nD = S.pend.filter(pendMatch).length;
+  const nD = S.pend.filter(pendMatch).length, SM = saldoModel(), salW = S.dir === 'cli' ? ['cliente', 'clientes'] : ['proveedor', 'proveedores'];
+  $('#c-saldos').textContent = int(SM.rows.length);
   $('#c-estado').textContent = int(nE); $('#c-pagos').textContent = int(nP); $('#c-extracto').textContent = int(nX); $('#c-pend').textContent = int(nD);
   const nM = S.lines.filter(L => L.mezcla && lineMatch(L)).length; $('#c-mezcla').textContent = int(nM);
   $('#c-medios').textContent = S.hasMedio ? int(medioModel().groups.length) : '';
   const cv = $('#c-verificacion'); cv.textContent = S.checks.allOk ? '✓' : '!'; cv.className = 'count ' + (S.checks.allOk ? 'ok' : 'fail');
-  const totals = { estado: [nE, S.lines.length, 'línea', 'líneas'], pagos: [nP, S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length, 'pago', 'pagos'], medios: [nP, S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length, 'pago', 'pagos'], extracto: [nX, S.movs.length, 'fila', 'filas'], mezcla: [nM, S.nMezcla, 'pago', 'pagos'], pend: [nD, S.pend.filter(mv => !S.pendOff.has(mv.pend.est)).length, 'documento', 'documentos'] }[S.tab];
+  const totals = { estado: [nE, S.lines.length, 'línea', 'líneas'], pagos: [nP, S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length, 'pago', 'pagos'], medios: [nP, S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length, 'pago', 'pagos'], extracto: [nX, S.movs.length, 'fila', 'filas'], mezcla: [nM, S.nMezcla, 'pago', 'pagos'], pend: [nD, S.pend.filter(mv => !S.pendOff.has(mv.pend.est)).length, 'documento', 'documentos'], saldos: [SM.rows.length, SM.nAll, ...salW] }[S.tab];
   $('#resultCount').textContent = totals ? `${int(totals[0])} de ${plural(totals[1], totals[2], totals[3])}` : '';
 }
 
 function renderView() {
   const v = $('#view');
-  const html = S.tab === 'pend' ? renderPend() : S.tab === 'estado' ? renderEstado() : S.tab === 'pagos' || S.tab === 'mezcla' ? renderPagos() : S.tab === 'extracto' ? renderExtracto() : S.tab === 'medios' ? renderMedios() : renderVerif();
+  const html = S.tab === 'saldos' ? renderSaldos() : S.tab === 'pend' ? renderPend() : S.tab === 'estado' ? renderEstado() : S.tab === 'pagos' || S.tab === 'mezcla' ? renderPagos() : S.tab === 'extracto' ? renderExtracto() : S.tab === 'medios' ? renderMedios() : renderVerif();
   const wrap = v.querySelector('.tablewrap'); const top = wrap ? wrap.scrollTop : 0, left = wrap ? wrap.scrollLeft : 0;
   v.innerHTML = WHO(html);
   for (const tb of v.querySelectorAll('table.ledger > tbody')) { let z = 0; for (const tr of tb.children) { if (tr.classList.contains('ln')) { tr.classList.toggle('z', z % 2 === 1); z++; } else if (tr.classList.contains('sec-head')) z = 0; } }
@@ -1990,6 +2064,7 @@ function populate() {
   $('#concept').innerHTML = S.concepts.map(c => `<option ${c === S.concept ? 'selected' : ''}>${esc(c)}</option>`).join('');
   $('#splitProv').checked = S.splitProv; $('#byRut').checked = S.byRut;
   S.isoMin = dIsos[0] || ''; S.isoMax = dIsos[dIsos.length - 1] || '';
+  S.salDates = S.isoMax ? [S.isoMax] : [];
   applyWhoStatic();
 }
 
@@ -2140,7 +2215,7 @@ function controlExport() {
     rows: S.lines.filter(L => L.cat === 'pago').map(L => { const k = C.per.get(L.id); return [L.ref, L.prov, k.e.n, { c: k.e.debe }, { c: k.e.haber }, { c: L.debe }, { c: L.haber }, { c: k.dif }, k.ok ? 'Cuadra' : 'Revisar']; }) };
 }
 const whoT = t => (t.header = t.header.map(WHO), t);
-const currentExport = () => whoT(S.tab === 'pend' ? pendExport() : S.tab === 'medios' ? mediosExport() : TV() === 'pagos' ? pagosExport() : S.tab === 'extracto' ? extractoExport() : S.tab === 'verificacion' ? controlExport() : estadoExport());
+const currentExport = () => whoT(S.tab === 'saldos' ? saldosExport() : S.tab === 'pend' ? pendExport() : S.tab === 'medios' ? mediosExport() : TV() === 'pagos' ? pagosExport() : S.tab === 'extracto' ? extractoExport() : S.tab === 'verificacion' ? controlExport() : estadoExport());
 const cellTxt = v => (v && typeof v === 'object') ? plainNum(v.c) : String(v ?? '');
 function toDelimited(t, d) {
   const q = s => (s.includes(d) || /["\n\r]/.test(s)) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -2194,7 +2269,7 @@ async function exportXLSX() {
     const det = extractoExport(S.movs.filter(mv => ids.has(mv.line.id)));
     det.sheet = 'Detalle trazabilidad';
     const extra = S.hasMedio ? [mediosResumenExport(), ...(medioModel().nCheques ? [chequesExport()] : []), mediosExport()] : [];
-    for (const t of [est, pagosExport(), pendExport(), ...extra, det, controlExport()].map(whoT)) {
+    for (const t of [est, pagosExport(), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport()].map(whoT)) {
       const aoa = [t.header, ...t.rows.map(r => r.map(v => (v && typeof v === 'object') ? v.c / 100 : v))];
       const ws = X.utils.aoa_to_sheet(aoa);
       const range = X.utils.decode_range(ws['!ref']);
@@ -2341,7 +2416,7 @@ function buildPDF(opts) {
   const newPage = () => {
     doc.addPage();
     if (doc.count > 1) {
-      doc.text(M, 30, `${almacen} · ${opts.pend ? 'Pendientes sin pagar' : 'Estado de cuenta'}${F.prov ? ' · ' + F.prov : ''}`.toUpperCase(), { size: 6.8, bold: true, color: PC.muted, cs: 0.4 });
+      doc.text(M, 30, `${almacen} · ${opts.pend ? 'Pendientes sin pagar' : opts.saldos ? 'Saldos a fecha' : 'Estado de cuenta'}${F.prov ? ' · ' + F.prov : ''}`.toUpperCase(), { size: 6.8, bold: true, color: PC.muted, cs: 0.4 });
       doc.line(M, 37, W - M, 37, PC.line, 0.6);
       y = 54;
     } else y = M;
@@ -2404,6 +2479,30 @@ function buildPDF(opts) {
     return { bytes: doc.output(`${title}${F.prov ? ' · ' + F.prov : ''}`), pages: total };
   }
 
+  /* Saldos a fecha: listado con un saldo por cada fecha elegida */
+  if (opts.saldos) {
+    const SM = saldoModel(), n = SM.ds.length, last = SM.ds[n - 1], who = S.dir === 'cli' ? 'Clientes' : 'Proveedores';
+    newPage();
+    doc.text(M, y + 8, `${almacen} · Extracto de tesorería`.toUpperCase(), { size: 7.2, bold: true, color: PC.muted, cs: 0.6 });
+    y += 32; doc.text(M, y, `Saldos al ${isoDisp(last)} - ${who}`, { size: 22, bold: true });
+    if (F.prov) { y += 18; doc.text(M, y, F.prov, { size: 12, bold: true, color: PC.accent }); }
+    y += 16; doc.text(M, y, `Archivo ${S.fileName} · Generado el ${stamp}`, { size: 7.8, color: PC.muted });
+    const fl = [`Fechas: ${SM.ds.map(isoDisp).join(', ')}.`];
+    if (F.q) fl.push(`Búsqueda «${F.q}».`);
+    if (F.offAlms.size) fl.push(`Almacén: ${almOnLabels().join(', ')}.`);
+    if (S.salZero) fl.push('Sin los que tienen saldo 0 en todas las fechas.');
+    const legend = `Saldo = Debe − Haber de todas las filas del extracto hasta el final de cada día${S.hasFPago ? ' (los pagos por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente debe.' : 'Negativo: se le debe al proveedor.'}${n > 1 ? ' Variación = último saldo − primero.' : ''}`;
+    for (const l of wrap(fl.join(' ') + ' ' + legend, false, 7.8, UW)) { y += 11; doc.text(M, y, l, { size: 7.8, color: PC.muted }); }
+    y += 14;
+    const aw = land ? 86 : 74;
+    const cols = [{ t: WHO('Proveedor o Cliente') }, { t: 'RUT/CI', w: land ? 72 : 62 }, ...SM.ds.map(d => ({ t: 'Saldo al ' + isoDisp(d), w: aw, a: 'r' })),
+      ...(n > 1 ? [{ t: 'Variación', w: aw, a: 'r' }] : []), { t: 'Último mov.', w: land ? 58 : 52 }];
+    const sty = (k0) => Object.assign([], { 1: { color: PC.muted } }, ...SM.ds.map((_, i) => ({ [2 + i]: k0 })), { [cols.length - 1]: { color: PC.muted } });
+    const rows = SM.rows.map(r => ({ type: 'row', cells: [r.prov + (r.emp ? ' (empleado)' : ''), r.rut, ...r.v.map(money), ...(n > 1 ? [money(r.var)] : []), isoDisp(r.last[n - 1])], st: sty({ bold: true }) }));
+    rows.push({ type: 'total', span: 2, cells: [`Total · ${plural(SM.rows.length, S.dir === 'cli' ? 'cliente' : 'proveedor', who.toLowerCase())}`, '', ...SM.tot.map(money), ...(n > 1 ? [money(SM.tot[n - 1] - SM.tot[0])] : []), ''] });
+    table(cols, rows);
+    return finish(`Saldos al ${isoDisp(last)}`);
+  }
   /* Pendientes sin pagar: documento propio, con los filtros y estados elegidos en la pestaña */
   if (opts.pend) {
     const list = pendList(), who = S.dir === 'cli' ? 'Clientes' : 'Proveedores';
@@ -2626,6 +2725,7 @@ function buildPDF(opts) {
 }
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 function pdfScope() {
+  if (S.tab === 'saldos') { const SM = saldoModel(); return `Incluye ${plural(SM.rows.length, 'proveedor o cliente', 'proveedores o clientes')} con su saldo al ${SM.ds.map(isoDisp).join(', ')}. Usa el buscador, el proveedor o cliente elegido, el almacén y el orden que tenés ahora en la pestaña.`; }
   if (S.tab === 'pend') {
     const l = pendList(), est = S.pendDefs.filter(d => !S.pendOff.has(d.k)).map(d => d.label);
     return `Incluye ${plural(l.length, 'documento pendiente', 'documentos pendientes')} (${est.join(', ') || 'ningún estado'}), con un total pendiente de ${money(l.reduce((a, mv) => a + mv.pend.pend, 0))}. Usa los filtros, los estados, el orden y las columnas que tenés ahora en la pestaña${!F.prov ? '; si hay varios, va agrupado por proveedor o cliente con su subtotal' : ''}.`;
@@ -2642,10 +2742,10 @@ function showAlert(msg) { const a = $('#alert'); a.innerHTML = `<b>No se pudo le
 /* ---------- eventos ---------- */
 function setTabSel(t) { S.tab = t; $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t))); }
 function setTab(t, push) {
-  if (!['estado', 'pagos', 'medios', 'extracto', 'pend', 'mezcla', 'verificacion'].includes(t) || (t === 'medios' && !S.hasMedio) || (t === 'mezcla' && !S.nMezcla)) t = 'estado';
+  if (!['estado', 'pagos', 'medios', 'extracto', 'pend', 'saldos', 'mezcla', 'verificacion'].includes(t) || (t === 'medios' && !S.hasMedio) || (t === 'mezcla' && !S.nMezcla)) t = 'estado';
   S.tab = t; closePop();
   $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-  $('#filters').classList.toggle('verif-mode', t === 'verificacion');
+  $('#filters').classList.toggle('verif-mode', t === 'verificacion'); $('#filters').classList.toggle('saldo-mode', t === 'saldos');
   if (push) { try { history.replaceState(null, '', '#' + t); } catch (e) {} }
   render();
 }
@@ -2716,6 +2816,11 @@ $('#view').addEventListener('click', e => {
   if (hx) { store.set('hint-oculto-' + hx.dataset.hintX, '1'); hx.closest('.hint').remove(); return; }
   const pc = e.target.closest('[data-pend]');
   if (pc) { const k = pc.dataset.pend; S.pendOff.has(k) ? S.pendOff.delete(k) : S.pendOff.add(k); store.set('pendientes-ocultos', JSON.stringify([...S.pendOff].filter(k => k !== 'sinns'))); render(); return; }
+  if (e.target.closest('[data-sal-add]')) { S.salDates.push(prevMonthEnd(S.salDates[0] || S.isoMax)); salFix(); render(); return; }
+  const sx = e.target.closest('[data-sal-x]');
+  if (sx) { S.salDates.splice(+sx.dataset.salX, 1); render(); return; }
+  const sp = e.target.closest('tr[data-sal-prov]');
+  if (sp) { chooseProv(sp.dataset.salProv); setTab('estado', true); return; }
   const th = e.target.closest('th[data-sort]');
   if (th) { cycleSort(TV(), th.dataset.sort); S.keepScroll = true; render(); return; }
   const tile = e.target.closest('[data-mtile]');
@@ -2738,8 +2843,27 @@ $('#view').addEventListener('click', e => {
   const sec = e.target.closest('tr[data-sec]'); if (sec) return toggleSec(sec.dataset.sec);
   const tr = e.target.closest('tr.clickable[data-line]'); if (tr && !e.target.closest('.detail')) toggleLine(tr.dataset.line);
 });
+/* Fecha del saldo: se aplica al salir del campo o tras un momento sin tocarla (si se redibujara enseguida, cortaría
+   la fecha a medio escribir: cambiar el día ya avisa un cambio). Después vuelve a poner el cursor en esa fecha. */
+let salT = null;
+function salLater(v, ms) {
+  clearTimeout(salT);
+  salT = setTimeout(() => {
+    salT = null; const had = document.activeElement && document.activeElement.matches('[data-sal-i]');
+    salFix(); render();
+    if (had) { const i = S.salDates.indexOf(v), el = i >= 0 && $(`#view [data-sal-i="${i}"]`); if (el) el.focus({ preventScroll: true }); }
+  }, ms);
+}
+$('#view').addEventListener('focusout', e => { if (salT && e.target.matches && e.target.matches('[data-sal-i]')) salLater(e.target.value, 0); });
+$('#view').addEventListener('change', e => {
+  const di = e.target.closest('[data-sal-i]');
+  // Mientras se escribe el año el navegador avisa fechas como 0002-…: se espera a que tenga 4 cifras de verdad
+  if (di) { if (/^(19|2\d)\d\d-\d\d-\d\d$/.test(di.value)) { S.salDates[+di.dataset.salI] = di.value; salLater(di.value, 1200); } return; }
+  if (e.target.matches('[data-sal-zero]')) { S.salZero = e.target.checked; render(); }
+});
 $('#view').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
+  if (e.target.matches && e.target.matches('tr[data-sal-prov]')) { e.preventDefault(); chooseProv(e.target.dataset.salProv); setTab('estado', true); return; }
   const own = e.target.tagName === 'TR' ? e.target : null;
   if (own && own.dataset.mitem) { e.preventDefault(); return toggleIn(S.openMItem, own.dataset.mitem, `#view tr[data-mitem="${CSS.escape(own.dataset.mitem)}"]`); }
   if (own && own.dataset.medio) { e.preventDefault(); return toggleIn(S.openMedio, own.dataset.medio, `#view tr[data-medio="${CSS.escape(own.dataset.medio)}"]`); }
@@ -2783,8 +2907,8 @@ window.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefaul
 
 /* ---------- PDF: diálogo ---------- */
 $('#pdfBtn').addEventListener('click', () => {
-  const pend = S.tab === 'pend';
-  $('#pdfTitle').textContent = pend ? 'Exportar pendientes a PDF' : 'Exportar a PDF'; $('#pdfEstadoOpts').hidden = pend;
+  const pend = S.tab === 'pend', sal = S.tab === 'saldos';
+  $('#pdfTitle').textContent = pend ? 'Exportar pendientes a PDF' : sal ? 'Exportar saldos a PDF' : 'Exportar a PDF'; $('#pdfEstadoOpts').hidden = pend || sal;
   $('#pdfScope').textContent = WHO(pdfScope()); $('#pdfModal').hidden = false; $('#pdfGo').focus();
 });
 $('#pdfOrient').addEventListener('change', () => { $('#pdfScope').textContent = WHO(pdfScope()); });
@@ -2794,10 +2918,10 @@ $('#pdfGo').addEventListener('click', async () => {
   const btn = $('#pdfGo'); btn.disabled = true; btn.textContent = 'Generando…';
   await new Promise(r => setTimeout(r, 30));
   try {
-    const pend = S.tab === 'pend';
-    const r = buildPDF({ pend, detalle: $('#pdfDetalle').checked, verif: $('#pdfVerif').checked, medios: S.hasMedio && $('#pdfMedios').checked, orient: $('#pdfOrient').value });
+    const pend = S.tab === 'pend', saldos = S.tab === 'saldos';
+    const r = buildPDF({ pend, saldos, detalle: $('#pdfDetalle').checked, verif: $('#pdfVerif').checked, medios: S.hasMedio && $('#pdfMedios').checked, orient: $('#pdfOrient').value });
     $('#pdfModal').hidden = true;
-    await offer(`${pend ? 'pendientes-sin-pagar' : 'estado-de-cuenta'}${F.prov ? '-' + slug(F.prov) : ''}.pdf`, r.bytes);
+    await offer(`${pend ? 'pendientes-sin-pagar' : saldos ? 'saldos-a-fecha' : 'estado-de-cuenta'}${F.prov ? '-' + slug(F.prov) : ''}.pdf`, r.bytes);
   } catch (e) { toast('No se pudo generar el PDF. Probá con menos líneas o sin el anexo.'); }
   finally { btn.disabled = false; btn.textContent = 'Generar PDF'; }
 });
