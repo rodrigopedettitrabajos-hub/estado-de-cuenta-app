@@ -10,8 +10,8 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/version.json')) return;
   const net = fetch(new Request(req, { cache: 'no-cache' })).then(r => {
-    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-    return r;
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r; }
+    return caches.match(req, { ignoreSearch: true }).then(c => c || r); // servidor con error: mejor lo guardado
   });
   const saved = () => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('./') : undefined));
   const slow = new Promise(ok => setTimeout(ok, 4000));
