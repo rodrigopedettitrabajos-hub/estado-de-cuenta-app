@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227141356">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227145556">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -10,7 +10,7 @@
 /* Layout: libro de trabajo contable — cabecera con archivo, banda de resumen, pestañas y un panel único con filtros arriba y tabla de encabezado fijo */
 :root{
   --bg:#EEF1EE; --surface:#FFFFFF; --sunken:#F4F6F4; --sunken-2:#E8ECE8;
-  --ink:#16201B; --muted:#58635D; --faint:#69726D; --line:#DCE1DC; --line-strong:#C3CAC4;
+  --ink:#16201B; --muted:#58635D; --faint:#616A65; --line:#DCE1DC; --line-strong:#C3CAC4;
   --accent:#2E43A3; --accent-soft:#E7EAF8; --on-accent:#FFFFFF;
   --debe:#1B6A4D; --haber:#A3412C; --pay:#1B6A4D; --fac:#16201B; --zebra:#F7F9F7;
   --ok:#1B6A4D; --ok-soft:#DEF0E6; --warn:#8A5D00; --warn-soft:#F6ECD1; --pend:#C2410C; --fail:#B42318; --fail-soft:#FBE3DF;
@@ -22,7 +22,7 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0F1311; --surface:#161B18; --sunken:#1B211E; --sunken-2:#232A26;
-  --ink:#E4E9E5; --muted:#A0AAA4; --faint:#77817B; --line:#2A312D; --line-strong:#3A433E;
+  --ink:#E4E9E5; --muted:#A0AAA4; --faint:#8E9892; --line:#2A312D; --line-strong:#3A433E;
   --accent:#A3AFF7; --accent-soft:#232B4F; --on-accent:#10153A;
   --debe:#6FCBA1; --haber:#F09A86; --pay:#6FCBA1; --fac:#E4E9E5; --zebra:#191E1B;
   --ok:#6FCBA1; --ok-soft:#173129; --warn:#E6BE60; --warn-soft:#352B14; --pend:#F59A4C; --fail:#F38D80; --fail-soft:#3E1E1A;
@@ -32,7 +32,7 @@
 }}
 :root[data-theme="dark"]{
   --bg:#0F1311; --surface:#161B18; --sunken:#1B211E; --sunken-2:#232A26;
-  --ink:#E4E9E5; --muted:#A0AAA4; --faint:#77817B; --line:#2A312D; --line-strong:#3A433E;
+  --ink:#E4E9E5; --muted:#A0AAA4; --faint:#8E9892; --line:#2A312D; --line-strong:#3A433E;
   --accent:#A3AFF7; --accent-soft:#232B4F; --on-accent:#10153A;
   --debe:#6FCBA1; --haber:#F09A86; --pay:#6FCBA1; --fac:#E4E9E5; --zebra:#191E1B;
   --ok:#6FCBA1; --ok-soft:#173129; --warn:#E6BE60; --warn-soft:#352B14; --pend:#F59A4C; --fail:#F38D80; --fail-soft:#3E1E1A;
@@ -130,9 +130,10 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .sal-date:focus-within{box-shadow:0 0 0 2px var(--accent-soft)}
 .sal-x{appearance:none;border:0;background:none;color:var(--accent);font-size:15px;line-height:1;cursor:pointer;padding:0 4px;border-radius:50%}
 .sal-x:hover{background:var(--surface)}
+.sal-emp{font-size:12.5px;color:var(--muted)}
 .sal-zero{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
 .pend-sum b{color:var(--ink);font-variant-numeric:tabular-nums}
-.chip .n{font-family:var(--font-mono);font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+.chip .n{font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums}
 .tools{align-items:center;gap:8px 14px}
 .result-count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .spacer{flex:1 1 auto}
@@ -380,7 +381,7 @@ body.no-data .hio-head{display:none}
 .hio-prog-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted)}
 .hio-bar{height:8px;border-radius:99px;background:var(--sunken,var(--line));overflow:hidden}
 .hio-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s linear}
-.hio-err{color:var(--neg,#b42318);font-size:13px}
+.hio-err{color:var(--fail);font-size:13px}
 body.no-data .summary,body.no-data .tabs,body.no-data .panel,body.no-data .file-chip,body.no-data #fileLabel{display:none}
 
 /* Orden por encabezado */
@@ -509,6 +510,20 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
   .tabs{flex-wrap:wrap}
   .detail>td{padding-left:12px}
 }
+@media (max-width:1450px){.ledger.estado>thead>tr>th,.ledger.estado>tbody>tr.ln>td,.ledger.estado>tfoot>tr>td{padding-inline:6px}}
+@media (max-width:1150px){.tabs{flex-wrap:wrap}}
+.ledger .sec-m{display:none}
+@media (max-width:520px){
+  .ledger .sec-m{display:block;margin:3px 0 0 14px;font-size:12.5px}
+  body.fullview .fmain,body.fullview .fadv{display:none}
+}
+@media (hover:none){
+  .pop-opt .po-only{visibility:visible;padding:8px 10px;margin:-8px 0}
+  .pop-opt .po-l:has(.po-sub){white-space:normal}
+  .tip{width:24px;height:24px;font-size:12px}
+  .cf-btn{width:28px;height:28px;opacity:1}
+  .linkbtn{padding-block:6px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -523,11 +538,11 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
       <div class="file-chip"><span class="file-name" id="fileName"></span><span class="file-sub" id="fileSub"></span></div>
       <button class="btn" id="themeBtn" type="button" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg><span id="themeLbl">Modo oscuro</span></button>
       <button class="btn" id="guideBtn" aria-controls="guide" aria-expanded="false">Cómo funciona</button>
-      <button class="btn btn-icon" id="rulesBtn" type="button" title="Reglas de consolidación" aria-label="Reglas de consolidación"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="btn btn-icon" id="rulesBtn" type="button" title="Reglas de consolidación" aria-label="Reglas de consolidación"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Reglas de cómo se arma el estado de cuenta: si es de proveedores o clientes, si se unifican nombres por RUT y los números de exportación de HIOFFICE. Normalmente no hace falta tocarlas.">?</button>
       <span class="hio-head" id="hioHead"><span class="hio-k">Actualizar</span><button type="button" class="btn" data-hio-upd="cli">Clientes</button><button type="button" class="btn" data-hio-upd="prov">Proveedores</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Baja de HIOFFICE el estado de cuenta actualizado de Clientes o de Proveedores y lo abre en lugar del actual. Puede tardar hasta un minuto.">?</button></span>
       <span class="inst" id="installBox" hidden><button type="button" class="btn" id="installBtn">Instalar como app</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Agrega la página como una app, con su ícono, en el celular o en la PC, para abrirla directo. Las versiones nuevas llegan solas. Los extractos que abras quedan solo en ese equipo.">?</button></span>
       <span class="inst" id="updCheckBox" hidden><button type="button" class="btn" id="updCheckBtn">Buscar actualización</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Revisa ahora si hay una versión nueva de la página. Igual se revisa sola al abrirla y cada 30 minutos.">?</button></span>
-      <label class="btn btn-primary" for="fileInput" tabindex="0" id="fileLabel">Cargar CSV</label>
+      <label class="btn btn-primary" for="fileInput" tabindex="0" id="fileLabel">Cargar CSV</label><button type="button" class="tip" aria-label="Ayuda" data-tip="Abre un extracto que ya exportaste de HIOFFICE como CSV, en lugar del que estás viendo. El archivo se lee en este equipo: no se sube a ningún lado.">?</button>
       <input type="file" id="fileInput" accept=".csv,.txt,text/csv,text/comma-separated-values,text/plain,application/vnd.ms-excel" hidden>
     </div>
   </header>
@@ -581,7 +596,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
       <div class="frow fmain">
         <div class="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="q" type="search" placeholder="Buscar proveedor o cliente, RUT, Nº factura o S/N Pago" aria-label="Buscar" autocomplete="off"></div><button type="button" class="tip" aria-label="Ayuda" data-tip="Busca en todo: nombre, RUT, Nº de factura, S/N Pago (ej. PAG 708) o número de fila (#272). Atajo: tecla /.">?</button>
         <div class="fprov"><div class="combo" id="provCombo"><input id="prov" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="provList" placeholder="Todos" autocomplete="off" spellcheck="false"><button type="button" class="combo-clear" id="provClear" aria-label="Quitar el filtro" title="Ver todos" hidden>×</button><div class="combo-list" id="provList" role="listbox" hidden></div></div><button type="button" class="tip" aria-label="Ayuda" data-tip="Elegí un proveedor o cliente para ver solo su estado de cuenta; el saldo pasa a ser el suyo. Escribí parte del nombre o del RUT. El número es su cantidad de líneas.">?</button></div>
-        <span class="ddw"><button type="button" class="dd" data-dd="period" id="dd-period" aria-haspopup="dialog" aria-expanded="false"><span class="dd-k">Período</span><span class="dd-v" id="v-period"></span><svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Elegí qué fechas de factura ver: este mes, el mes anterior, los últimos 30 días o un rango personalizado. Un pago consolidado usa la fecha de la última factura que incluye.">?</button></span>
+        <span class="ddw"><button type="button" class="dd" data-dd="period" id="dd-period" aria-haspopup="dialog" aria-expanded="false"><span class="dd-k">Período</span><span class="dd-v" id="v-period"></span><svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Elegí qué fechas ver: este mes, el mes anterior, los últimos 30 días o un rango personalizado. Las facturas cuentan por su fecha y los pagos por su fecha de pago o cobro; si el extracto no la trae, por la de la última factura que incluyen.">?</button></span>
         <span class="ddw" hidden><button type="button" class="dd" data-dd="alm" id="dd-alm" aria-haspopup="dialog" aria-expanded="false"><span class="dd-k">Almacén</span><span class="dd-v" id="v-alm"></span><svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Elegí de qué almacenes ver movimientos. Están agrupados por empresa (lo que va antes del «-»): tildá o destildá la empresa entera, o tocá la flechita para elegir sucursal por sucursal. Si el extracto trae la columna Sucursal, cada sucursal aparece adentro de su empresa. Con «solo» te quedás únicamente con esa empresa o sucursal. El número es su cantidad de filas.">?</button></span>
         <button type="button" class="dd dd-more" id="moreBtn" aria-expanded="false" aria-controls="fBody"><span class="dd-k">Más filtros</span><span class="fbadge" id="fBadge" hidden></span><svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Muestra filtros menos usados: tipo de movimiento, documento, medio de pago, pagos especiales y empleados. El número indica cuántos de ellos tenés cambiados.">?</button>
       </div>
@@ -601,10 +616,10 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
             <option value="mov">Movimiento</option>
             <option value="tipo">Tipo de documento</option>
           </select><button type="button" class="tip" aria-label="Ayuda" data-tip="Separa la tabla en bloques (por proveedor o cliente, mes, movimiento o tipo de documento), cada uno con subtotales de Debe, Haber y saldo. Tocá el encabezado gris de un bloque para abrirlo o cerrarlo.">?</button></div>
-        <button class="btn btn-ghost" id="toggleAll" hidden>Contraer todo</button>
+        <button class="btn btn-ghost" id="toggleAll" hidden>Contraer todo</button><span id="toggleAllTip" hidden><button type="button" class="tip" aria-label="Ayuda" data-tip="Abre o cierra de una vez todos los bloques de la tabla.">?</button></span>
         <span data-only="estado pagos extracto pend"><span class="ddw"><button type="button" class="dd" data-dd="cols" id="dd-cols" aria-haspopup="dialog" aria-expanded="false"><span class="dd-k">Columnas</span><span class="dd-v" id="v-cols"></span><svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Elegí qué columnas ver en la tabla. Lo que ocultes tampoco sale en Copiar, CSV, Excel ni PDF. Se recuerda para la próxima vez.">?</button></span></span>
         <span class="spacer"></span>
-        <button class="btn btn-ghost" id="clear">Limpiar filtros</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Vuelve todo a como estaba al abrir: sin búsqueda, todas las fechas, todos los almacenes y el orden normal de las columnas.">?</button>
+        <button class="btn btn-ghost" id="clear">Limpiar filtros</button><button type="button" class="tip" aria-label="Ayuda" data-tip="Vuelve todo a como estaba al abrir: sin búsqueda, todas las fechas, todos los almacenes y el orden normal de las columnas. No cambia Agrupar ni Columnas.">?</button>
         <button class="btn" id="fullBtn" aria-pressed="false" title="Mostrar solo la tabla, ocupando toda la ventana (Esc para salir)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fullLbl">Pantalla completa</span></button><button type="button" class="tip" aria-label="Ayuda" data-tip="Esconde el resumen y deja solo la tabla ocupando toda la ventana. Se sale con el mismo botón o con Esc.">?</button>
         <div class="export">
           <button class="btn" id="copyBtn" title="Copia la tabla de esta pestaña para pegarla en Excel o Sheets">Copiar tabla</button>
@@ -643,7 +658,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
       <label class="check" for="pdfVerif"><input type="checkbox" id="pdfVerif" checked> Resumen de la verificación</label>
       <span class="sub">Los controles de la pestaña Verificación, al final del documento.</span>
     </div>
-    <div class="field inline"><label for="pdfOrient">Hoja</label><select id="pdfOrient"><option value="landscape">A4 horizontal</option><option value="portrait">A4 vertical (menos columnas)</option></select></div>
+    <div class="field inline"><label for="pdfOrient">Hoja</label><select id="pdfOrient"><option value="landscape">A4 horizontal</option><option value="portrait">A4 vertical (menos columnas)</option></select> <button type="button" class="tip" aria-label="Ayuda" data-tip="Horizontal entra con más columnas. En vertical se sacan las menos necesarias; abajo dice cuáles.">?</button></div>
     <div class="modal-actions"><button class="btn btn-ghost" id="pdfCancel">Cancelar</button><button class="btn btn-primary" id="pdfGo">Generar PDF</button></div>
   </div>
 </div>
@@ -671,7 +686,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
           <p>Define el sentido de los importes. En proveedores lo pagado es Debe − Haber; en clientes, Haber − Debe. Se detecta según dónde van las facturas o si el archivo trae Tipo Cliente.</p>
           <label class="check" for="splitProv"><input type="checkbox" id="splitProv"> Separar también por proveedor o cliente <button type="button" class="tip" aria-label="Ayuda" data-tip="Normalmente las filas con el mismo S/N Pago se juntan en un solo pago aunque sean de distintos proveedores o clientes. Tildalo si HIOFFICE repite el mismo S/N para cobros de distintos, así cada uno queda con su propio pago.">?</button></label>
           <label class="check" for="byRut"><input type="checkbox" id="byRut" checked> Unificar por RUT los nombres escritos distinto</label>
-          <p>Con esta opción, «MARTEI SAS» y «Martei S.A.S» (mismo RUT) son un solo proveedor o cliente, con el nombre que más se repite. La pestaña Extracto original sigue mostrando cómo venía escrito.</p>
+          <p>Con esta opción, «EJEMPLO SAS» y «Ejemplo S.A.S» (mismo RUT) son un solo proveedor o cliente, con el nombre que más se repite. La pestaña Extracto original sigue mostrando cómo venía escrito.</p>
           <div class="field"><label>Exportaciones de HIOFFICE <button type="button" class="tip" aria-label="Ayuda" data-tip="El número de la exportación que piden los botones «Actualizar». Lo ves en HIOFFICE, en la configuración de la exportación. Si creás una exportación nueva, poné acá su número. Se guarda en este navegador; dejalo vacío para volver al de siempre (87 y 6503).">?</button></label>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <label class="check" for="hioIdCli">Clientes <input type="number" id="hioIdCli" min="1" step="1" inputmode="numeric" style="width:110px"></label>
@@ -713,7 +728,7 @@ const TIPS = {
   sSaldo: 'Debe − Haber de todas sus filas del extracto hasta el final de ese día. Las facturas cuentan por su fecha y los pagos por su fecha de pago (si el extracto la trae).',
   sVar: 'Saldo de la última fecha menos el de la primera: cuánto subió (o bajó, si es negativo) en ese tiempo.',
   sUlt: 'Fecha del último movimiento (factura o pago) hasta la última fecha elegida.',
-  pEstados: 'Qué documentos mostrar. Sin pago: ninguna fila Cobro/Pago menciona ese Nº de factura. Pago parcial: se pagó una parte. NC sin aplicar: nota de crédito que todavía no se descontó ni de la factura con su mismo Nº ni en ningún pago. Pagado de más: los pagos superan el importe. Revisar: las filas Cobro/Pago de ese documento van en el sentido contrario (suben la deuda en vez de bajarla). Cobrado sin S/N: ya está pagado (pendiente 0), pero el cobro no tiene S/N, así que no forma parte de un pago consolidado; arranca oculto. Sin Nº de factura: no se puede cruzar con los pagos.',
+  pEstados: 'Qué documentos mostrar. Sin pago: todavía no se pagó nada de ese documento. Pago parcial: se pagó una parte. NC sin aplicar: nota de crédito que todavía no se descontó ni de la factura con su mismo Nº ni en ningún pago. Pagado de más: los pagos superan el importe. Revisar: las filas Cobro/Pago de ese documento van en el sentido contrario (suben la deuda en vez de bajarla). Cobrado sin S/N: ya está pagado (pendiente 0), pero el cobro no tiene S/N, así que no forma parte de un pago consolidado; arranca oculto. Sin Nº de factura: no se puede cruzar con los pagos.',
   pImporte: 'Importe del documento: lo facturado (en negativo si es nota de crédito).',
   pPagado: 'Lo que suman las filas Cobro/Pago que mencionan este Nº de factura (del mismo proveedor o cliente y almacén). Si hay una nota de crédito con el mismo Nº, primero se descuenta de la factura.',
   pPend: 'Lo que falta pagar: Importe − Pagado. En notas de crédito, lo que falta descontar (en negativo).',
@@ -735,7 +750,7 @@ const TIPS = {
   xSaldo: 'El saldo tal como viene en el CSV, sin recalcular.',
   xVa: 'En qué línea del estado de cuenta quedó la fila. Tocá el S/N Pago para abrir ese pago.',
   kSaldo: 'Debe menos Haber de las líneas que estás viendo. Negativo = se le debe a los proveedores. Sin filtros coincide con el saldo final del extracto.',
-  kFact: 'Haber de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Debe.',
+  kFact: 'Haber de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Debe. «Otros al Debe»: documentos que no son NC pero también van al Debe.',
   kPag: 'Debe − Haber de las líneas de pago: lo pagado, descontando las notas de crédito aplicadas dentro de cada pago.',
   kPend: 'Lo que todavía falta pagar de los documentos que se ven (lo mismo que la pestaña «Pendientes sin pagar», con sus botones de Mostrar). Respeta el proveedor o cliente, período y almacén elegidos. Tocá «Ver detalle» para ir a esa pestaña.',
   kMez: 'Cobros o pagos cuyo S/N también tiene filas de otro proveedor o cliente (suele ser un error al cargarlo en HIOFFICE). Respeta los filtros elegidos. «Ver» abre la pestaña con esos cobros.',
@@ -760,7 +775,7 @@ const DIRTXT = {
     haber: 'Facturas: suben lo que se le debe al proveedor. En una línea de pago, el Haber es una nota de crédito descontada.',
     saldo: 'Acumulado línea por línea: saldo anterior + Debe − Haber. Negativo = se le debe al proveedor. Si agrupás, arranca de cero en cada bloque.',
     kSaldo: 'Debe menos Haber de las líneas que estás viendo. Negativo = se les debe a los proveedores. Con todos los movimientos incluidos coincide con el saldo final del extracto.',
-    kFact: 'Haber de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Debe.',
+    kFact: 'Haber de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Debe. «Otros al Debe»: documentos que no son NC pero también van al Debe.',
     kPag: 'Debe − Haber de las líneas de pago: lo pagado, descontando las notas de crédito aplicadas dentro de cada pago.',
     pNeto: 'Debe − Haber del pago: lo que efectivamente se pagó, descontadas las notas de crédito.',
     mImporte: 'Debe − Haber de las facturas que paga el cheque: las notas de crédito ya están descontadas.',
@@ -772,7 +787,7 @@ const DIRTXT = {
     haber: 'Pagos del cliente y notas de crédito: bajan lo que debe el cliente.',
     saldo: 'Acumulado línea por línea: saldo anterior + Debe − Haber. Positivo = lo que todavía debe el cliente. Si agrupás, arranca de cero en cada bloque.',
     kSaldo: 'Debe menos Haber de las líneas que estás viendo. Positivo = lo que deben los clientes. Con todos los movimientos incluidos coincide con el saldo final del extracto.',
-    kFact: 'Debe de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Haber.',
+    kFact: 'Debe de las facturas (todo lo que no es Cobro/Pago). NC son las notas de crédito emitidas como documento, que van al Haber. «Otros al Haber»: documentos que no son NC pero también van al Haber.',
     kPag: 'Haber − Debe de las líneas de pago: lo cobrado, descontando las notas de crédito aplicadas dentro de cada pago.',
     pNeto: 'Haber − Debe del pago: lo que efectivamente pagó el cliente, descontadas las notas de crédito.',
     mImporte: 'Haber − Debe de las facturas que paga el cheque: las notas de crédito ya están descontadas.',
@@ -785,11 +800,13 @@ const DT = () => DIRTXT[S.dir === 'cli' ? 'cli' : 'prov'];
 const WHO_RE = /\b([Pp])rov(?:eedor(es)?|\.) o [Cc]liente(s)?/g;
 function WHO(t) {
   if (t == null || !S.raw) return t;
-  return String(t).replace(WHO_RE, (m, P, es, sp) => {
+  let out = String(t).replace(WHO_RE, (m, P, es, sp) => {
     let w = S.dir === 'cli' ? 'cliente' : 'proveedor';
     if (es || sp || m.startsWith('Prov.') || m.startsWith('prov.')) w += S.dir === 'cli' ? 's' : 'es';
     return (P === 'P' ? w[0].toUpperCase() : w[0]) + w.slice(1);
   });
+  if (S.dir === 'cli') out = out.replace(/\b([Pp])agad([oa]s?)\b/g, (m, p, x) => (p === 'P' ? 'C' : 'c') + 'obrad' + x);
+  return /cobro/i.test(S.nsLabel) ? out.replace(/S\/N Pago\b/g, 'S/N Cobro') : out;
 }
 const WHO_ORIG = new WeakMap(), WHO_ATTRS = ['data-tip', 'placeholder', 'title', 'aria-label'];
 function applyWhoStatic() {
@@ -799,13 +816,13 @@ function applyWhoStatic() {
     const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw.nextNode());) {
       if (n.parentElement && n.parentElement.closest('#view, #summary, #provList')) continue;
-      if (!WHO_ORIG.has(n)) { if (!WHO_RE.test(n.nodeValue)) { WHO_RE.lastIndex = 0; continue; } WHO_RE.lastIndex = 0; WHO_ORIG.set(n, n.nodeValue); }
+      if (!WHO_ORIG.has(n)) { if (!WHO_RE.test(n.nodeValue) && !n.nodeValue.includes('S/N Pago')) { WHO_RE.lastIndex = 0; continue; } WHO_RE.lastIndex = 0; WHO_ORIG.set(n, n.nodeValue); }
       n.nodeValue = WHO(WHO_ORIG.get(n));
     }
     for (const el of root.querySelectorAll(WHO_ATTRS.map(a => `[${a}]`).join(','))) {
       if (el.closest('#view, #summary, #provList')) continue;
       for (const a of WHO_ATTRS) { const k = 'who' + a.replace(/-/g, ''); const v = el.getAttribute(a); if (v == null) continue;
-        if (el.dataset[k] == null) { if (!/[Pp]rov(eedor|\.)/.test(v)) continue; el.dataset[k] = v; }
+        if (el.dataset[k] == null) { if (!/[Pp]rov(eedor|\.)|S\/N Pago/.test(v)) continue; el.dataset[k] = v; }
         el.setAttribute(a, WHO(el.dataset[k])); }
     }
   }
@@ -814,6 +831,7 @@ function applyWhoStatic() {
 /* Medio de pago de las filas Cobro/Pago y «Medio Pago Documento» de las facturas (de la columna Importe pendiente: 0 = Contado, otro = Crédito) */
 const MEDIO_T = () => S.dir === 'cli' ? 'Medio de pago cobro' : 'Medio de pago pago';
 const isFactura = L => L.cat.startsWith('c:') && norm(L.cat.slice(2)) === 'factura';
+const esNC = mv => /^(nc\b|nota (de )?cred)/.test(norm(mv.tipo));
 const origOf = mv => mv.orig && norm(mv.orig).replace(/\s+/g, '') !== norm(mv.fac).replace(/\s+/g, '') ? mv.orig : ''; // «S/N Origen»: factura que corrige la NC
 const origTxt = L => [...new Set(L.rows.filter(x => !x.cobro).map(origOf).filter(Boolean))].join(', ');
 const medioDoc = L => !isFactura(L) || L.rows.every(x => x.ipend == null) ? '' : L.rows.some(x => x.ipend) ? 'Crédito' : 'Contado';
@@ -827,7 +845,7 @@ function applyDirTexts() {
   $('#titleDir').textContent = ' - ' + dn; document.title = `Estados de Cuenta - ${dn}`;
 }
 const HINTS = {
-  saldos: () => `Cuánto quedaba <b>al final de cada día elegido</b> con cada proveedor o cliente: Debe − Haber de todas sus filas del extracto hasta esa fecha${S.hasFPago ? ' (los pagos cuentan por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente te debe.' : 'Negativo: le debés al proveedor.'} Sumá fechas para comparar; <b>Variación</b> es la diferencia entre la primera y la última. Se aplican el buscador (nombre o RUT), el proveedor o cliente elegido y el almacén; el período y «Más filtros» no, para que el saldo sea completo. Tocá un renglón para ver su estado de cuenta.${S.meta.saldoIni ? ` El extracto arranca con un saldo inicial de ${moneyS(S.meta.saldoIni)} que no viene separado por proveedor o cliente: no está sumado acá.` : ''}`,
+  saldos: () => `Cuánto quedaba <b>al final de cada día elegido</b> con cada proveedor o cliente: Debe − Haber de todas sus filas del extracto hasta esa fecha${S.hasFPago ? ' (los pagos cuentan por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente te debe.' : 'Negativo: le debés al proveedor.'} Sumá fechas para comparar; <b>Variación</b> es la diferencia entre la primera y la última. Se aplican el buscador (nombre o RUT), el proveedor o cliente elegido y el almacén, y también si sacás a los empleados; el período y los demás filtros no, para que el saldo sea completo. Tocá un renglón para ver su estado de cuenta.${S.meta.saldoIni ? ` El extracto arranca con un saldo inicial de ${moneyS(S.meta.saldoIni)} que no viene separado por proveedor o cliente: no está sumado acá.` : ''}`,
   pend: () => `Documentos que <b>no quedaron pagados</b>: se cruza cada factura con las filas Cobro/Pago que tienen su mismo <b>Nº de factura</b> (mismo proveedor o cliente y almacén). <b>Pendiente</b> es lo que falta pagar. Elegí arriba qué estados ver; los filtros generales también se aplican. Los días se cuentan hasta el ${isoDisp(S.isoMax)}, la última fecha del extracto.${pendGrouped() ? ' Sin un proveedor o cliente elegido se ve <b>uno por renglón con su deuda total</b>: tocalo para ver sus documentos (o usá «Expandir todo»). Si buscás algo, se muestran los documentos directamente.' : ''}`,
   estado: () => `Cada <b>factura</b> es una línea. Las filas Cobro/Pago con el mismo S/N Pago se suman en una línea <span class="pill p-pago">Pago</span>: tocala para ver de qué filas del extracto sale. <span class="pill p-suelto">Sin S/N</span> es un cobro sin referencia que queda solo. El <b>saldo</b> se acumula línea por línea (Debe − Haber).${S.hasMedio ? ` La columna <b>${MEDIO_T()}</b> dice cómo se hizo cada ${S.dir === 'cli' ? 'cobro' : 'pago'}; en cheques muestra el número.` : ''}${S.hasIPend ? ' <b>Medio Pago Documento</b> dice si cada factura fue Contado o Crédito.' : ''}${F.groupBy !== 'none' ? ' Tocá el encabezado gris de cada bloque para abrirlo o cerrarlo.' : ''}${F.offCats.has('suelto') && S.catDefs.some(c => c.k === 'suelto') ? ' Los <b>cobros sin S/N</b> están ocultos: activá «Cobro sin S/N» en Movimiento para sumarlos; con ellos el saldo coincide con el del extracto.' : ''}`,
   mezcla: () => `Pagos que juntan facturas de <b>más de un proveedor o cliente</b> bajo el mismo S/N Pago, casi siempre por un error al cobrar en HIOFFICE. Elegí arriba un proveedor o cliente para ver solo los suyos. Tocá un pago para ver de quién es cada factura.`,
@@ -860,7 +878,7 @@ function toISO(s) {
   m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[0] : '';
 }
-function parseCSV(text) {
+function parseCSV(text, sinComillas) {
   text = text.replace(/^﻿/, '');
   const nl = text.indexOf('\n'); const first = nl >= 0 ? text.slice(0, nl) : text;
   const delim = [';', ',', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
@@ -868,11 +886,12 @@ function parseCSV(text) {
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
-    else if (ch === '"' && f === '') q = true;
+    else if (ch === '"' && f === '' && !sinComillas) q = true;
     else if (ch === delim) { row.push(f); f = ''; }
     else if (ch === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
     else if (ch !== '\r') f += ch;
   }
+  if (q) return parseCSV(text, true); // una comilla que nunca se cierra se tragaría el resto del archivo: se la toma como texto
   if (f !== '' || row.length) { row.push(f); rows.push(row); }
   return rows;
 }
@@ -931,9 +950,9 @@ const F = { q: '', qn: '', qc: '', prov: '', desde: '', hasta: '', offCats: new 
 function loadText(text, name) {
   const rows = parseCSV(text).filter(r => r.some(x => String(x).trim()));
   if (rows.length < 2) throw new Error('El archivo está vacío o no tiene filas de datos debajo de los encabezados.');
-  const m = mapColumns(rows[0]);
-  const miss = [['concepto','Concepto'], ['ns','S/N Pago (o S/N Pago / S/N Cobro)'], ['debe','Debe'], ['haber','Haber']].filter(([k]) => m[k] == null).map(x => x[1]);
-  if (miss.length) throw new Error(`No encontré la columna ${miss.join(', ')} en la primera fila. Revisá que sea el extracto de tesorería con sus encabezados originales.`);
+  const lab = [S.nsLabel, S.fpLabel], m = mapColumns(rows[0]);
+  const miss = [['concepto','Concepto'], ['ns','S/N Pago (o S/N Cobro)'], ['debe','Debe'], ['haber','Haber']].filter(([k]) => m[k] == null).map(x => x[1]);
+  if (miss.length) { [S.nsLabel, S.fpLabel] = lab; throw new Error(`No encontré la columna ${miss.join(', ')} en la primera fila. Revisá que sea el extracto de tesorería con sus encabezados originales.`); }
   const data = rows.slice(1);
   S.raw = { rows: data, m, dec: detectDec(data, m) };
   S.hasMedio = m.medio != null; S.hasTcli = m.tcli != null; S.hasFPago = m.fpago != null; S.hasIPend = m.ipend != null; S.hasOrig = m.orig != null;
@@ -1050,7 +1069,7 @@ function build() {
     L.rut = r[0].rut;
     L.emp = r.some(x => x.emp); L.tcli = [...new Set(r.map(x => x.tcli).filter(Boolean))].join(', ');
     L.tipos = [...new Set(r.map(x => x.tipo))];
-    L.ncRows = L.cat === 'pago' ? r.filter(x => S.dir === 'cli' ? x.debe > 0 : x.haber > 0).length : 0;
+    L.ncRows = L.cat === 'pago' ? r.filter(esNC).length : 0;
     L.hasNC = L.ncRows > 0;
     if (S.hasMedio && (L.cat === 'pago' || L.cat === 'suelto')) {
       const infos = new Map(); for (const mv of r) if (!infos.has(mv.medio.key)) infos.set(mv.medio.key, mv.medio);
@@ -1151,7 +1170,7 @@ function verify() {
   const saldoCalc = S.meta.saldoIni + linD - linH;
   const multiProv = [...new Map(pagos.filter(L => L.mezcla).map(L => [L.rows[0].ref.key, L])).values()];
   const facMap = new Map();
-  for (const mv of cobros) if (mv.ref) { const k = mv.prov + '|' + mv.fac; if (!facMap.has(k)) facMap.set(k, { prov: mv.prov, fac: mv.fac, refs: new Set() }); facMap.get(k).refs.add(mv.line.ref); }
+  for (const mv of cobros) if (mv.ref && mv.fac) { const k = mv.prov + '|' + mv.fac; if (!facMap.has(k)) facMap.set(k, { prov: mv.prov, fac: mv.fac, refs: new Set() }); facMap.get(k).refs.add(mv.line.ref); }
   const facMulti = [...facMap.values()].filter(x => x.refs.size > 1);
   const c = { nCobros: cobros.length, nPagos: pagos.length, nSueltos: sueltos.length, dup, unassigned, per, okGroups, orphanKeys,
     movD, movH, linD, linH, saldoCalc, saldoInf: S.meta.saldoInf, multiProv, sueltos, facMulti,
@@ -1228,7 +1247,7 @@ function buildPend(movs) {
     const impOf = mv => sg * (mv.debe - mv.haber), ncs = all.filter(mv => impOf(mv) < 0), facs = all.filter(mv => impOf(mv) > 0);
     let sorted = all;
     if (ncs.length && facs.length) {
-      let off = Math.min(facs.reduce((a, mv) => a + impOf(mv), 0), -ncs.reduce((a, mv) => a + impOf(mv), 0));
+      let off = Math.max(0, Math.min(facs.reduce((a, mv) => a + impOf(mv), 0) - left, -ncs.reduce((a, mv) => a + impOf(mv), 0)));
       left += off;
       for (const mv of ncs) {
         const imp = impOf(mv), a = Math.max(imp, -off); off += a;
@@ -1243,7 +1262,7 @@ function buildPend(movs) {
       if (j === lastJ) a = left;
       left -= a;
       const pend = imp - a;
-      const est = !imp && !a ? null : a && imp && (a > 0) !== (imp > 0) ? 'revisar' : pend === 0 ? (ps.length && !conNS ? 'sinns' : null) : !ps.length ? (imp > 0 ? 'sinpago' : 'ncsin') : (pend > 0) === (imp > 0) ? (imp > 0 ? 'parcial' : 'ncsin') : 'demas';
+      const est = !imp && !a ? null : a && imp && (a > 0) !== (imp > 0) ? 'revisar' : pend === 0 ? (ps.length && !conNS ? 'sinns' : null) : !ps.length || !a ? (imp > 0 ? 'sinpago' : 'ncsin') : (pend > 0) === (imp > 0) ? (imp > 0 ? 'parcial' : 'ncsin') : 'demas';
       if (est) mv.pend = { est, imp, pag: a, pend, pays: ps };
     });
   }
@@ -1485,7 +1504,7 @@ const chequeSort = (a, b) => (a.iso || '').localeCompare(b.iso || '') || String(
 function chequeList(g) {
   const list = [...g.cheques.values()].sort(chequeSort);
   const rows = list.map(ch => {
-    const key = 'c:' + ch.key, open = S.openMItem.has(key), nNC = ch.rows.filter(x => x.haber > 0).length;
+    const key = 'c:' + ch.key, open = S.openMItem.has(key), nNC = ch.rows.filter(esNC).length;
     return `<tr class="clickable ${open ? 'is-open' : ''}" data-mitem="${esc(key)}" tabindex="0" aria-expanded="${open}" title="${open ? 'Ocultar' : 'Ver'} las facturas que paga este cheque">
       <td><span class="caret" aria-hidden="true">▶</span><span class="ref">${ch.nro ? esc(ch.nro) : '<span class="pill p-warn">Sin número</span>'}</span></td>
       <td>${ch.estados.size ? esc([...ch.estados].join(', ')) : '<span class="zero">—</span>'}</td>
@@ -1571,10 +1590,11 @@ const SORTV = {
 };
 SORTV.saldos = { prov: r => r.prov, rut: r => r.rut, ult: r => r.last[r.last.length - 1], var: r => r.var, d0: r => r.v[0], d1: r => r.v[1], d2: r => r.v[2], d3: r => r.v[3] };
 const NUMSORT = new Set(['debe', 'haber', 'saldo', 'neto', 'filas', 'imp', 'pag', 'pend', 'dias', 'var', 'd0', 'd1', 'd2', 'd3']);
+const COLL = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 function cmpVal(a, b) {
   if (Array.isArray(a)) { for (let i = 0; i < a.length; i++) { const c = cmpVal(a[i], b[i]); if (c) return c; } return 0; }
   if (typeof a === 'number' && typeof b === 'number') return a - b;
-  return String(a ?? '').localeCompare(String(b ?? ''), 'es', { numeric: true, sensitivity: 'base' });
+  return COLL.compare(String(a ?? ''), String(b ?? ''));
 }
 function colSorted(tab, list, val) {
   const cs = S.colSort[tab]; if (!cs || !SORTV[tab][cs.k]) return list;
@@ -1587,11 +1607,12 @@ function cycleSort(tab, k) {
   else if (cs.dir === first) cs.dir = -first;
   else delete S.colSort[tab];
 }
+const emptyT = (tab, cols, msg) => (cfActive(tab) ? `<div class="tablewrap" style="flex:none"><table class="ledger ${tab}">${thead(cols, tab)}</table></div>` : '') + emptyState(msg); // con embudos deja el encabezado para poder sacarlos
 const thead = (cols, tab) => `<thead><tr>${cols.map(c => {
   const sortable = tab && SORTV[tab] && SORTV[tab][c.k], cs = tab && S.colSort[tab], on = cs && cs.k === c.k;
   const cls = [c.num ? 'num' : '', c.k === 'prov' ? 'stick' : '', on ? 'sorted' : ''].filter(Boolean).join(' ');
-  const words = WHO(c.t).split(' '), last = words.pop();
-  return `<th${cls ? ` class="${cls}"` : ''}${sortable ? ` data-sort="${c.k}" title="Ordenar por ${esc(c.t.toLowerCase())}" aria-sort="${on ? (cs.dir > 0 ? 'ascending' : 'descending') : 'none'}"` : ''}>${words.length ? words.join(' ') + ' ' : ''}<span class="lw">${last}${on ? `<span class="sort-ar" aria-hidden="true">${cs.dir > 0 ? '▲' : '▼'}</span>` : ''}${c.tip ? tip(TIPS[c.tip]) : ''}${tab && cfOk(tab, c.k) ? `<button type="button" class="cf-btn${cfOn((S.colF[tab] || {})[c.k]) ? ' on' : ''}" data-cf="${c.k}" aria-label="Filtrar ${esc(WHO(c.t).toLowerCase())}" title="Filtrar esta columna" aria-expanded="false">${CF_ICON}</button>` : ''}</span></th>`;
+  const words = esc(WHO(c.t)).split(' '), last = words.pop();
+  return `<th${cls ? ` class="${cls}"` : ''}${sortable ? ` data-sort="${c.k}" tabindex="0" title="Ordenar por ${esc(c.t.toLowerCase())}" aria-sort="${on ? (cs.dir > 0 ? 'ascending' : 'descending') : 'none'}"` : ''}>${words.length ? words.join(' ') + ' ' : ''}<span class="lw">${last}${on ? `<span class="sort-ar" aria-hidden="true">${cs.dir > 0 ? '▲' : '▼'}</span>` : ''}${c.tip ? tip(TIPS[c.tip]) : ''}${tab && cfOk(tab, c.k) ? `<button type="button" class="cf-btn${cfOn((S.colF[tab] || {})[c.k]) ? ' on' : ''}" data-cf="${c.k}" aria-label="Filtrar ${esc(WHO(c.t).toLowerCase())}" title="Filtrar esta columna" aria-expanded="false">${CF_ICON}</button>` : ''}</span></th>`;
 }).join('')}</tr></thead>`;
 const tableWidth = cols => cols.reduce((a, c) => a + (c.w || 260), 0);
 /* Fila con etiqueta a la izquierda y totales debajo de sus columnas (subtotales y totales) */
@@ -1616,7 +1637,7 @@ const CF_TXT = {
   estado: { saldo: null },
   pagos: { ref: L => L.cat === 'pago' ? L.ref : 'Sin S/N', control: L => { const k = S.checks.per.get(L.id); return L.cat === 'suelto' ? 'Individual' : k && k.ok ? 'Cuadra' : 'Revisar'; },
     fechas: L => L.isoMin && L.isoMin !== L.iso ? `${isoDisp(L.isoMin)} – ${isoDisp(L.iso)}` : isoDisp(L.iso) },
-  pend: { est: mv => PEND_EST.find(d => d.k === mv.pend.est).label, dias: mv => mv.pend.dias == null ? '' : String(mv.pend.dias) },
+  pend: { est: mv => WHO(PEND_EST.find(d => d.k === mv.pend.est).label), dias: mv => mv.pend.dias == null ? '' : String(mv.pend.dias) },
   extracto: { ns: mv => mv.ns || '', va: mv => mv.line.cat === 'pago' ? mv.line.ref : 'Línea propia', saldo: mv => mv.saldo == null ? '' : money(mv.saldo) }
 };
 const cfOk = (tab, k) => !!(SORTV[tab] && SORTV[tab][k]) && !(CF_TXT[tab] && CF_TXT[tab][k] === null);
@@ -1689,8 +1710,9 @@ function cfGet(tab, k) { S.colF[tab] = S.colF[tab] || {}; return S.colF[tab][k] 
 function cfRefresh(listOnly) {
   S.keepScroll = true; POP.t = Date.now(); render();
   const { k } = POP.cf, b = $(`#view [data-cf="${CSS.escape(k)}"]`); if (b) { POP.btn = b; b.setAttribute('aria-expanded', 'true'); }
-  if (listOnly) { POP.cf.vals = cfValues(POP.cf.tab, k); const l = $('#pop .cf-list'), sc = l.scrollTop; l.innerHTML = cfListHTML(); l.scrollTop = sc; l.querySelectorAll('[data-ind]').forEach(i => { i.indeterminate = true; }); $('#pop [data-cf-clear]').disabled = !cfOn(S.colF[POP.cf.tab][k]); }
+  if (listOnly) { POP.cf.vals = cfValues(POP.cf.tab, k); const l = $('#pop .cf-list'), sc = l.scrollTop, ae = document.activeElement, foc = l.contains(ae) && ae.name ? [ae.name, ae.value] : null; l.innerHTML = cfListHTML(); popFocus(foc); l.scrollTop = sc; l.querySelectorAll('[data-ind]').forEach(i => { i.indeterminate = true; }); $('#pop [data-cf-clear]').disabled = !cfOn(S.colF[POP.cf.tab][k]); }
   else openPop(POP.kind, POP.btn, true);
+  POP.t = Date.now();
 }
 function cfDescribe(tab) {
   const fs = S.colF[tab] || {}, out = [];
@@ -1715,7 +1737,7 @@ function estadoModel() {
     return { key: sec.key, label: sec.label, items: sorted, debe: sum(sec.lines, 'debe'), haber: sum(sec.lines, 'haber') };
   });
   const D = sum(list, 'debe'), H = sum(list, 'haber');
-  return { list, secs, D, H, rows: list.reduce((a, L) => a + L.rows.length, 0), saldoFinal: (F.groupBy === 'none' && !fil ? S.meta.saldoIni : 0) + D - H };
+  return { list, secs, D, H, rows: list.reduce((a, L) => a + L.rows.length, 0), saldoFinal: (!fil ? S.meta.saldoIni : 0) + D - H };
 }
 const ESTADO_CELL = {
   fecha: L => `<td class="c-fecha" ${L.isoPago ? `title="${esc(S.fpLabel)} · ${L.isoMin && L.isoMin !== L.iso ? `facturas del ${isoDisp(L.isoMin)} al ${isoDisp(L.iso)}` : `factura del ${isoDisp(L.iso)}`}"` : L.isoMin && L.isoMin !== L.iso ? `title="Facturas del ${isoDisp(L.isoMin)} al ${isoDisp(L.iso)}"` : ''}>${esc(L.fecha)}</td>`,
@@ -1735,7 +1757,7 @@ const ESTADO_CELL = {
 };
 function renderEstado() {
   const md = estadoModel(), cols = visCols('estado');
-  if (!md.list.length) return hintHTML('estado') + emptyState();
+  if (!md.list.length) return hintHTML('estado') + emptyT('estado', cols);
   let body = '';
   for (const sec of md.secs) {
     let inner = '';
@@ -1776,7 +1798,7 @@ const PAGO_CELL = {
 };
 function renderPagos() {
   const list = pagosList(), cols = visCols('pagos'), ht = hintHTML(S.tab);
-  if (!list.length) return ht + emptyState(S.tab === 'mezcla' ? 'Con estos filtros no hay pagos con facturas de otro proveedor o cliente.' : '');
+  if (!list.length) return ht + emptyT('pagos', cols, S.tab === 'mezcla' ? 'Con estos filtros no hay pagos con facturas de otro proveedor o cliente.' : '');
   const rows = list.map(L => {
     const open = S.open.has(L.id), exp = L.cat === 'pago';
     return `<tr class="ln ${exp ? 'clickable' : ''} ${open ? 'is-open' : ''}" data-line="${L.id}" ${exp ? `tabindex="0" aria-expanded="${open}" title="${open ? 'Ocultar' : 'Ver'} las filas del extracto que forman este pago"` : ''}>${cols.map(c => PAGO_CELL[c.k](L)).join('')}</tr>${open ? detailRow(L, cols.length) : ''}`;
@@ -1810,7 +1832,7 @@ const EXT_CELL = {
 };
 function renderExtracto() {
   const list = extractoList(), cols = visCols('extracto');
-  if (!list.length) return hintHTML('extracto') + emptyState();
+  if (!list.length) return hintHTML('extracto') + emptyT('extracto', cols);
   const rows = list.map(mv => `<tr class="ln">${cols.map(c => EXT_CELL[c.k](mv)).join('')}</tr>`).join('');
   return hintHTML('extracto') + `<div class="tablewrap"><table class="ledger extracto">${thead(cols, 'extracto')}
     <tbody>${rows}</tbody>
@@ -1847,7 +1869,7 @@ function renderPend() {
   const old = list.reduce((m, mv) => mv.iso && (!m || mv.iso < m) ? mv.iso : m, '');
   const bar = `<div class="pend-bar"><div class="chipset"><span class="chip-label">Mostrar${tip(TIPS.pEstados)}</span>${chips || '<span class="pend-sum">No hay documentos pendientes.</span>'}</div>
     <span class="pend-sum">Pendiente <b>${moneyS(P)}</b> en ${plural(list.length, 'documento', 'documentos')}${old ? ` · el más antiguo del ${isoDisp(old)}` : ''}</span></div>`;
-  if (!list.length) return hintHTML('pend') + bar + emptyState();
+  if (!list.length) return hintHTML('pend') + bar + emptyT('pend', cols);
   const rowOf = mv => `<tr class="ln">${cols.map(c => PEND_CELL[c.k](mv)).join('')}</tr>`;
   let body;
   if (pendGrouped()) {
@@ -1859,7 +1881,7 @@ function renderPend() {
     const secs = [...map].sort((a, b) => byAmt ? (tot(a[1], cs.k) - tot(b[1], cs.k)) * cs.dir || a[0].localeCompare(b[0], 'es') : a[0].localeCompare(b[0], 'es'));
     body = secs.map(([k, ms]) => {
       const col = isCollapsed(k), rut = ms.find(mv => mv.rut)?.rut;
-      const head = spanRow(cols, `<span class="caret" aria-hidden="true">▶</span><span class="sec-label">${esc(k || '(sin nombre)')}</span><span class="sec-meta">${rut ? 'RUT ' + esc(rut) + ' · ' : ''}${plural(ms.length, 'documento', 'documentos')}</span>`,
+      const head = spanRow(cols, `<span class="caret" aria-hidden="true">▶</span><span class="sec-label">${esc(k || '(sin nombre)')}</span><span class="sec-meta">${rut ? 'RUT ' + esc(rut) + ' · ' : ''}${plural(ms.length, 'documento', 'documentos')}</span><span class="sec-m">Pendiente ${moneyH(tot(ms, 'pend'))}</span>`,
         { imp: moneyH(tot(ms, 'imp')), pag: moneyH(tot(ms, 'pag')), pend: moneyH(tot(ms, 'pend')) },
         `class="sec-head ${col ? '' : 'sec-open'}" data-sec="${esc(k)}" tabindex="0" aria-expanded="${!col}" title="${col ? 'Ver' : 'Ocultar'} los documentos"`);
       return `<tbody>${head}${col ? '' : ms.map(rowOf).join('')}</tbody>`;
@@ -1874,7 +1896,8 @@ function renderPend() {
 /* Saldos a fecha: saldo de cada proveedor o cliente (Debe − Haber de sus filas) al final de cada fecha elegida.
    Usa todas las filas (también cobros sin S/N), sin período ni «Más filtros»: solo buscador por nombre/RUT, el elegido y almacén. */
 const SAL_MAX = 4;
-const salCfClear = () => { const f = S.colF.saldos; if (f) for (const k of Object.keys(f)) if (/^d\d$|^var$/.test(k)) delete f[k]; };
+const empTxt = () => !S.empSet.size ? '' : F.onlyEmp ? 'Solo empleados' : !F.emp ? 'Sin empleados' : ''; // el filtro Empleados no está a la vista en Saldos a fecha
+const salCfClear = () => { const c = S.colSort.saldos; if (c && /^d\d$|^var$/.test(c.k)) delete S.colSort.saldos; const f = S.colF.saldos; if (f) for (const k of Object.keys(f)) if (/^d\d$|^var$/.test(k)) delete f[k]; };
 const salFix = () => { S.salDates = [...new Set(S.salDates.filter(Boolean))].sort(); salCfClear(); };
 const prevMonthEnd = iso => isoOf(new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 0));
 function salProvMatch(r) {
@@ -1910,8 +1933,9 @@ function renderSaldos() {
   const dates = S.salDates.map((d, i) => `<span class="sal-date"><input type="date" value="${d}" min="1900-01-01" max="2999-12-31" data-sal-i="${i}" aria-label="Saldo al">${n > 1 ? `<button type="button" class="sal-x" data-sal-x="${i}" aria-label="Quitar esta fecha" title="Quitar esta fecha">×</button>` : ''}</span>`).join('');
   const bar = `<div class="pend-bar"><div class="chipset"><span class="chip-label">Saldo al${tip(TIPS.sFechas)}</span>${dates}${n < SAL_MAX ? '<button type="button" class="chip" data-sal-add>+ Otra fecha</button>' : ''}</div>
     <label class="sal-zero"><input type="checkbox" data-sal-zero ${S.salZero ? 'checked' : ''}>Ocultar saldos en cero</label>${tip(TIPS.sCero)}
+    ${empTxt() ? `<span class="sal-emp"><b>${empTxt()}</b> (elegido en «Más filtros») <button type="button" class="linkbtn" data-sal-emp>Incluir empleados</button></span>` : ''}
     ${last ? `<span class="pend-sum">Saldo al ${isoDisp(last)} <b>${moneyS(M.tot[n - 1])}</b> · ${plural(M.rows.length, 'proveedor o cliente', 'proveedores o clientes')}</span>` : ''}</div>`;
-  if (!M.rows.length) return hintHTML('saldos') + bar + emptyState(n ? (S.salZero ? ' Nadie tiene saldo distinto de 0 en esas fechas. Destildá «Ocultar saldos en cero» para verlos igual.' : '') : ' Elegí una fecha.');
+  if (!M.rows.length) return hintHTML('saldos') + bar + emptyT('saldos', cols, n ? (F.qn && !M.nAll ? ' Acá se busca solo por nombre o RUT.' : S.salZero && !cfActive('saldos') ? ' Nadie tiene saldo distinto de 0 en esas fechas. Destildá «Ocultar saldos en cero» para verlos igual.' : '') : ' Elegí una fecha.');
   const ult = r => r.last[n - 1] ? isoDisp(r.last[n - 1]) : '<span class="zero">—</span>';
   const rowOf = r => `<tr class="ln clickable" data-sal-prov="${esc(r.prov)}" tabindex="0" title="Ver su estado de cuenta"><td class="stick"><span class="prov" title="${esc(r.prov)}"><span class="pn">${esc(r.prov)}</span>${r.emp ? '<span class="tag">Empleado</span>' : ''}</span></td>
     <td class="mono">${r.rut ? esc(r.rut) : '<span class="zero">—</span>'}</td>${r.v.map(c => `<td class="num saldo">${moneyH(c)}</td>`).join('')}${n > 1 ? `<td class="num saldo">${moneyH(r.var)}</td>` : ''}<td class="c-fecha">${ult(r)}</td></tr>`;
@@ -1946,7 +1970,7 @@ function checksData() {
     { st: st(C.coverageOk), t: 'Cada fila Cobro/Pago quedó en una sola línea',
       d: `${plural(C.nCobros, 'fila', 'filas')} con concepto «${S.concept}» → ${plural(C.nPagos, 'pago consolidado', 'pagos consolidados')}${C.nSueltos ? ` y ${plural(C.nSueltos, 'línea individual', 'líneas individuales')}` : ''}. Filas sin asignar: ${C.unassigned}. Filas repetidas: ${C.dup}.` },
     { st: st(C.groupsOk), t: 'El importe de cada pago es la suma de sus filas',
-      d: `${int(C.okGroups)} de ${int(C.nPagos)} pagos coinciden al centésimo en Debe, Haber y cantidad de filas. La suma se recalcula aparte, leyendo de nuevo las filas originales del extracto.` },
+      d: `${int(C.okGroups)} de ${plural(C.nPagos, 'pago coincide', 'pagos coinciden')} al centésimo en Debe, Haber y cantidad de filas. La suma se recalcula aparte, leyendo de nuevo las filas originales del extracto.` },
     { st: st(C.uniqueOk), t: 'Ningún pago aparece dos veces', d: `${plural(C.nPagos, 'combinación', 'combinaciones')} de serie y número, una línea cada una.` },
     { st: st(C.totalsOk), t: 'Los totales del extracto se mantienen',
       d: `Extracto: Debe ${moneyS(C.movD)} y Haber ${moneyS(C.movH)}. Estado de cuenta: Debe ${moneyS(C.linD)} y Haber ${moneyS(C.linH)}.` },
@@ -1962,12 +1986,12 @@ function checksData() {
       d: C.facMulti.length ? `${plural(C.facMulti.length, 'factura aparece', 'facturas aparecen')} en dos o más pagos. Es habitual en pagos parciales; cada fila suma solo en su pago.` : 'Cada factura se cobró en un único pago.',
       items: capL(C.facMulti.map(x => `${x.fac} · ${x.prov} → ${[...x.refs].join(' + ')}`)) }
   ];
-  if (S.empSet.size) out.push({ st: 'info', t: 'Clientes empleados', d: `${plural(S.empSet.size, 'cliente figura', 'clientes figuran')} como Empleado en Tipo Cliente, con ${plural(S.movs.filter(x => x.emp).length, 'fila', 'filas')}. La casilla «Incluir empleados» los suma o los saca, y «Sólo empleados» deja solo a ellos, en todas las vistas; estos controles los incluyen siempre.` });
+  if (S.empSet.size) out.push({ st: 'info', t: 'Clientes empleados', d: `${plural(S.empSet.size, 'cliente figura', 'clientes figuran')} como Empleado en Tipo Cliente, con ${plural(S.movs.filter(x => x.emp).length, 'fila', 'filas')}. En Más filtros → Empleados podés incluirlos, sacarlos o ver solo a ellos; estos controles los incluyen siempre.` });
   if (S.hasMedio) out.push(
     { st: st(C.medioTotalsOk), t: 'Lo pagado por medio de pago suma el total pagado',
       d: `Sumando fila por fila según su medio de pago: ${moneyS(C.medioSum)}. Total de las líneas de pago: ${moneyS(C.pagoNet)}.` },
     { st: C.mixed.length ? 'warn' : 'ok', t: 'Cada pago tiene un solo medio de pago',
-      d: C.mixed.length ? `${plural(C.mixed.length, 'pago combina', 'pagos combinan')} medios distintos. En Medios de pago cada parte cuenta en su medio:` : `Los ${int(C.nPagos)} pagos consolidados tienen un único medio de pago.`,
+      d: C.mixed.length ? `${plural(C.mixed.length, 'pago combina', 'pagos combinan')} medios distintos. En Medios de pago cada parte cuenta en su medio:` : C.nPagos === 1 ? 'El único pago consolidado tiene un solo medio de pago.' : `Los ${int(C.nPagos)} pagos consolidados tienen un único medio de pago.`,
       items: capL(C.mixed.map(L => `${L.ref} · ${L.prov} → ${L.medioFams.join(' + ')}`)) },
     { st: C.chqSinNro.length ? 'warn' : 'ok', t: 'Cada cheque tiene número',
       d: C.chqSinNro.length ? `${plural(C.chqSinNro.length, 'fila pagada con cheque no tiene', 'filas pagadas con cheque no tienen')} número en Documento Referencia:` : C.nCheques ? `${plural(C.nCheques, 'cheque', 'cheques')}, todos con número en Documento Referencia.` : 'No hay pagos con cheque en este extracto.',
@@ -1976,7 +2000,7 @@ function checksData() {
       items: capL(C.sinMedio.map(L => `${L.cat === 'pago' ? L.ref : 'Fila #' + L.rows[0].n} · ${L.prov} · Debe ${money(L.debe)} · Haber ${money(L.haber)}`)) }] : []),
     ...(C.variants.length ? [{ st: 'info', t: 'Variantes del mismo medio, unificadas', d: 'El extracto escribe algunos medios de distintas formas. Se cuentan como uno solo:',
       items: C.variants.map(v => `${v.fam}: ${v.list.join(', ')}`) }] : []));
-  return out;
+  return out.map(c => ({ ...c, t: WHO(c.t), d: WHO(c.d) })); // también para el PDF
 }
 function renderVerif() {
   const C = S.checks;
@@ -1992,21 +2016,24 @@ function renderVerif() {
   </div>`;
 }
 
+/* Filas de otro cliente/proveedor o de un almacén apagado que entran porque su pago tiene alguna fila que sí corresponde */
+const otrasDe = pg => pg.flatMap(L => L.rows.filter(x => (F.prov && x.prov !== F.prov) || F.offAlms.has(x.alk)));
 function renderSummary() {
   const list = S.lines.filter(lineMatch), fil = filtersActive(), C = S.checks;
   const D = sum(list, 'debe'), H = sum(list, 'haber');
   const saldo = (fil ? 0 : S.meta.saldoIni) + D - H;
   const docs = list.filter(L => L.cat.startsWith('c:'));
-  const fact = sum(docs, S.dir === 'cli' ? 'debe' : 'haber'), nc = sum(docs, S.dir === 'cli' ? 'haber' : 'debe');
+  const fact = sum(docs, S.dir === 'cli' ? 'debe' : 'haber'), ncK = S.dir === 'cli' ? 'haber' : 'debe', nc = sum(docs.filter(L => esNC(L.rows[0])), ncK), otr = sum(docs, ncK) - nc;
   const pg = list.filter(L => L.cat === 'pago' || L.cat === 'suelto');
   const pagado = netp(sum(pg, 'debe'), sum(pg, 'haber')), pgRows = pg.reduce((a, L) => a + L.rows.length, 0);
   const totalLines = S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length;
   const nMez = S.lines.filter(L => L.mezcla && lineMatch(L)).length;
   const pl = S.pend.filter(pendMatch), pend = pl.reduce((a, mv) => a + mv.pend.pend, 0);
   const hidS = F.offCats.has('suelto') ? S.lines.filter(L => L.cat === 'suelto' && lineMatch(L, true)) : [];
+  const otras = otrasDe(pg);
   $('#summary').innerHTML = `
-    <div class="kpi"><span class="kpi-label lbl">Saldo ${fil ? 'de la selección' : 'final'}${tip(TIPS.kSaldo)}</span><span class="kpi-value ${saldo < 0 ? 'neg' : ''}">${moneyS(saldo)}</span><span class="kpi-sub">Debe ${money(D)} − Haber ${money(H)}</span>${hidS.length ? `<span class="kpi-note">No incluye ${plural(hidS.length, 'cobro sin S/N', 'cobros sin S/N')} (neto ${money(netp(sum(hidS, 'debe'), sum(hidS, 'haber')))})</span>` : ''}</div>
-    <div class="kpi"><span class="kpi-label lbl">Facturado${tip(TIPS.kFact)}</span><span class="kpi-value">${moneyS(fact)}</span><span class="kpi-sub">${plural(docs.length, 'documento', 'documentos')}${nc ? ` · NC ${money(nc)}` : ''}</span></div>
+    <div class="kpi"><span class="kpi-label lbl">Saldo ${fil ? 'de la selección' : 'final'}${tip(TIPS.kSaldo)}</span><span class="kpi-value ${saldo < 0 ? 'neg' : ''}">${moneyS(saldo)}</span><span class="kpi-sub">Debe ${money(D)} − Haber ${money(H)}</span>${hidS.length ? `<span class="kpi-note">No incluye ${plural(hidS.length, 'cobro sin S/N', 'cobros sin S/N')} (neto ${money(netp(sum(hidS, 'debe'), sum(hidS, 'haber')))})</span>` : ''}${S.tab === 'saldos' && (F.desde || F.hasta) ? `<span class="kpi-note">Con el período ${F.desde ? isoDisp(F.desde) : '…'} – ${F.hasta ? isoDisp(F.hasta) : '…'} elegido en las otras pestañas; la tabla de abajo no lo usa.</span>` : ''}${otras.length ? `<span class="kpi-note">Incluye ${plural(otras.length, 'fila', 'filas')} de otro proveedor o cliente o almacén que van en los mismos pagos. Sin ${otras.length === 1 ? 'ella' : 'ellas'}: ${moneyS(saldo - sum(otras, 'debe') + sum(otras, 'haber'))}</span>` : ''}</div>
+    <div class="kpi"><span class="kpi-label lbl">Facturado${tip(TIPS.kFact)}</span><span class="kpi-value">${moneyS(fact)}</span><span class="kpi-sub">${plural(docs.length, 'documento', 'documentos')}${nc ? ` · NC ${money(nc)}` : ''}${otr ? ` · otros al ${S.dir === 'cli' ? 'Haber' : 'Debe'} ${money(otr)}` : ''}</span></div>
     <div class="kpi"><span class="kpi-label lbl">${DT().kPagLabel}${tip(TIPS.kPag)}</span><span class="kpi-value">${moneyS(pagado)}</span><span class="kpi-sub">${plural(pg.length, 'pago', 'pagos')} · ${plural(pgRows, 'fila', 'filas')} del extracto</span></div>
     <div class="kpi"><span class="kpi-label lbl">Pendiente sin pagar${tip(TIPS.kPend)}</span><span class="kpi-value pend">${moneyS(pend)}</span><span class="kpi-sub">${plural(pl.length, 'documento', 'documentos')}${S.tab !== 'pend' ? ' · <button type="button" class="linkbtn" data-tab-go="pend">Ver detalle →</button>' : ''}</span></div>
     <div class="kpi"><span class="kpi-label lbl">Consolidación${tip(TIPS.kCons)}</span><div class="kpi-flow"><span class="kpi-value">${int(C.nCobros)} → ${int(totalLines)}</span><span class="status ${C.allOk ? 'ok' : 'fail'}">${C.allOk ? 'Cuadra' : 'Revisar'}</span></div><span class="kpi-sub">filas Cobro/Pago → líneas de pago · ${int(C.okGroups)}/${int(C.nPagos)} verificados</span>${nMez ? `<span class="kpi-note mez">⚠ ${plural(nMez, S.dir === 'prov' ? 'pago' : 'cobro', S.dir === 'prov' ? 'pagos' : 'cobros')} con otro proveedor o cliente${tip(TIPS.kMez)}${S.tab !== 'mezcla' ? ' · <button type="button" class="linkbtn" data-tab-go="mezcla">Ver →</button>' : ''}</span>` : ''}</div>`;
@@ -2056,6 +2083,7 @@ function updateTools() {
   $$('[data-only]').forEach(el => { el.hidden = !el.dataset.only.split(' ').includes(TV()); });
   const tg = $('#toggleAll');
   tg.hidden = !((S.tab === 'estado' && F.groupBy !== 'none') || (S.tab === 'pend' && pendGrouped() && S.pend.some(pendMatch)));
+  $('#toggleAllTip').hidden = tg.hidden;
   if (!tg.hidden) tg.textContent = $$('[data-sec]').some(x => x.getAttribute('aria-expanded') === 'true') ? 'Contraer todo' : 'Expandir todo';
 }
 function render() { if (!S.loaded) return; renderSummary(); $('#summary').innerHTML = WHO($('#summary').innerHTML); renderCounts(); renderView(); updateTools(); if (COLS[TV()]) renderColMenu(); renderDDLabels(); saveState(); }
@@ -2106,7 +2134,7 @@ const OPT_HINTS = {
 const optHint = (name, k, label) => { const o = OPT_HINTS[name] || {}, h = o[k] || o[label] || (name === 'cat' && k.startsWith('c:') ? `Documentos con concepto «${k.slice(2)}» en el extracto.` : ''); return h ? WHO(h) : ''; };
 function optRow(type, name, k, label, checked, extra = '', n = null, only = false) {
   const h = optHint(name, k, label);
-  return `<label class="pop-opt"${h ? ` data-hint="${esc(h)}"` : ''}><input type="${type}" name="${name}" value="${esc(k)}" ${checked ? 'checked' : ''} ${extra}><span class="po-l"${h ? '' : ` title="${esc(label)}"`}>${esc(label)}</span>${only ? `<button type="button" class="po-only" data-only-k="${esc(k)}">solo</button>` : ''}${n != null ? `<span class="po-n">${int(n)}</span>` : ''}</label>`;
+  return `<label class="pop-opt"${h ? ` data-hint="${esc(h)}"` : ''}><input type="${type}" name="${name}" value="${esc(k)}" ${checked ? 'checked' : ''} ${extra}><span class="po-l"${h ? '' : ` title="${esc(label)}"`}>${esc(label)}${h && matchMedia('(hover:none)').matches ? `<span class="po-sub">${esc(h)}</span>` : ''}</span>${only ? `<button type="button" class="po-only" data-only-k="${esc(k)}">solo</button>` : ''}${n != null ? `<span class="po-n">${int(n)}</span>` : ''}</label>`;
 }
 function popHTML(kind) {
   if (kind.startsWith('cf:')) return cfPopHTML();
@@ -2136,16 +2164,17 @@ function almGroupHTML(G) {
   if (!G.subs) return optRow('checkbox', 'alm', G.defs[0].k, G.g, !F.offAlms.has(G.defs[0].k), '', G.n, true).replace('class="pop-opt"', 'class="pop-opt po-one"');
   const on = G.defs.filter(d => !F.offAlms.has(d.k)).length, part = on > 0 && on < G.defs.length;
   const open = S.almOpen.has(G.g) || part && !S.almShut.has(G.g);
-  const head = `<label class="pop-opt po-grp"><button type="button" class="po-tog" data-alm-tog="${esc(G.g)}" aria-expanded="${open}" aria-label="Ver sucursales de ${esc(G.g)}">${CHEV}</button><input type="checkbox" name="almg" value="${esc(G.g)}" ${on === G.defs.length ? 'checked' : ''} ${part ? 'data-ind' : ''}><span class="po-l" title="${esc(G.g)}">${esc(G.g)}</span><button type="button" class="po-only" data-only-g="${esc(G.g)}">solo</button><span class="po-n">${int(G.n)}</span></label>`;
+  const id = 'almg-' + S.almGroups.indexOf(G), head = `<label class="pop-opt po-grp" for="${id}"><button type="button" class="po-tog" data-alm-tog="${esc(G.g)}" aria-expanded="${open}" aria-label="Ver sucursales de ${esc(G.g)}">${CHEV}</button><input type="checkbox" id="${id}" name="almg" value="${esc(G.g)}" ${on === G.defs.length ? 'checked' : ''} ${part ? 'data-ind' : ''}><span class="po-l" title="${esc(G.g)}">${esc(G.g)}</span><button type="button" class="po-only" data-only-g="${esc(G.g)}">solo</button><span class="po-n">${int(G.n)}</span></label>`;
   return head + (open ? G.defs.map((d, i) => optRow('checkbox', 'alm', d.k, G.subs[i], !F.offAlms.has(d.k), '', d.n, true).replace('class="pop-opt"', 'class="pop-opt po-ch"')).join('') : '');
 }
+const popFocus = f => { if (f) [...$$('#pop input')].find(i => i.name === f[0] && i.value === f[1])?.focus({ preventScroll: true }); }; // al redibujar, el teclado sigue donde estaba
 function openPop(kind, btn, refresh) {
   if (!refresh && POP.kind === kind) return closePop();
   if (!refresh) closePop();
-  const pop = $('#pop'), sc = refresh ? pop.querySelector('.pop-list')?.scrollTop : 0; if (tipEl && tipEl.dataset.hint) hideTip(); pop.innerHTML = popHTML(kind); pop.classList.toggle('pop-wide', kind.startsWith('cf:')); pop.hidden = false;
+  const pop = $('#pop'), sc = refresh ? pop.querySelector('.pop-list')?.scrollTop : 0; if (tipEl && tipEl.dataset.hint) hideTip(); const ae = document.activeElement, foc = refresh && pop.contains(ae) && ae.name ? [ae.name, ae.value] : null; pop.innerHTML = popHTML(kind); popFocus(foc); pop.classList.toggle('pop-wide', kind.startsWith('cf:')); pop.hidden = false;
   pop.querySelectorAll('[data-ind]').forEach(i => { i.indeterminate = true; });
   if (sc) pop.querySelector('.pop-list').scrollTop = sc;
-  POP.kind = kind; POP.btn = btn; btn.setAttribute('aria-expanded', 'true');
+  POP.kind = kind; POP.btn = btn; btn.setAttribute('aria-expanded', 'true'); if (refresh) POP.t = Date.now(); // la tabla recién cambió: que su scroll no lo cierre
   const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   let x = Math.max(12, Math.min(r.left, innerWidth - w - 12)), y = r.bottom + 6;
   if (y + h > innerHeight - 12) y = Math.max(12, r.top - h - 6);
@@ -2170,7 +2199,8 @@ function popChange(e) {
   else if (kind === 'emp') { F.emp = t.value !== 'exc'; F.onlyEmp = t.value === 'only'; provOptions(); }
   else if (kind === 'cols') {
     const hid = S.hidden[TV()]; if (t.checked) hid.delete(t.value); else if (visCols(TV()).length > 1) hid.add(t.value);
-    saveHidden(); S.keepScroll = true; renderView(); renderColMenu(); renderDDLabels(); return;
+    saveHidden(); if (S.colF[TV()]) delete S.colF[TV()][t.value]; if (S.colSort[TV()]?.k === t.value) delete S.colSort[TV()]; // sin columna no se ve el embudo ni la flechita del orden
+    S.keepScroll = true; render(); return;
   } else if (t.name === 'almg') {
     const G = S.almGroups.find(x => x.g === t.value);
     for (const d of G.defs) if (t.checked) F.offAlms.delete(d.k); else F.offAlms.add(d.k);
@@ -2180,7 +2210,9 @@ function popChange(e) {
     if (t.checked) off.delete(t.value); else off.add(t.value);
     if (kind === 'alm' && off.size === defs.length) off.delete(t.value);
   }
-  S.keepScroll = true; render(); if (kind !== 'period' || t.type === 'radio') openPop(kind, POP.btn, true);
+  S.keepScroll = true; render(); POP.t = Date.now();
+  if (kind !== 'period' || t.type === 'radio') openPop(kind, POP.btn, true);
+  else { const cur = PERIODS.find(([k]) => { const [d, h] = periodRange(k); return F.desde === d && F.hasta === h; }); $(`#pop input[name=per][value=${cur ? cur[0] : 'custom'}]`).checked = true; }
 }
 
 /* ---------- controles ---------- */
@@ -2200,7 +2232,7 @@ function populate() {
   $('#concept').innerHTML = S.concepts.map(c => `<option ${c === S.concept ? 'selected' : ''}>${esc(c)}</option>`).join('');
   $('#splitProv').checked = S.splitProv; $('#byRut').checked = S.byRut;
   S.isoMin = dIsos[0] || ''; S.isoMax = dIsos[dIsos.length - 1] || '';
-  S.salDates = S.isoMax ? [S.isoMax] : [];
+  S.salDates = S.isoMax ? [S.isoMax] : []; salCfClear();
   applyWhoStatic();
 }
 
@@ -2233,7 +2265,7 @@ function renderProvList(open) {
     .sort((a, b) => (norm(b.name).startsWith(q) - norm(a.name).startsWith(q)) || a.name.localeCompare(b.name, 'es'));
   const shown = items.slice(0, 120);
   combo.items = [{ name: '', all: true }, ...shown];
-  if (combo.act >= combo.items.length) combo.act = combo.items.length - 1;
+  if (combo.act >= combo.items.length) combo.act = -1;
   box.innerHTML = combo.items.map((p, i) => {
     if (p.all) return `<div class="combo-opt" role="option" id="co-${i}" data-i="${i}" aria-selected="${combo.act === i}"><span class="co-main"><span class="co-name">${WHO('Todos los proveedores o clientes')}</span></span><span class="co-meta">${int(S.provList.length)}</span></div>`;
     const al = p.aliases.length ? `<span class="co-alias">También: ${p.aliases.map(a => markHit(a, q)).join(' · ')}</span>` : '';
@@ -2331,13 +2363,20 @@ function pagosExport(mez = S.tab === 'mezcla') {
     ['Control', 'control', L => { const k = S.checks.per.get(L.id); return L.cat === 'suelto' ? 'Individual' : k && k.ok ? 'Cuadra' : 'Revisar'; }]
   ], pagosList(mez).map(L => [L]), mez ? 'pagos-otro-' + (S.dir === 'cli' ? 'cliente' : 'proveedor') : 'pagos-consolidados', mez ? WHO('Pagos con otro proveedor o cliente') : 'Pagos consolidados');
 }
+/* Mismo orden que la pestaña: si está agrupada, los documentos van juntos por proveedor o cliente */
+function pendRows() {
+  const list = pendList(); if (!pendGrouped()) return list;
+  const g = new Map(); for (const mv of list) { const k = mv.prov || ''; if (!g.has(k)) g.set(k, []); g.get(k).push(mv); }
+  const cs = S.colSort.pend, byAmt = cs && ['imp', 'pag', 'pend'].includes(cs.k), tot = ms => ms.reduce((a, mv) => a + mv.pend[cs.k], 0);
+  return [...g].sort((a, b) => byAmt ? (tot(a[1]) - tot(b[1])) * cs.dir || a[0].localeCompare(b[0], 'es') : a[0].localeCompare(b[0], 'es')).flatMap(x => x[1]);
+}
 function pendExport() {
   return exportTable('pend', [
     ['Fecha', 'fecha', mv => mv.fecha], ['Proveedor o Cliente', 'prov', mv => mv.prov], ['RUT/CI', 'rut', mv => mv.rut], ['Nº factura', 'fac', mv => mv.fac], ['Factura origen', 'orig', mv => origOf(mv)],
     ['Tipo documento', 'tipo', mv => mv.tipo], ['Almacén', 'alm', mv => almLabel(mv.alk)],
     ['Importe', 'imp', mv => ({ c: mv.pend.imp })], ['Pagado', 'pag', mv => ({ c: mv.pend.pag })], ['Pendiente', 'pend', mv => ({ c: mv.pend.pend })],
-    ['Días', 'dias', mv => mv.pend.dias ?? ''], ['Estado', 'est', mv => PEND_EST.find(d => d.k === mv.pend.est).label], ['Pagos', 'pagos', mv => mv.pend.refs], [MEDIO_T(), 'medio', mv => mv.pend.medio], ['Fila', 'fila', mv => mv.n]
-  ], pendList().map(mv => [mv]), 'pendientes-sin-pagar', 'Pendientes sin pagar');
+    ['Días', 'dias', mv => mv.pend.dias ?? ''], ['Estado', 'est', mv => WHO(PEND_EST.find(d => d.k === mv.pend.est).label)], ['Pagos', 'pagos', mv => mv.pend.refs], [MEDIO_T(), 'medio', mv => mv.pend.medio], ['Fila', 'fila', mv => mv.n]
+  ], pendRows().map(mv => [mv]), 'pendientes-sin-pagar', 'Pendientes sin pagar');
 }
 function extractoExport(movs) {
   return exportTable('extracto', [
@@ -2347,10 +2386,10 @@ function extractoExport(movs) {
     ['Línea del estado de cuenta', 'va', mv => mv.line.cat === 'pago' ? mv.line.ref : 'Línea propia']
   ], (movs || extractoList()).map(mv => [mv]), 'extracto-trazabilidad', 'Extracto y trazabilidad');
 }
-function controlExport() {
+function controlExport(ids) {
   const C = S.checks;
   return { name: 'verificacion', sheet: 'Verificación', header: ['Pago', 'Proveedor o Cliente', 'Filas', 'Σ Debe filas', 'Σ Haber filas', 'Debe consolidado', 'Haber consolidado', 'Diferencia', 'Estado'],
-    rows: S.lines.filter(L => L.cat === 'pago').map(L => { const k = C.per.get(L.id); return [L.ref, L.prov, k.e.n, { c: k.e.debe }, { c: k.e.haber }, { c: L.debe }, { c: L.haber }, { c: k.dif }, k.ok ? 'Cuadra' : 'Revisar']; }) };
+    rows: S.lines.filter(L => L.cat === 'pago' && (!ids || ids.has(L.id))).map(L => { const k = C.per.get(L.id); return [L.ref, L.prov, k.e.n, { c: k.e.debe }, { c: k.e.haber }, { c: L.debe }, { c: L.haber }, { c: k.dif }, k.ok ? 'Cuadra' : 'Revisar']; }) };
 }
 const whoT = t => (t.header = t.header.map(WHO), t);
 const currentExport = () => whoT(S.tab === 'saldos' ? saldosExport() : S.tab === 'pend' ? pendExport() : S.tab === 'medios' ? mediosExport() : TV() === 'pagos' ? pagosExport() : S.tab === 'extracto' ? extractoExport() : S.tab === 'verificacion' ? controlExport() : estadoExport());
@@ -2410,7 +2449,7 @@ async function exportXLSX(soloTabla) {
       const det = extractoExport(S.movs.filter(mv => ids.has(mv.line.id)));
       det.sheet = 'Detalle trazabilidad';
       const extra = S.hasMedio ? [mediosResumenExport(), ...(medioModel().nCheques ? [chequesExport()] : []), mediosExport()] : [];
-      tables = [est, pagosExport(false), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport()].map(whoT);
+      tables = [est, pagosExport(false), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport(F.prov ? ids : null)].map(whoT);
     }
     for (const t of tables) {
       const aoa = [t.header, ...t.rows.map(r => r.map(v => (v && typeof v === 'object') ? v.c / 100 : typeof v === 'string' && /^\d\d\/\d\d\/\d{4}$/.test(v) ? new Date(+v.slice(6), v.slice(3, 5) - 1, +v.slice(0, 2)) : v))];
@@ -2420,7 +2459,7 @@ async function exportXLSX(soloTabla) {
       ws['!cols'] = t.header.map((h, i) => ({ wch: Math.min(48, Math.max(h.length + 2, ...t.rows.slice(0, 199).map(r => cellTxt(r[i]).length + 1))) }));
       X.utils.book_append_sheet(wb, ws, t.sheet.slice(0, 31));
     }
-    const buf = X.write(wb, { bookType: 'xlsx', type: 'array' });
+    const buf = X.write(wb, { bookType: 'xlsx', type: 'array', compression: true });
     await offer((soloTabla ? tables[0].name : 'estado-de-cuenta') + '.xlsx', new Uint8Array(buf));
   } catch (e) { toast(STANDALONE && !window.XLSX ? 'Para el Excel hace falta conexión a internet. El CSV y el PDF funcionan sin conexión.' : 'No se pudo armar el Excel. Probá con CSV.'); }
   finally { btn.disabled = false; btn.textContent = prev; }
@@ -2447,6 +2486,8 @@ function fit(s, bold, size, max) {
   while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (tw(s.slice(0, mid) + '…', bold, size) <= max) lo = mid; else hi = mid - 1; }
   return s.slice(0, lo).trimEnd() + '…';
 }
+/* Achica la letra (hasta un mínimo) para que el texto entre entero: un importe cortado con «…» no sirve */
+function shrink(s, bold, size, max, cs = 0, min = 4.5) { while (size > min && tw(s, bold, size, cs) > max) size -= 0.1; return size; }
 function wrap(s, bold, size, max) {
   const words = pdfClean(s).split(' '), lines = []; let cur = '';
   for (const w of words) { const t = cur ? cur + ' ' + w : w; if (tw(t, bold, size) <= max || !cur) cur = t; else { lines.push(cur); cur = w; } }
@@ -2561,7 +2602,7 @@ function buildPDF(opts) {
   const newPage = () => {
     doc.addPage();
     if (doc.count > 1) {
-      doc.text(M, 30, `${almacen} · ${opts.pend ? 'Pendientes sin pagar' : opts.saldos ? 'Saldos a fecha' : 'Estado de cuenta'}${F.prov ? ' · ' + F.prov : ''}`.toUpperCase(), { size: 6.8, bold: true, color: PC.muted, cs: 0.4 });
+      doc.text(M, 30, fit(`${almacen} · ${opts.pend ? 'Pendientes sin pagar' : opts.saldos ? 'Saldos a fecha' : 'Estado de cuenta'}${F.prov ? ' · ' + F.prov : ''}`.toUpperCase(), true, 7.4, UW), { size: 6.8, bold: true, color: PC.muted, cs: 0.4 });
       doc.line(M, 37, W - M, 37, PC.line, 0.6);
       y = 54;
     } else y = M;
@@ -2574,12 +2615,12 @@ function buildPDF(opts) {
     cols.forEach(c => { c.width = c.w ? c.w * scale : (UW - fixed) / flex; c.x = x; x += c.width; });
     const RH = 13.5;
     const head = () => {
-      cols.forEach(c => doc.text(c.a === 'r' ? c.x + c.width - 4 : c.x + 4, y + 9, WHO(c.t).toUpperCase(), { size: 6.2, bold: true, color: PC.muted, cs: 0.35, align: c.a === 'r' ? 'right' : 'left' }));
+      cols.forEach(c => doc.text(c.a === 'r' ? c.x + c.width - 4 : c.x + 4, y + 9, WHO(c.t).toUpperCase(), { size: shrink(WHO(c.t).toUpperCase(), true, 6.2, c.width - 6, 0.35), bold: true, color: PC.muted, cs: 0.35, align: c.a === 'r' ? 'right' : 'left' }));
       y += 13; doc.line(M, y, W - M, y, PC.lineS, 0.8);
     };
     const cell = (c, v, st = {}) => {
       if (v == null || v === '') return;
-      const size = st.size || 7.3, bold = !!st.bold, italic = !!st.italic;
+      const bold = !!st.bold, italic = !!st.italic, size0 = st.size || 7.3, size = c.a === 'r' ? shrink(v, bold, size0, c.width - 8) : size0;
       const s = fit(v, bold, size, c.width - 8);
       doc.text(c.a === 'r' ? c.x + c.width - 4 : c.x + 4, y + 9.3, s, { size, bold, italic, color: st.color || PC.ink, align: c.a === 'r' ? 'right' : 'left' });
     };
@@ -2609,7 +2650,7 @@ function buildPDF(opts) {
       if (i) doc.line(M + i * kw, y + 8, M + i * kw, y + kh - 8, PC.lineS, 0.6);
       doc.text(x, y + 14, l.toUpperCase(), { size: 6.3, bold: true, color: PC.muted, cs: 0.4 });
       doc.text(x, y + 30, fit(v, true, land ? 14 : 11, kw - 20), { size: land ? 14 : 11, bold: true, color: col });
-      doc.text(x, y + 41, fit(sub, false, 6.8, kw - 20), { size: 6.8, color: PC.muted });
+      const ss = shrink(sub, false, 6.8, kw - 20); doc.text(x, y + 41, fit(sub, false, ss, kw - 20), { size: ss, color: PC.muted });
     });
     y += kh + 12;
   }
@@ -2630,11 +2671,12 @@ function buildPDF(opts) {
     newPage();
     doc.text(M, y + 8, `${almacen} · Extracto de tesorería`.toUpperCase(), { size: 7.2, bold: true, color: PC.muted, cs: 0.6 });
     y += 32; doc.text(M, y, `Saldos al ${isoDisp(last)} - ${who}`, { size: 22, bold: true });
-    if (F.prov) { y += 18; doc.text(M, y, F.prov, { size: 12, bold: true, color: PC.accent }); }
+    if (F.prov) { y += 18; doc.text(M, y, fit(F.prov, true, 12, UW), { size: 12, bold: true, color: PC.accent }); }
     y += 16; doc.text(M, y, `Archivo ${S.fileName} · Generado el ${stamp}`, { size: 7.8, color: PC.muted });
     const fl = [`Fechas: ${SM.ds.map(isoDisp).join(', ')}.`];
     if (F.q) fl.push(`Búsqueda «${F.q}».`);
     if (F.offAlms.size) fl.push(`Almacén: ${almOnLabels().join(', ')}.`);
+    if (empTxt()) fl.push(empTxt() + '.');
     if (S.salZero) fl.push('Sin los que tienen saldo 0 en todas las fechas.');
     const cfs = cfDescribe('saldos').map(WHO); if (cfs.length) fl.push(`Filtros por columna: ${cfs.join(' · ')}.`);
     const legend = `Saldo = Debe − Haber de todas las filas del extracto hasta el final de cada día${S.hasFPago ? ' (los pagos por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente debe.' : 'Negativo: se le debe al proveedor.'}${n > 1 ? ' Variación = último saldo − primero.' : ''}`;
@@ -2656,7 +2698,7 @@ function buildPDF(opts) {
     newPage();
     doc.text(M, y + 8, `${almacen} · Extracto de tesorería`.toUpperCase(), { size: 7.2, bold: true, color: PC.muted, cs: 0.6 });
     y += 32; doc.text(M, y, `Pendientes sin pagar - ${who}`, { size: 22, bold: true });
-    if (F.prov) { y += 18; doc.text(M, y, F.prov, { size: 12, bold: true, color: PC.accent }); }
+    if (F.prov) { y += 18; doc.text(M, y, fit(F.prov, true, 12, UW), { size: 12, bold: true, color: PC.accent }); }
     y += 16; doc.text(M, y, `Situación al ${isoDisp(S.isoMaxAll)}, última fecha del extracto · Archivo ${S.fileName} · Generado el ${stamp}`, { size: 7.8, color: PC.muted });
     const estTxt = 'Estados incluidos: ' + (S.pendDefs.filter(d => !S.pendOff.has(d.k)).map(d => d.label).join(', ') || 'ninguno') + '.';
     for (const l of wrap(describeFilters(true) + ' ' + estTxt, false, 7.8, UW)) { y += 11; doc.text(M, y, l, { size: 7.8, color: PC.muted }); }
@@ -2665,12 +2707,12 @@ function buildPDF(opts) {
     const old = list.reduce((m, mv) => mv.iso && (!m || mv.iso < m) ? mv.iso : m, '');
     const sumP = l => l.reduce((a, mv) => a + mv.pend.pend, 0);
     const kpis = [
-      ['Pendiente total', moneyS(P), `Facturado ${money(I)} · pagado ${money(G)}`],
+      ['Pendiente total', moneyS(P), WHO(`Facturado ${money(I)} · pagado ${money(G)}`)],
       ['Documentos', int(list.length), old ? `el más antiguo del ${isoDisp(old)}` : ''],
       ['Sin pago', moneyS(sumP(sp)), plural(sp.length, 'documento', 'documentos')],
       [pp.length || !nc.length ? 'Pago parcial' : 'NC sin aplicar', moneyS(sumP(pp.length || !nc.length ? pp : nc)), pp.length || !nc.length ? `${plural(pp.length, 'documento', 'documentos')}${nc.length ? ` · NC sin aplicar ${money(sumP(nc))}` : ''}` : plural(nc.length, 'nota de crédito', 'notas de crédito')]];
     kpiBand(kpis);
-    const legend = 'Cada documento se cruzó con las filas Cobro/Pago del extracto que traen su mismo Nº de factura. Pendiente = Importe − Pagado; en notas de crédito, lo que falta descontar (en negativo). Días: desde la fecha del documento hasta la última fecha del extracto.';
+    const legend = 'Cada documento se cruzó con las filas Cobro/Pago del extracto que traen su mismo Nº de factura. Pendiente = Importe − ' + WHO('Pagado') + '; en notas de crédito, lo que falta descontar (en negativo). Días: desde la fecha del documento hasta la última fecha del extracto.';
     for (const l of wrap(legend, false, 7.3, UW)) { doc.text(M, y + 7, l, { size: 7.3, color: PC.muted }); y += 10; }
     y += 8;
     const PW = land ? { fecha: 54, prov: null, rut: 66, fac: 76, tipo: 80, alm: 84, imp: 68, pag: 64, pend: 70, dias: 34, est: 70, pagos: 70, medio: 76, fila: 40 }
@@ -2689,7 +2731,7 @@ function buildPDF(opts) {
     const AMT = ['imp', 'pag', 'pend'], lead = keys.findIndex(k => AMT.includes(k));
     const spanRowP = (type, label, vals, extra) => lead <= 0 ? { type, span: keys.length, cells: [label + ' · Pendiente ' + vals.pend], ...extra }
       : { type, span: lead, cells: [label, ...Array(lead - 1).fill(''), ...keys.slice(lead).map(k => vals[k] ?? '')], st: Object.assign([], ...keys.map((k, i) => i >= lead ? { [i]: { bold: true } } : {})), ...extra };
-    const estLbl = mv => PEND_EST.find(d => d.k === mv.pend.est).label;
+    const estLbl = mv => WHO(PEND_EST.find(d => d.k === mv.pend.est).label);
     const estCol = mv => mv.pend.est === 'sinpago' || mv.pend.est === 'revisar' ? PC.fail : PC.warn;
     const rowOf = mv => {
       const v = { fecha: [mv.fecha], prov: [mv.prov + (mv.emp ? ' (empleado)' : '')], rut: [mv.rut, { color: PC.muted }], fac: [mv.fac], tipo: [mv.tipo, { color: PC.muted }], alm: [almLabel(mv.alk), { color: PC.muted }],
@@ -2717,22 +2759,26 @@ function buildPDF(opts) {
   newPage();
   doc.text(M, y + 8, `${almacen} · Extracto de tesorería`.toUpperCase(), { size: 7.2, bold: true, color: PC.muted, cs: 0.6 });
   y += 32; doc.text(M, y, `Estado de cuenta - ${S.dir === 'cli' ? 'Clientes' : 'Proveedores'}`, { size: 22, bold: true });
-  if (F.prov) { y += 18; doc.text(M, y, F.prov, { size: 12, bold: true, color: PC.accent }); }
-  const isos = S.movs.map(m => m.iso).filter(Boolean).sort();
+  if (F.prov) { y += 18; doc.text(M, y, fit(F.prov, true, 12, UW), { size: 12, bold: true, color: PC.accent }); }
+  const isos = estadoModel().list.flatMap(L => L.rows.map(m => m.iso)).filter(Boolean).sort();
   y += 16; doc.text(M, y, `${isos.length ? `Facturas del ${isoDisp(isos[0])} al ${isoDisp(isos[isos.length - 1])} · ` : ''}Archivo ${S.fileName} · Generado el ${stamp}`, { size: 7.8, color: PC.muted });
   for (const l of wrap(describeFilters(), false, 7.8, UW)) { y += 11; doc.text(M, y, l, { size: 7.8, color: PC.muted }); }
 
   const md = estadoModel(), fil = filtersActive(), C = S.checks;
   const docs = md.list.filter(L => L.cat.startsWith('c:')), pg = md.list.filter(L => L.cat === 'pago' || L.cat === 'suelto');
+  const ncK = S.dir === 'cli' ? 'haber' : 'debe', nc = sum(docs.filter(L => esNC(L.rows[0])), ncK), otr = sum(docs, ncK) - nc, otras = otrasDe(pg);
+  const pl = S.pend.filter(pendMatch);
   const kpis = [
     ['Saldo ' + (fil ? 'de la selección' : 'final'), moneyS(md.saldoFinal), `Debe ${money(md.D)} - Haber ${money(md.H)}`, md.saldoFinal < 0 ? PC.haber : PC.ink],
-    ['Facturado', moneyS(sum(docs, S.dir === 'cli' ? 'debe' : 'haber')), `${plural(docs.length, 'documento', 'documentos')}${sum(docs, S.dir === 'cli' ? 'haber' : 'debe') ? ` · NC ${money(sum(docs, S.dir === 'cli' ? 'haber' : 'debe'))}` : ''}`, PC.ink],
+    ['Facturado', moneyS(sum(docs, S.dir === 'cli' ? 'debe' : 'haber')), `${plural(docs.length, 'documento', 'documentos')}${nc ? ` · NC ${money(nc)}` : ''}${otr ? ` · otros al ${S.dir === 'cli' ? 'Haber' : 'Debe'} ${money(otr)}` : ''}`, PC.ink],
     [DT().kPagLabel, moneyS(netp(sum(pg, 'debe'), sum(pg, 'haber'))), `${plural(pg.length, 'pago', 'pagos')} · ${plural(pg.reduce((a, L) => a + L.rows.length, 0), 'fila', 'filas')} del extracto`, PC.ink],
-    ['Consolidación', `${int(C.nCobros)} -> ${int(S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length)}`, `${C.allOk ? 'Cuadra' : 'Revisar'} · ${int(C.okGroups)}/${int(C.nPagos)} pagos verificados`, C.allOk ? PC.ink : PC.fail]
+    F.prov ? ['Pendiente sin pagar', moneyS(pl.reduce((a, mv) => a + mv.pend.pend, 0)), plural(pl.length, 'documento', 'documentos'), PC.ink] // la consolidación es de todo el extracto: no va en el PDF de uno solo
+      : ['Consolidación', `${int(C.nCobros)} -> ${int(S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length)}`, `${C.allOk ? 'Cuadra' : 'Revisar'} · ${int(C.okGroups)}/${int(C.nPagos)} pagos verificados`, C.allOk ? PC.ink : PC.fail]
   ];
   kpiBand(kpis);
-  const legend = DT().legend + ' Una línea «Pago» suma todas las filas Cobro/Pago con el mismo S/N Pago' + (opts.detalle ? '; el anexo muestra esas filas una por una.' : '.') + (pdfCols(opts.orient).keys.includes('filas') ? ' «Filas extracto» es el número de fila (#) en el CSV original.' : '') + (pdfCols(opts.orient).keys.includes('medio') ? ' «Medio de pago» indica cómo se pagó; en cheques, con su número.' : '');
-  for (const l of wrap(legend, false, 7.3, UW)) { doc.text(M, y + 7, l, { size: 7.3, color: PC.muted }); y += 10; }
+  const legend = DT().legend + WHO(' Una línea «Pago» suma todas las filas Cobro/Pago con el mismo S/N Pago') + (opts.detalle ? '; el anexo muestra esas filas una por una.' : '.') + (pdfCols(opts.orient).keys.includes('filas') ? ' «Filas extracto» es el número de fila (#) en el CSV original.' : '') + (pdfCols(opts.orient).keys.includes('medio') ? ' «Medio de pago» indica cómo se pagó; en cheques, con su número.' : '');
+  const nota = otras.length ? WHO(` Incluye ${plural(otras.length, 'fila', 'filas')} de otro proveedor o cliente o almacén que van en los mismos pagos. Sin ${otras.length === 1 ? 'ella' : 'ellas'}, el saldo es ${moneyS(md.saldoFinal - sum(otras, 'debe') + sum(otras, 'haber'))}.`) : '';
+  for (const l of wrap(legend + nota, false, 7.3, UW)) { doc.text(M, y + 7, l, { size: 7.3, color: PC.muted }); y += 10; }
   y += 8;
 
   /* Estado de cuenta: las columnas visibles en pantalla (en vertical, además, sin Tipo ni Filas) */
@@ -2776,7 +2822,7 @@ function buildPDF(opts) {
       if (y > BOTTOM - 170) newPage(); else y += 26;
       doc.text(M, y + 8, 'MEDIOS DE PAGO', { size: 7.2, bold: true, color: PC.muted, cs: 0.6 });
       y += 26; doc.text(M, y, 'Pagos por medio de pago', { size: 16, bold: true });
-      y += 14; doc.text(M, y, `${plural(mm.nPagos, 'pago', 'pagos')} según los filtros elegidos. Un pago es un S/N Pago consolidado, aunque junte varias facturas.`, { size: 7.8, color: PC.muted });
+      y += 14; doc.text(M, y, `${plural(mm.nPagos, 'pago', 'pagos')} según los filtros elegidos. Un pago es un ${S.nsLabel} consolidado, aunque junte varias facturas.`, { size: 7.8, color: PC.muted });
       y += 12;
       const hasChq = mm.nCheques > 0;
       const sc = land
@@ -2873,14 +2919,15 @@ function buildPDF(opts) {
 }
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 function pdfScope() {
-  if (S.tab === 'saldos') { const SM = saldoModel(); return `Incluye ${plural(SM.rows.length, 'proveedor o cliente', 'proveedores o clientes')} con su saldo al ${SM.ds.map(isoDisp).join(', ')}. Usa el buscador, el proveedor o cliente elegido, el almacén y el orden que tenés ahora en la pestaña.`; }
+  if (S.tab === 'saldos') { const SM = saldoModel(); return `Incluye ${plural(SM.rows.length, 'proveedor o cliente', 'proveedores o clientes')} con su saldo al ${SM.ds.map(isoDisp).join(', ')}. Usa el buscador, el proveedor o cliente elegido, el almacén y el orden que tenés ahora en la pestaña.${empTxt() ? ` ${empTxt()}.` : ''}`; }
   if (S.tab === 'pend') {
     const l = pendList(), est = S.pendDefs.filter(d => !S.pendOff.has(d.k)).map(d => d.label);
-    return `Incluye ${plural(l.length, 'documento pendiente', 'documentos pendientes')} (${est.join(', ') || 'ningún estado'}), con un total pendiente de ${money(l.reduce((a, mv) => a + mv.pend.pend, 0))}. Usa los filtros, los estados, el orden y las columnas que tenés ahora en la pestaña${pendGrouped() ? '; si hay varios, va agrupado por proveedor o cliente con su subtotal' : ''}.`;
+    return `Incluye ${plural(l.length, 'documento pendiente', 'documentos pendientes')} (${est.join(', ') || 'ningún estado'}), con un total pendiente de ${money(l.reduce((a, mv) => a + mv.pend.pend, 0))}. Usa los filtros, los estados, el orden y las columnas que tenés ahora en la pestaña (algunas, como Factura origen, no entran en la hoja)${pendGrouped() ? '; si hay varios, va agrupado por proveedor o cliente con su subtotal' : ''}.`;
   }
   const md = estadoModel(), pg = md.list.filter(L => L.cat === 'pago');
   const hid = availCols('estado').filter(c => S.hidden.estado.has(c.k)).map(c => c.t), om = pdfCols($('#pdfOrient').value).omitted;
-  return `Incluye ${plural(md.list.length, 'línea', 'líneas')} del estado de cuenta (${plural(pg.length, 'pago consolidado', 'pagos consolidados')}). Usa los filtros, el orden, la agrupación y las columnas que tenés ahora${hid.length ? ` (ocultas: ${hid.join(', ')})` : ''}.${om.length ? ` Para que entre en la hoja no se incluyen: ${om.join(', ')}.` : ''}`;
+  const otra = S.tab === 'estado' ? '' : `Este PDF es el del Estado de cuenta: no copia la tabla de esta pestaña ni sus filtros por columna. `;
+  return otra + `Incluye ${plural(md.list.length, 'línea', 'líneas')} del estado de cuenta (${plural(pg.length, 'pago consolidado', 'pagos consolidados')}). Usa los filtros, el orden, la agrupación y las columnas que tenés ahora${hid.length ? ` (ocultas: ${hid.join(', ')})` : ''}.${om.length ? ` Para que entre en la hoja no se incluyen: ${om.join(', ')}.` : ''}`;
 }
 
 let toastT;
@@ -2903,11 +2950,11 @@ let qT;
 $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { setQuery(e.target.value); render(); }, 110); });
 /* buscador de proveedor o cliente */
 $('#prov').addEventListener('focus', e => { e.target.select(); combo.act = -1; renderProvList(true); });
-$('#prov').addEventListener('input', () => { combo.act = 1; renderProvList(true); });
+$('#prov').addEventListener('input', () => { const v = $('#prov').value.trim(); combo.act = !v ? 0 : v === F.prov ? -1 : 1; renderProvList(true); }); // vacío = «Todos»
 $('#prov').addEventListener('keydown', e => {
   const open = !$('#provList').hidden;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!open) renderProvList(true); const n = combo.items.length; combo.act = ((combo.act < 0 ? (e.key === 'ArrowDown' ? -1 : 0) : combo.act) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; renderProvList(true); }
-  else if (e.key === 'Enter') { e.preventDefault(); if (!open) return renderProvList(true); const it = combo.items[combo.act >= 0 ? combo.act : (combo.items.length > 1 && $('#prov').value.trim() ? 1 : 0)]; if (it) chooseProv(it.name); $('#prov').blur(); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (!open) return renderProvList(true); const it = combo.items[combo.act]; if (!it && $('#prov').value.trim() !== F.prov) return; if (it) chooseProv(it.name); $('#prov').blur(); }
   else if (e.key === 'Escape') { e.stopPropagation(); setProvInput(); renderProvList(false); $('#prov').blur(); }
 });
 $('#prov').addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('#prov')) { setProvInput(); renderProvList(false); } }, 120));
@@ -2954,7 +3001,7 @@ $('#pop').addEventListener('click', e => {
 document.addEventListener('mousedown', e => { if (POP.kind && !e.target.closest('#pop') && !e.target.closest('.dd[data-dd], [data-cf], #xlsxBtn')) closePop(); });
 window.addEventListener('resize', closePop);
 window.addEventListener('scroll', e => { if (POP.kind && !(e.target.closest && e.target.closest('#pop')) && Date.now() - (POP.t || 0) > 400) closePop(); }, true); // POP.t: la tabla recién cambió por el filtro y movió la página
-$('#rulesBtn').addEventListener('click', () => { $('#rulesModal').hidden = false; $('#rulesClose').focus(); });
+$('#rulesBtn').addEventListener('click', () => { $('#rulesModal').hidden = false; $('#rulesClose').focus({ preventScroll: true }); $('#rulesModal .modal-box').scrollTop = 0; });
 $('#rulesClose').addEventListener('click', () => { $('#rulesModal').hidden = true; });
 $('#rulesModal').addEventListener('click', e => { if (e.target.id === 'rulesModal') $('#rulesModal').hidden = true; });
 setFiltersOpen(store.get('filtros-abiertos') === '1');
@@ -2965,7 +3012,14 @@ $('#xlsxBtn').addEventListener('click', e => { e.stopPropagation(); openPop('xls
 $('#copyClose').addEventListener('click', () => { $('#copyModal').hidden = true; });
 $('#copyModal').addEventListener('click', e => { if (e.target.id === 'copyModal') $('#copyModal').hidden = true; });
 
-function toggleLine(id) { S.open.has(id) ? S.open.delete(id) : S.open.add(id); S.keepScroll = true; renderView(); }
+function toggleLine(id) { // solo toca esa fila: redibujar 7.000 líneas para abrir una tardaba 0,3 s (1,3 s en una PC lenta)
+  const open = !S.open.has(id), L = S.lines.find(x => x.id === id), tr = $(`#view tr[data-line="${id}"]`);
+  if (open) S.open.add(id); else S.open.delete(id);
+  if (!L || !tr) { S.keepScroll = true; renderView(); return; }
+  tr.classList.toggle('is-open', open); tr.setAttribute('aria-expanded', String(open)); tr.title = `${open ? 'Ocultar' : 'Ver'} las filas del extracto que forman este pago`;
+  if (open) tr.insertAdjacentHTML('afterend', WHO(detailRow(L, tr.children.length)));
+  else if (tr.nextElementSibling?.matches('.detail')) tr.nextElementSibling.remove();
+}
 function toggleSec(k) { const key = gKey() + '|' + k; S.toggled.has(key) ? S.toggled.delete(key) : S.toggled.add(key); S.keepScroll = true; renderView(); updateTools(); }
 function toggleIn(set, k, sel) { set.has(k) ? set.delete(k) : set.add(k); S.keepScroll = true; renderView(); const el = sel && $(sel); if (el) el.focus({ preventScroll: true }); }
 $('#view').addEventListener('click', e => {
@@ -2976,8 +3030,11 @@ $('#view').addEventListener('click', e => {
   if (e.target.closest('[data-sal-add]')) { S.salDates.push(prevMonthEnd(S.salDates[0] || S.isoMax)); salFix(); render(); return; }
   const sx = e.target.closest('[data-sal-x]');
   if (sx) { S.salDates.splice(+sx.dataset.salX, 1); salCfClear(); render(); return; }
+  if (e.target.closest('[data-sal-emp]')) { F.emp = true; F.onlyEmp = false; provOptions(); render(); return; }
+  const sel = getSelection(); // arrastró para copiar un texto: no abrir ni cerrar la fila
+  if (!sel.isCollapsed && sel.anchorNode && $('#view').contains(sel.anchorNode) && !e.target.closest('button, input, th')) return;
   const sp = e.target.closest('tr[data-sal-prov]');
-  if (sp) { chooseProv(sp.dataset.salProv); setTab('estado', true); return; }
+  if (sp) { delete S.colF.estado; chooseProv(sp.dataset.salProv); setTab('estado', true); return; }
   const cfb = e.target.closest('[data-cf]');
   if (cfb) { const k = cfb.dataset.cf, kind = 'cf:' + k; if (POP.kind !== kind) POP.cf = { tab: TV(), k, q: '' }; openPop(kind, cfb); return; }
   const th = e.target.closest('th[data-sort]');
@@ -2998,6 +3055,7 @@ $('#view').addEventListener('click', e => {
     const tr = $(`#view tr[data-line="${id}"]`);
     if (tr) { const i = S.lazy.indexOf(tr), end = Math.min(S.lazy.length, i + 2); for (let j = S.revealed; j < end; j++) S.lazy[j].classList.remove('lz'); S.revealed = Math.max(S.revealed, end); // si cayó entre las filas aún no dibujadas
       tr.scrollIntoView({ block: 'center' }); tr.focus({ preventScroll: true }); }
+    else toast('Ese pago no se ve con los filtros puestos. Tocá «Limpiar filtros» para encontrarlo.');
     return;
   }
   const sec = e.target.closest('tr[data-sec]'); if (sec) return toggleSec(sec.dataset.sec);
@@ -3023,7 +3081,8 @@ $('#view').addEventListener('change', e => {
 });
 $('#view').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
-  if (e.target.matches && e.target.matches('tr[data-sal-prov]')) { e.preventDefault(); chooseProv(e.target.dataset.salProv); setTab('estado', true); return; }
+  if (e.target.matches && e.target.matches('tr[data-sal-prov]')) { e.preventDefault(); delete S.colF.estado; chooseProv(e.target.dataset.salProv); setTab('estado', true); return; }
+  if (e.target.matches('th[data-sort]')) { e.preventDefault(); const k = e.target.dataset.sort; e.target.click(); $(`#view th[data-sort="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); return; }
   const own = e.target.tagName === 'TR' ? e.target : null;
   if (own && own.dataset.mitem) { e.preventDefault(); return toggleIn(S.openMItem, own.dataset.mitem, `#view tr[data-mitem="${CSS.escape(own.dataset.mitem)}"]`); }
   if (own && own.dataset.medio) { e.preventDefault(); return toggleIn(S.openMedio, own.dataset.medio, `#view tr[data-medio="${CSS.escape(own.dataset.medio)}"]`); }
@@ -3040,12 +3099,14 @@ $('#fileLabel').addEventListener('keydown', e => { if (e.key === 'Enter' || e.ke
 
 async function readFile(file) {
   if (!file) return;
-  try { readBuf(await file.arrayBuffer(), file.name); } catch (err) { showAlert(err.message || 'Formato no reconocido.'); }
+  try { readBuf(await file.arrayBuffer(), file.name); } catch (err) { showAlert('No se pudo abrir. Fijate que sea un archivo (no una carpeta) y que no lo hayan movido o borrado.'); }
 }
 function readBuf(buf, name, autoDir) {
   try {
-    let text;
-    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder('windows-1252').decode(buf); }
+    let text; const u = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+    if (u[0] === 0x50 && u[1] === 0x4B || u[0] === 0xD0 && u[1] === 0xCF) throw new Error('Es un archivo de Excel. Abrilo en Excel, guardalo como «CSV (delimitado por comas)» y cargá ese.');
+    if (u[0] === 0xFF && u[1] === 0xFE) text = new TextDecoder('utf-16le').decode(buf);
+    else try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder('windows-1252').decode(buf); }
     const first = !S.loaded, st = first ? readSaved() : null;
     if (st) { if (st.forceDir) S.forceDir = st.forceDir; if (typeof st.byRut === 'boolean') S.byRut = st.byRut; if (typeof st.splitProv === 'boolean') S.splitProv = st.splitProv; }
     if (autoDir) S.forceDir = 'auto'; // de HIOFFICE ya se sabe si es Clientes o Proveedores: no usar un «forzar» viejo
@@ -3069,6 +3130,7 @@ window.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefaul
 $('#pdfBtn').addEventListener('click', () => {
   const pend = S.tab === 'pend', sal = S.tab === 'saldos';
   $('#pdfTitle').textContent = pend ? 'Exportar pendientes a PDF' : sal ? 'Exportar saldos a PDF' : 'Exportar a PDF'; $('#pdfEstadoOpts').hidden = pend || sal;
+  $('#pdfVerif').checked = !F.prov; // la verificación nombra a otros clientes: si el PDF es de uno solo, arranca sin ella
   $('#pdfScope').textContent = WHO(pdfScope()); $('#pdfModal').hidden = false; $('#pdfGo').focus();
 });
 $('#pdfOrient').addEventListener('change', () => { $('#pdfScope').textContent = WHO(pdfScope()); });
@@ -3085,6 +3147,12 @@ $('#pdfGo').addEventListener('click', async () => {
   } catch (e) { toast('No se pudo generar el PDF. Probá con menos líneas o sin el anexo.'); }
   finally { btn.disabled = false; btn.textContent = 'Generar PDF'; }
 });
+
+/* Cuadros: mientras hay uno abierto, el resto de la página no recibe foco; al cerrarlo, el foco vuelve al botón que lo abrió */
+let backEl = null;
+document.addEventListener('focusin', e => { if (e.target.closest('.app')) backEl = e.target; });
+{ const app = $('.app'), ms = $$('.modal'), mo = new MutationObserver(() => { const open = ms.some(m => !m.hidden); if (open === app.inert) return; app.inert = open; if (!open && backEl && backEl.isConnected && !document.activeElement?.closest('.app')) backEl.focus({ preventScroll: true }); });
+  ms.forEach(m => mo.observe(m, { attributes: true, attributeFilter: ['hidden'] })); }
 
 /* ---------- ayudas ---------- */
 const tipBox = $('#tipbox'); let tipEl = null;
@@ -3114,7 +3182,7 @@ document.addEventListener('click', e => {
 window.addEventListener('scroll', hideTip, true);
 window.addEventListener('resize', hideTip);
 function setGuide(open) { $('#guide').hidden = !open; $('#guideBtn').setAttribute('aria-expanded', String(open)); }
-$('#guideBtn').addEventListener('click', () => { const open = $('#guide').hidden; setGuide(open); if (open) { for (const t of ['estado', 'pagos', 'medios', 'extracto', 'pend', 'mezcla', 'verificacion']) store.set('hint-oculto-' + t, '0'); const v = $('#view'); if (S.loaded && !v.querySelector(':scope > .hint')) v.insertAdjacentHTML('afterbegin', WHO(hintHTML(S.tab))); } });
+$('#guideBtn').addEventListener('click', () => { const open = $('#guide').hidden; setGuide(open); if (open) { for (const t in HINTS) store.set('hint-oculto-' + t, '0'); const v = $('#view'); if (S.loaded && !v.querySelector(':scope > .hint')) v.insertAdjacentHTML('afterbegin', WHO(hintHTML(S.tab))); } });
 $('#guideClose').addEventListener('click', () => { setGuide(false); store.set('guia-vista', '1'); });
 setGuide(store.get('guia-vista') !== '1');
 
@@ -3186,7 +3254,9 @@ async function hioFetch(k, cred, phase = () => {}) {
       else phase('HIOFFICE está armando el extracto…');
       let resp;
       try { resp = await fetch(base + '/exportation/launch', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ exportationId: HIO.ids[k], startDate: HIO.desde, endDate: new Date().toISOString().slice(0, 10), filters: [] }), signal: AbortSignal.timeout(120e3) }); }
-      catch (e) { throw new Error('NET'); }
+      catch (e) { throw new Error(e.name === 'TimeoutError' ? 'LENTO' : 'NET'); }
+      const definitivo = resp.status >= 400 && resp.status < 500 && resp.status !== 408 && resp.status !== 429; // sin permiso o Nº inexistente: insistir no cambia nada
+      if (definitivo) throw new Error('PERMISO ' + resp.status);
       if (!resp.ok) { if (intento === N - 1) throw new Error('HTTP ' + resp.status); continue; }
       const txt = await resp.text().catch(() => ''); let j = null; try { j = JSON.parse(txt); } catch (e) {} // respuesta que no es JSON = vacía, reintenta
       last = `HTTP ${resp.status} · ` + (j ? JSON.stringify(j, (key, v) => typeof v === 'string' && v.length > 80 ? `…(${v.length} caracteres)` : v) : (txt || '(vacía)').slice(0, 300));
@@ -3206,17 +3276,21 @@ async function hioUpdate(k) {
   if (!cred) { HIO.busy = false; HIO.pend = k; hioAsk(''); return; }
   const btns = [...document.querySelectorAll(`[data-hio-upd]`)], lbl = btns.map(b => b.textContent);
   btns.forEach(b => { b.disabled = true; if (b.dataset.hioUpd === k) b.textContent = 'Actualizando…'; });
-  const prog = hioProgress(k);
+  const prog = hioProgress(k), antes = S.raw;
   try {
     const doc = await hioFetch(k, cred, prog.phase);
     hioKeep(cred);
     prog.phase('Abriendo el estado de cuenta…'); await new Promise(res => setTimeout(res, 30));
+    if (S.raw !== antes) { toast(`Abriste otro archivo mientras bajaba ${HIO.names[k]}: quedó el tuyo. Tocá «Actualizar» si querés el de HIOFFICE.`); return; }
     hioOpenBuf(doc.data, `${HIO.names[k]} (HIOFFICE ${(d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`)(new Date())})`);
+    if (S.raw !== antes && S.dirAuto !== k) showAlert(`Pediste ${HIO.names[k]}, pero la exportación Nº ${HIO.ids[k]} trajo ${HIO.names[S.dirAuto]}. Revisá los números en Reglas ⚙.`, 'Ojo:');
   } catch (err) {
     const m = err.message;
     if (m === 'LOGIN') { hioForget(); HIO.pend = k; hioAsk('HIOFFICE no aceptó el email o la contraseña. Revisalos y probá de nuevo.', cred.email); }
     else showAlert(m.startsWith('HTTP') ? `HIOFFICE no está respondiendo (${m}). Probá de nuevo en un rato.`
       : m === 'NET' ? 'La página no pudo comunicarse con HIOFFICE. Revisá la conexión a internet; si sigue igual, puede que el navegador esté bloqueando la conexión directa.'
+      : m === 'LENTO' ? 'HIOFFICE tardó demasiado en armar el extracto y se cortó la espera. Probá de nuevo en un rato, o exportalo desde HIOFFICE y abrilo con «Cargar CSV».'
+      : m.startsWith('PERMISO') ? `HIOFFICE no entregó la exportación Nº ${HIO.ids[k]} (HTTP ${m.slice(8)}). Revisá que tu usuario tenga permiso para exportar y que el número en Reglas ⚙ sea el correcto.`
       : m === 'VACIO' ? 'HIOFFICE respondió pero no mandó el archivo, aunque se lo pedimos varias veces durante más de un minuto. Probá exportarlo desde HIOFFICE: si ahí tampoco sale, el problema está en la exportación.' + (err.detail ? ` Respuesta de HIOFFICE: ${err.detail}` : '')
       : `HIOFFICE devolvió un error (${m}). Esperá un momento y volvé a intentar.`, 'No se pudo actualizar desde HIOFFICE.');
   } finally {
@@ -3227,7 +3301,7 @@ async function hioUpdate(k) {
    (se recuerda por Clientes/Proveedores). Llega al 90 % en el tiempo estimado y después avanza despacio. */
 function hioProgress(k) {
   const key = 'hioffice-tiempo-' + k, est = Math.max(5000, +store.get(key) || 25000), t0 = Date.now();
-  let ok = false;
+  let ok = false; clearTimeout(HIO.ocultar);
   $('#hioProgT').textContent = `Actualizando ${HIO.names[k]} desde HIOFFICE`; $('#hioProg').hidden = false;
   const tick = () => {
     const el = Date.now() - t0, pct = el < est ? el / est * 90 : 90 + 8 * (1 - Math.exp(-(el - est) / est));
@@ -3238,7 +3312,7 @@ function hioProgress(k) {
   tick(); const iv = setInterval(tick, 500);
   return {
     phase: t => { $('#hioProgPhase').textContent = t; if (/^Abriendo/.test(t)) { ok = true; $('#hioBarFill').style.width = '100%'; $('#hioProgTime').textContent = 'Listo'; } },
-    end: () => { clearInterval(iv); if (ok) store.set(key, String(Math.round((est + Date.now() - t0) / 2))); setTimeout(() => { $('#hioProg').hidden = true; }, ok ? 600 : 0); }
+    end: () => { clearInterval(iv); if (ok) store.set(key, String(Math.round((est + Date.now() - t0) / 2))); HIO.ocultar = setTimeout(() => { $('#hioProg').hidden = true; }, ok ? 600 : 0); }
   };
 }
 function hioAsk(err, email) {
