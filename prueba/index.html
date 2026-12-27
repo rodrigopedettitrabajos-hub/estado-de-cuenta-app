@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com https://*.icg.eu; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261214195043">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227141356">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -10,7 +10,7 @@
 /* Layout: libro de trabajo contable — cabecera con archivo, banda de resumen, pestañas y un panel único con filtros arriba y tabla de encabezado fijo */
 :root{
   --bg:#EEF1EE; --surface:#FFFFFF; --sunken:#F4F6F4; --sunken-2:#E8ECE8;
-  --ink:#16201B; --muted:#58635D; --faint:#8A938E; --line:#DCE1DC; --line-strong:#C3CAC4;
+  --ink:#16201B; --muted:#58635D; --faint:#69726D; --line:#DCE1DC; --line-strong:#C3CAC4;
   --accent:#2E43A3; --accent-soft:#E7EAF8; --on-accent:#FFFFFF;
   --debe:#1B6A4D; --haber:#A3412C; --pay:#1B6A4D; --fac:#16201B; --zebra:#F7F9F7;
   --ok:#1B6A4D; --ok-soft:#DEF0E6; --warn:#8A5D00; --warn-soft:#F6ECD1; --pend:#C2410C; --fail:#B42318; --fail-soft:#FBE3DF;
@@ -123,7 +123,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .pend-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .pend-sum{font-size:12.5px;color:var(--muted)}
 /* Saldos a fecha */
-.saldo-mode .fmain .ddw:has(> #dd-period),.saldo-mode #moreBtn,.saldo-mode .fadv{display:none!important}
+.saldo-mode .fmain .ddw:has(> #dd-period),.saldo-mode #moreBtn,.saldo-mode #moreBtn + .tip,.saldo-mode .fadv{display:none!important}
 .sal-date{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 4px 0 8px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft)}
 .sal-date input{border:0;background:none;color:var(--accent);font:600 12.5px/1 var(--font-body);font-variant-numeric:tabular-nums;padding:0;height:26px;color-scheme:light dark}
 .sal-date input:focus{outline:none}
@@ -157,6 +157,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .rules-body code,.mono{font-family:var(--font-mono);font-size:12.5px}
 .check{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)}
 .check input{width:16px;height:16px;accent-color:var(--accent)}
+.check input[type=number]{height:32px}
 
 /* Tablas */
 .tablewrap{overflow:auto;max-height:calc(100vh - 24px);min-width:0;overscroll-behavior:contain}
@@ -413,6 +414,7 @@ th:hover .cf-btn,.cf-btn:focus-visible,.cf-btn[aria-expanded="true"]{opacity:1}
 .prov{display:flex;flex-wrap:wrap;align-items:baseline;min-width:0;row-gap:2px}
 /* En la columna del cliente el nombre no fija el ancho: usa el espacio que sobre y pasa a otro renglón si no entra (no se corta) */
 .ledger td.stick{min-width:170px}
+.ledger.extracto>thead>tr>th,.ledger.extracto>tbody>tr.ln>td{padding-inline:7px}
 .ledger td.stick>.prov,.ledger td.stick>.sub{width:0;min-width:100%}
 .ledger td.stick .pn{max-width:none;white-space:normal;overflow-wrap:anywhere}
 .ledger td.stick .prov{flex-wrap:wrap}
@@ -503,6 +505,8 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
   .file-chip{align-items:flex-start;text-align:left}
   #prov{max-width:100%}
   .field:not(.grow):not(.inline){flex:1 1 140px}
+  .modal-box .field:not(.inline){flex:none}
+  .tabs{flex-wrap:wrap}
   .detail>td{padding-left:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -665,7 +669,7 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
           <p>La fecha de un pago consolidado es la <b>fecha de pago o cobro</b> si el extracto la trae; si no, la de la última factura que incluye. Una fila sin S/N Pago queda como línea individual, igual que en el extracto.</p>
           <div class="field"><label for="dirSel">Estado de cuenta de</label><select id="dirSel"><option value="auto">Detectar solo</option><option value="prov">Proveedores</option><option value="cli">Clientes</option></select></div>
           <p>Define el sentido de los importes. En proveedores lo pagado es Debe − Haber; en clientes, Haber − Debe. Se detecta según dónde van las facturas o si el archivo trae Tipo Cliente.</p>
-          <label class="check" for="splitProv"><input type="checkbox" id="splitProv"> Separar también por proveedor o cliente</label>
+          <label class="check" for="splitProv"><input type="checkbox" id="splitProv"> Separar también por proveedor o cliente <button type="button" class="tip" aria-label="Ayuda" data-tip="Normalmente las filas con el mismo S/N Pago se juntan en un solo pago aunque sean de distintos proveedores o clientes. Tildalo si HIOFFICE repite el mismo S/N para cobros de distintos, así cada uno queda con su propio pago.">?</button></label>
           <label class="check" for="byRut"><input type="checkbox" id="byRut" checked> Unificar por RUT los nombres escritos distinto</label>
           <p>Con esta opción, «MARTEI SAS» y «Martei S.A.S» (mismo RUT) son un solo proveedor o cliente, con el nombre que más se repite. La pestaña Extracto original sigue mostrando cómo venía escrito.</p>
           <div class="field"><label>Exportaciones de HIOFFICE <button type="button" class="tip" aria-label="Ayuda" data-tip="El número de la exportación que piden los botones «Actualizar». Lo ves en HIOFFICE, en la configuración de la exportación. Si creás una exportación nueva, poné acá su número. Se guarda en este navegador; dejalo vacío para volver al de siempre (87 y 6503).">?</button></label>
@@ -835,7 +839,7 @@ const HINTS = {
 const hintHTML = t => store.get('hint-oculto-' + t) === '1' ? '' : `<div class="hint"><span class="ico" aria-hidden="true">i</span><div>${HINTS[t]()}</div><button type="button" class="hint-x" data-hint-x="${t}" aria-label="Ocultar esta explicación" title="Ocultar esta explicación (vuelve desde «Cómo funciona»)">×</button></div>`;
 
 function toCents(s, dec) {
-  s = String(s ?? '').trim(); if (!s) return 0;
+  s = String(s ?? '').trim().replace(/[−–]/g, '-'); if (!s) return 0;
   let neg = false;
   if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
   if (/-$/.test(s)) { neg = !neg; s = s.slice(0, -1); }
@@ -845,14 +849,14 @@ function toCents(s, dec) {
   if (dec === ',') { s = s.replace(/\./g, ''); [ip, fp = ''] = s.split(','); }
   else { s = s.replace(/,/g, ''); [ip, fp = ''] = s.split('.'); }
   ip = (ip || '').replace(/\D/g, '') || '0'; fp = (fp || '').replace(/\D/g, '');
-  let c = parseInt(ip, 10) * 100 + (fp ? Math.round(parseFloat('0.' + fp) * 100) : 0);
+  let c = parseInt(ip, 10) * 100 + (fp ? Math.round(Number((fp + '00').slice(0, 3)) / 10) : 0);
   if (c === 0) return 0;
   return neg ? -c : c;
 }
 function toISO(s) {
   s = String(s || '').trim();
   let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
-  if (m) { let y = m[3]; if (y.length === 2) y = '20' + y; return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+  if (m) { let y = m[3]; if (y.length === 2) y = '20' + y; if (+m[1] < 1 || +m[1] > 31 || +m[2] < 1 || +m[2] > 12) return ''; return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
   m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[0] : '';
 }
@@ -939,7 +943,7 @@ function loadText(text, name) {
   S.fileName = name;
   const cset = [...new Set(data.map(r => String(r[m.concepto] ?? '').trim()).filter(Boolean))];
   S.concepts = cset;
-  S.concept = cset.find(c => norm(c) === 'cobro/pago') || cset.find(c => /cobro|pago/.test(norm(c))) || cset[0] || '';
+  S.concept = cset.find(c => norm(c) === 'cobro/pago') || cset.find(c => /cobro|pago/.test(norm(c))) || '';
   S.open.clear(); S.toggled.clear(); S.openMedio.clear(); S.openMItem.clear();
   build();
   resetFilters(true);
@@ -954,7 +958,7 @@ function build() {
   rows.forEach((r, k) => {
     const concepto = g(r, 'concepto'), prov = g(r, 'prov');
     if (!concepto && !prov) { const sd = g(r, 'saldo'); if (sd) summ.push({ pos: movs.length, saldo: toCents(sd, dec) }); return; }
-    const isCobro = norm(concepto) === cn;
+    const isCobro = !!cn && norm(concepto) === cn;
     const ns = g(r, 'ns');
     movs.push({ i: movs.length, n: (m.rowno != null && g(r, 'rowno')) ? g(r, 'rowno') : String(k + 2),
       almacen: g(r, 'almacen'), suc: g(r, 'suc'), provRaw: prov || '(sin nombre)', fant: g(r, 'fant'), rut: g(r, 'rut'),
@@ -1232,10 +1236,11 @@ function buildPend(movs) {
       }
       sorted = all.filter(mv => impOf(mv) >= 0);
     }
+    const lastJ = Math.max(0, sorted.findLastIndex(mv => impOf(mv) !== 0));
     sorted.forEach((mv, j) => {
       const imp = sg * (mv.debe - mv.haber);
       let a = imp > 0 ? Math.max(0, Math.min(left, imp)) : imp < 0 ? Math.min(0, Math.max(left, imp)) : 0;
-      if (j === sorted.length - 1) a = left;
+      if (j === lastJ) a = left;
       left -= a;
       const pend = imp - a;
       const est = !imp && !a ? null : a && imp && (a > 0) !== (imp > 0) ? 'revisar' : pend === 0 ? (ps.length && !conNS ? 'sinns' : null) : !ps.length ? (imp > 0 ? 'sinpago' : 'ncsin') : (pend > 0) === (imp > 0) ? (imp > 0 ? 'parcial' : 'ncsin') : 'demas';
@@ -1395,8 +1400,8 @@ function medioCell(L) {
 }
 
 /* Agrupa las líneas de pago visibles por medio. Si un pago mezcla medios, cada parte cuenta en el suyo. */
-function medioModel() {
-  const pays = S.lines.filter(L => (L.cat === 'pago' || L.cat === 'suelto') && lineMatch(L));
+function medioModel(only) {
+  const pays = S.lines.filter(L => (L.cat === 'pago' || L.cat === 'suelto') && lineMatch(L) && (!only || only.has(L.id)));
   const map = new Map(), seenL = new Set(), allProvs = new Set();
   for (const L of pays) {
     const by = new Map();
@@ -1622,13 +1627,16 @@ function cfText(tab, k, x) {
   if (typeof v === 'number' && CF_MONEY.has(k)) return money(v);
   return Array.isArray(v) ? v.join(' ') : String(v ?? '');
 }
-const cfOn = f => !!f && (f.off.size > 0 || !!f.desde || !!f.hasta);
+const cfOn = f => !!f && (f.off.size > 0 || !!f.on || !!f.desde || !!f.hasta);
+/* f.on (si existe) = solo estos valores: «solo» y «Seleccionar todo» destildado no dejan entrar valores nuevos al cambiar otros filtros */
+const cfIsOff = (f, t) => !!f && (f.on ? !f.on.has(t) : f.off.has(t));
+function cfSet(f, t, show) { if (f.on) { if (show) f.on.add(t); else f.on.delete(t); } else if (show) f.off.delete(t); else f.off.add(t); }
 const cfActive = tab => Object.values(S.colF[tab] || {}).some(cfOn);
 function cfPass(tab, x, skip) {
   const fs = S.colF[tab]; if (!fs) return true;
   for (const k in fs) {
     const f = fs[k]; if (k === skip || !cfOn(f)) continue;
-    if (f.off.size && f.off.has(cfText(tab, k, x))) return false;
+    if ((f.off.size || f.on) && cfIsOff(f, cfText(tab, k, x))) return false;
     if (f.desde || f.hasta) { const iso = CF_DATE[tab][k](x) || ''; if (!iso || (f.desde && iso < f.desde) || (f.hasta && iso > f.hasta)) return false; }
   }
   return true;
@@ -1653,16 +1661,16 @@ function cfValues(tab, k) {
     o.n++;
   }
   const f = S.colF[tab] && S.colF[tab][k];
-  if (f) for (const t of f.off) if (!map.has(t)) map.set(t, { t, s: t, n: 0 }); // lo oculto sigue en la lista para poder volver a tildarlo
+  if (f) for (const t of f.on || f.off) if (!map.has(t)) map.set(t, { t, s: t, n: 0 }); // lo oculto sigue en la lista para poder volver a tildarlo
   return [...map.values()].sort((a, b) => (a.t === '') - (b.t === '') || cmpVal(a.s, b.s));
 }
 const cfCol = (tab, k) => (tab === 'saldos' ? salCols(S.salDates) : COLS[tab] || []).find(c => c.k === k);
 function cfListHTML() {
-  const { tab, k, q } = POP.cf, f = (S.colF[tab] || {})[k], off = f ? f.off : new Set();
+  const { tab, k, q } = POP.cf, f = (S.colF[tab] || {})[k];
   const qn = normS(q || ''), all = POP.cf.vals, vals = qn ? all.filter(v => normS(v.t).includes(qn)) : all;
-  const allOn = vals.length && vals.every(v => !off.has(v.t)), someOn = vals.some(v => !off.has(v.t));
+  const allOn = vals.length && vals.every(v => !cfIsOff(f, v.t)), someOn = vals.some(v => !cfIsOff(f, v.t));
   const head = vals.length ? `<label class="pop-opt po-grp"><input type="checkbox" name="cfall" ${allOn ? 'checked' : ''} ${!allOn && someOn ? 'data-ind' : ''}><span class="po-l">${qn ? 'Todos los que coinciden' : 'Seleccionar todo'}</span></label>` : '<div class="sub" style="padding:8px">Ningún valor coincide.</div>';
-  const rows = vals.slice(0, CF_MAX).map(v => optRow('checkbox', 'cfv', v.t, v.t === '' ? '(vacías)' : v.t, !off.has(v.t), '', v.n, true)).join('');
+  const rows = vals.slice(0, CF_MAX).map(v => optRow('checkbox', 'cfv', v.t, v.t === '' ? '(vacías)' : v.t, !cfIsOff(f, v.t), '', v.n, true)).join('');
   const more = vals.length > CF_MAX ? `<div class="sub" style="padding:6px 8px">Se muestran ${int(CF_MAX)} de ${int(vals.length)} valores: escribí arriba para buscar.</div>` : '';
   return head + rows + more;
 }
@@ -1690,7 +1698,8 @@ function cfDescribe(tab) {
     const f = fs[k]; if (!cfOn(f)) continue;
     const c = cfCol(tab, k), p = [];
     if (f.desde) p.push('desde ' + isoDisp(f.desde)); if (f.hasta) p.push('hasta ' + isoDisp(f.hasta));
-    if (f.off.size) { const vals = [...new Set(cfBase(tab).map(x => cfText(tab, k, x)))].filter(t => !f.off.has(t)).map(t => ({ t })); p.push(vals.length <= 3 ? 'solo ' + (vals.map(v => v.t || '(vacías)').join(', ') || 'ninguno') : `sin ${[...f.off].slice(0, 3).map(t => t || '(vacías)').join(', ')}${f.off.size > 3 ? ` y ${f.off.size - 3} más` : ''}`); }
+    if (f.on) p.push('solo ' + ([...f.on].map(t => t || '(vacías)').join(', ') || 'ninguno'));
+    else if (f.off.size) { const vals = [...new Set(cfBase(tab).map(x => cfText(tab, k, x)))].filter(t => !f.off.has(t)).map(t => ({ t })); p.push(vals.length <= 3 ? 'solo ' + (vals.map(v => v.t || '(vacías)').join(', ') || 'ninguno') : `sin ${[...f.off].slice(0, 3).map(t => t || '(vacías)').join(', ')}${f.off.size > 3 ? ` y ${f.off.size - 3} más` : ''}`); }
     out.push(`${c ? c.t : k}: ${p.join(', ')}`);
   }
   return out;
@@ -1876,7 +1885,7 @@ function salProvMatch(r) {
 function saldoModel(noCf) {
   const ds = S.salDates, map = new Map();
   for (const mv of S.movs) {
-    if ((F.prov && mv.prov !== F.prov) || F.offAlms.has(mv.alk)) continue;
+    if ((F.prov && mv.prov !== F.prov) || F.offAlms.has(mv.alk) || (!F.emp && mv.emp) || (F.onlyEmp && S.empSet.size && !mv.emp)) continue;
     let r = map.get(mv.prov);
     if (!r) { r = { prov: mv.prov, rut: '', emp: false, v: ds.map(() => 0), last: ds.map(() => '') }; map.set(mv.prov, r); }
     if (!r.rut && mv.rut) r.rut = mv.rut; if (mv.emp) r.emp = true;
@@ -2004,11 +2013,11 @@ function renderSummary() {
 }
 
 function renderCounts() {
-  const nE = S.lines.filter(lineMatch).length, nP = S.lines.filter(L => (L.cat === 'pago' || L.cat === 'suelto') && lineMatch(L)).length, nPS = S.lines.filter(L => L.cat === 'pago' && lineMatch(L)).length, nX = S.movs.filter(movMatch).length;
-  const nD = S.pend.filter(pendMatch).length, SM = saldoModel(), salW = S.dir === 'cli' ? ['cliente', 'clientes'] : ['proveedor', 'proveedores'];
+  const nE = cfApply('estado', S.lines.filter(lineMatch)).length, nP = S.lines.filter(L => (L.cat === 'pago' || L.cat === 'suelto') && lineMatch(L)).length, nPS = cfApply('pagos', S.lines.filter(L => L.cat === 'pago' && lineMatch(L))).length, nX = cfApply('extracto', S.movs.filter(movMatch)).length;
+  const nD = cfApply('pend', S.pend.filter(pendMatch)).length, SM = saldoModel(), salW = S.dir === 'cli' ? ['cliente', 'clientes'] : ['proveedor', 'proveedores'];
   $('#c-saldos').textContent = int(SM.rows.length);
   $('#c-estado').textContent = int(nE); $('#c-pagos').textContent = int(nPS); $('#c-extracto').textContent = int(nX); $('#c-pend').textContent = int(nD);
-  const nM = S.lines.filter(L => L.mezcla && lineMatch(L)).length; $('#c-mezcla').textContent = int(nM);
+  const nM = cfApply('pagos', S.lines.filter(L => L.mezcla && lineMatch(L))).length; $('#c-mezcla').textContent = int(nM);
   $('#c-medios').textContent = S.hasMedio ? int(medioModel().groups.length) : '';
   const cv = $('#c-verificacion'); cv.textContent = S.checks.allOk ? '✓' : '!'; cv.className = 'count ' + (S.checks.allOk ? 'ok' : 'fail');
   const totals = { estado: [nE, S.lines.length, 'línea', 'líneas'], pagos: [nPS, S.lines.filter(L => L.cat === 'pago').length, 'pago', 'pagos'], medios: [nP, S.lines.filter(L => L.cat === 'pago' || L.cat === 'suelto').length, 'pago', 'pagos'], extracto: [nX, S.movs.length, 'fila', 'filas'], mezcla: [nM, S.nMezcla, 'pago', 'pagos'], pend: [nD, S.pend.filter(mv => !S.pendOff.has(mv.pend.est)).length, 'documento', 'documentos'], saldos: [SM.rows.length, SM.nAll, ...salW] }[S.tab];
@@ -2149,8 +2158,8 @@ function popChange(e) {
     if (t.name === 'cfq') return;
     const { tab, k } = POP.cf, f = cfGet(tab, k);
     if (t.name === 'cfdesde') f.desde = t.value; else if (t.name === 'cfhasta') f.hasta = t.value;
-    else if (t.name === 'cfv') { if (t.checked) f.off.delete(t.value); else f.off.add(t.value); }
-    else if (t.name === 'cfall') { const qn = normS(POP.cf.q || ''); for (const v of POP.cf.vals) if (!qn || normS(v.t).includes(qn)) { if (t.checked) f.off.delete(v.t); else f.off.add(v.t); } }
+    else if (t.name === 'cfv') cfSet(f, t.value, t.checked);
+    else if (t.name === 'cfall') { const qn = normS(POP.cf.q || ''); if (!qn) { f.on = t.checked ? null : new Set(); f.off.clear(); } else for (const v of POP.cf.vals) if (normS(v.t).includes(qn)) cfSet(f, v.t, t.checked); }
     cfRefresh(true); return;
   }
   if (kind === 'period') {
@@ -2277,13 +2286,14 @@ function restoreState(st) {
   if (!st) return;
   setQuery(st.q || '');
   Object.assign(F, { prov: st.prov || '', desde: st.desde || '', hasta: st.hasta || '', emp: st.emp !== false, onlyEmp: !!st.onlyEmp, multi: !!st.multi, nc: !!st.nc, mezcla: !!st.mezcla,
-    groupBy: st.groupBy || 'none' });
-  if (Array.isArray(st.offCats)) F.offCats = new Set(st.offCats.filter(k => k !== 'suelto'));
+    groupBy: ['none', 'prov', 'mes', 'mov', 'tipo'].includes(st.groupBy) ? st.groupBy : 'none' });
+  const arr = v => Array.isArray(v) ? v : []; // un valor guardado roto no tiene que impedir abrir el archivo
+  if (Array.isArray(st.offCats)) F.offCats = new Set(st.offCats.filter(k => k !== 'suelto' && S.catDefs.some(c => c.k === k)));
   if (sueltoOff()) F.offCats.add('suelto');
-  F.offTipos = new Set((st.offTipos || []).filter(t => S.tiposAll.some(x => x[0] === t)));
-  F.offMedios = new Set((st.offMedios || []).filter(k => S.medioDefs.some(d => d.k === k)));
+  F.offTipos = new Set(arr(st.offTipos).filter(t => S.tiposAll.some(x => x[0] === t)));
+  F.offMedios = new Set(arr(st.offMedios).filter(k => S.medioDefs.some(d => d.k === k)));
   // Filtros guardados antes de la columna Sucursal (V0.12): el almacén apagado apaga también sus sucursales
-  const offA = new Set(st.offAlms || []);
+  const offA = new Set(arr(st.offAlms));
   F.offAlms = new Set(S.almDefs.filter(d => offA.has(d.k) || (!st.almSuc && [...d.raw].some(a => offA.has(a)))).map(d => d.k));
   if (st.colSort && typeof st.colSort === 'object') S.colSort = st.colSort;
   syncControls();
@@ -2310,7 +2320,7 @@ function estadoExport() {
     ['Debe', 'debe', L => ({ c: L.debe })], ['Haber', 'haber', L => ({ c: L.haber })], ['Saldo', 'saldo', (L, sal) => ({ c: sal })]
   ], items, 'estado-de-cuenta', 'Estado de cuenta');
 }
-function pagosExport() {
+function pagosExport(mez = S.tab === 'mezcla') {
   return exportTable('pagos', [
     ['Pago', 'ref', L => L.cat === 'pago' ? L.ref : 'Sin S/N'], ['Serie', 'ref', L => L.serie || ''], ['Número', 'ref', L => L.numero || ''],
     ['Proveedor o Cliente', 'prov', L => L.prov], [MEDIO_T(), 'medio', L => L.medio ? (L.medio.multi ? 'Varios: ' + L.medioFams.join(', ') : L.medio.fam) : ''], ['Nº cheque / referencia', 'medio', L => L.docrefs.join(', ')],
@@ -2319,7 +2329,7 @@ function pagosExport() {
     ['Facturas incluidas', 'filas', L => L.rows.map(x => x.fac).join(', ')], ['Primera factura', 'fechas', L => isoDisp(L.isoMin)], ['Última factura', 'fechas', L => isoDisp(L.iso)],
     ['Debe', 'debe', L => ({ c: L.debe })], ['Haber', 'haber', L => ({ c: L.haber })], ['Neto pagado', 'neto', L => ({ c: netp(L.debe, L.haber) })],
     ['Control', 'control', L => { const k = S.checks.per.get(L.id); return L.cat === 'suelto' ? 'Individual' : k && k.ok ? 'Cuadra' : 'Revisar'; }]
-  ], pagosList().map(L => [L]), S.tab === 'mezcla' ? 'pagos-otro-cliente' : 'pagos-consolidados', S.tab === 'mezcla' ? 'Pagos con otro cliente' : 'Pagos consolidados');
+  ], pagosList(mez).map(L => [L]), mez ? 'pagos-otro-' + (S.dir === 'cli' ? 'cliente' : 'proveedor') : 'pagos-consolidados', mez ? WHO('Pagos con otro proveedor o cliente') : 'Pagos consolidados');
 }
 function pendExport() {
   return exportTable('pend', [
@@ -2400,14 +2410,14 @@ async function exportXLSX(soloTabla) {
       const det = extractoExport(S.movs.filter(mv => ids.has(mv.line.id)));
       det.sheet = 'Detalle trazabilidad';
       const extra = S.hasMedio ? [mediosResumenExport(), ...(medioModel().nCheques ? [chequesExport()] : []), mediosExport()] : [];
-      tables = [est, pagosExport(), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport()].map(whoT);
+      tables = [est, pagosExport(false), pendExport(), ...(S.salDates.length ? [saldosExport()] : []), ...extra, det, controlExport()].map(whoT);
     }
     for (const t of tables) {
-      const aoa = [t.header, ...t.rows.map(r => r.map(v => (v && typeof v === 'object') ? v.c / 100 : v))];
-      const ws = X.utils.aoa_to_sheet(aoa);
+      const aoa = [t.header, ...t.rows.map(r => r.map(v => (v && typeof v === 'object') ? v.c / 100 : typeof v === 'string' && /^\d\d\/\d\d\/\d{4}$/.test(v) ? new Date(+v.slice(6), v.slice(3, 5) - 1, +v.slice(0, 2)) : v))];
+      const ws = X.utils.aoa_to_sheet(aoa, { dateNF: 'dd/mm/yyyy' });
       const range = X.utils.decode_range(ws['!ref']);
       for (let R = 1; R <= range.e.r; R++) for (let Cc = 0; Cc <= range.e.c; Cc++) { const cell = ws[X.utils.encode_cell({ r: R, c: Cc })]; if (cell && cell.t === 'n' && t.rows[R - 1][Cc] && typeof t.rows[R - 1][Cc] === 'object') cell.z = '#,##0.00'; }
-      ws['!cols'] = t.header.map((h, i) => ({ wch: Math.min(48, Math.max(h.length + 2, ...aoa.slice(1, 200).map(r => String(r[i] ?? '').length + 1))) }));
+      ws['!cols'] = t.header.map((h, i) => ({ wch: Math.min(48, Math.max(h.length + 2, ...t.rows.slice(0, 199).map(r => cellTxt(r[i]).length + 1))) }));
       X.utils.book_append_sheet(wb, ws, t.sheet.slice(0, 31));
     }
     const buf = X.write(wb, { bookType: 'xlsx', type: 'array' });
@@ -2520,7 +2530,8 @@ function describeFilters(pend) {
   if (F.nc) p.push('solo pagos con NC aplicada');
   if (F.mezcla) p.push(WHO('solo pagos con facturas de otro proveedor o cliente'));
   const grpTxt = { none: '', prov: 'agrupado por proveedor o cliente', mes: 'agrupado por mes', mov: 'agrupado por movimiento', tipo: 'agrupado por tipo de documento' }[F.groupBy];
-  const view = [grpTxt, 'ordenado por fecha'].filter(Boolean).join(', ');
+  const cs = S.colSort.estado, sc = cs && COLS.estado.find(c => c.k === cs.k);
+  const view = [grpTxt, sc ? `ordenado por ${(sc.k === 'medio' ? MEDIO_T() : sc.t).toLowerCase()} (${cs.dir > 0 ? 'de menor a mayor' : 'de mayor a menor'})` : 'ordenado por fecha'].filter(Boolean).join(', ');
   return (p.length ? `Filtros: ${p.join(' · ')}.` : 'Sin filtros: incluye todo el extracto.') + ` Vista ${view}.`;
 }
 
@@ -2563,7 +2574,7 @@ function buildPDF(opts) {
     cols.forEach(c => { c.width = c.w ? c.w * scale : (UW - fixed) / flex; c.x = x; x += c.width; });
     const RH = 13.5;
     const head = () => {
-      cols.forEach(c => doc.text(c.a === 'r' ? c.x + c.width - 4 : c.x + 4, y + 9, c.t.toUpperCase(), { size: 6.2, bold: true, color: PC.muted, cs: 0.35, align: c.a === 'r' ? 'right' : 'left' }));
+      cols.forEach(c => doc.text(c.a === 'r' ? c.x + c.width - 4 : c.x + 4, y + 9, WHO(c.t).toUpperCase(), { size: 6.2, bold: true, color: PC.muted, cs: 0.35, align: c.a === 'r' ? 'right' : 'left' }));
       y += 13; doc.line(M, y, W - M, y, PC.lineS, 0.8);
     };
     const cell = (c, v, st = {}) => {
@@ -2625,6 +2636,7 @@ function buildPDF(opts) {
     if (F.q) fl.push(`Búsqueda «${F.q}».`);
     if (F.offAlms.size) fl.push(`Almacén: ${almOnLabels().join(', ')}.`);
     if (S.salZero) fl.push('Sin los que tienen saldo 0 en todas las fechas.');
+    const cfs = cfDescribe('saldos').map(WHO); if (cfs.length) fl.push(`Filtros por columna: ${cfs.join(' · ')}.`);
     const legend = `Saldo = Debe − Haber de todas las filas del extracto hasta el final de cada día${S.hasFPago ? ' (los pagos por su fecha de pago)' : ''}. ${S.dir === 'cli' ? 'Positivo: el cliente debe.' : 'Negativo: se le debe al proveedor.'}${n > 1 ? ' Variación = último saldo − primero.' : ''}`;
     for (const l of wrap(fl.join(' ') + ' ' + legend, false, 7.8, UW)) { y += 11; doc.text(M, y, l, { size: 7.8, color: PC.muted }); }
     y += 14;
@@ -2663,7 +2675,7 @@ function buildPDF(opts) {
     y += 8;
     const PW = land ? { fecha: 54, prov: null, rut: 66, fac: 76, tipo: 80, alm: 84, imp: 68, pag: 64, pend: 70, dias: 34, est: 70, pagos: 70, medio: 76, fila: 40 }
       : { fecha: 46, prov: null, rut: 60, fac: 66, tipo: 70, alm: 70, imp: 60, pag: 56, pend: 62, dias: 30, est: 62, pagos: 60, medio: 66, fila: 34 };
-    const grouped = !F.prov && new Set(list.map(mv => mv.prov)).size > 1;
+    const grouped = pendGrouped() && new Set(list.map(mv => mv.prov)).size > 1;
     let keys = visCols('pend').map(c => c.k).filter(k => k in PW && !((grouped || F.prov) && k === 'prov'));
     const fixedW = ks => ks.reduce((a, k) => a + (PW[k] || 0), 0);
     for (const k of ['fila', 'medio', 'pagos', 'rut', 'alm', 'tipo', 'est', 'pag', 'dias']) {
@@ -2688,7 +2700,8 @@ function buildPDF(opts) {
     const rows = [];
     if (grouped) {
       const g = new Map(); for (const mv of list) { if (!g.has(mv.prov)) g.set(mv.prov, []); g.get(mv.prov).push(mv); }
-      for (const [name, ms] of [...g].sort((a, b) => a[0].localeCompare(b[0], 'es'))) {
+      const cs = S.colSort.pend, byAmt = cs && ['imp', 'pag', 'pend'].includes(cs.k), gt = (ms, k) => ms.reduce((a, m) => a + m.pend[k], 0);
+      for (const [name, ms] of [...g].sort((a, b) => byAmt ? (gt(a[1], cs.k) - gt(b[1], cs.k)) * cs.dir || a[0].localeCompare(b[0], 'es') : a[0].localeCompare(b[0], 'es'))) {
         const rut = ms.find(m => m.rut)?.rut;
         rows.push(spanRowP('sec', `${name}${rut ? ' · RUT ' + rut : ''} · ${plural(ms.length, 'documento', 'documentos')}`, { imp: money(ms.reduce((a, m) => a + m.pend.imp, 0)), pag: amtP(ms.reduce((a, m) => a + m.pend.pag, 0)), pend: money(sumP(ms)) }, { fill: PC.band, keep: 2 }));
         for (const mv of ms) rows.push(rowOf(mv));
@@ -2758,7 +2771,7 @@ function buildPDF(opts) {
 
   /* Medios de pago: resumen y cheque por cheque */
   if (opts.medios && S.hasMedio) {
-    const mm = medioModel();
+    const mm = medioModel(cfActive('estado') ? new Set(md.list.map(L => L.id)) : null);
     if (mm.groups.length) {
       if (y > BOTTOM - 170) newPage(); else y += 26;
       doc.text(M, y + 8, 'MEDIOS DE PAGO', { size: 7.2, bold: true, color: PC.muted, cs: 0.6 });
@@ -2863,7 +2876,7 @@ function pdfScope() {
   if (S.tab === 'saldos') { const SM = saldoModel(); return `Incluye ${plural(SM.rows.length, 'proveedor o cliente', 'proveedores o clientes')} con su saldo al ${SM.ds.map(isoDisp).join(', ')}. Usa el buscador, el proveedor o cliente elegido, el almacén y el orden que tenés ahora en la pestaña.`; }
   if (S.tab === 'pend') {
     const l = pendList(), est = S.pendDefs.filter(d => !S.pendOff.has(d.k)).map(d => d.label);
-    return `Incluye ${plural(l.length, 'documento pendiente', 'documentos pendientes')} (${est.join(', ') || 'ningún estado'}), con un total pendiente de ${money(l.reduce((a, mv) => a + mv.pend.pend, 0))}. Usa los filtros, los estados, el orden y las columnas que tenés ahora en la pestaña${!F.prov ? '; si hay varios, va agrupado por proveedor o cliente con su subtotal' : ''}.`;
+    return `Incluye ${plural(l.length, 'documento pendiente', 'documentos pendientes')} (${est.join(', ') || 'ningún estado'}), con un total pendiente de ${money(l.reduce((a, mv) => a + mv.pend.pend, 0))}. Usa los filtros, los estados, el orden y las columnas que tenés ahora en la pestaña${pendGrouped() ? '; si hay varios, va agrupado por proveedor o cliente con su subtotal' : ''}.`;
   }
   const md = estadoModel(), pg = md.list.filter(L => L.cat === 'pago');
   const hid = availCols('estado').filter(c => S.hidden.estado.has(c.k)).map(c => c.t), om = pdfCols($('#pdfOrient').value).omitted;
@@ -2872,7 +2885,7 @@ function pdfScope() {
 
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
-function showAlert(msg) { const a = $('#alert'); a.innerHTML = `<b>No se pudo leer el archivo.</b> ${esc(msg)}`; a.hidden = false; }
+function showAlert(msg, title = 'No se pudo leer el archivo.') { const a = $('#alert'); a.innerHTML = `<b>${esc(title)}</b> ${esc(msg)}`; a.hidden = false; }
 
 /* ---------- eventos ---------- */
 function setTabSel(t) { S.tab = t; $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t))); }
@@ -2926,7 +2939,7 @@ $('#pop').addEventListener('click', e => {
   if (xl) { closePop(); exportXLSX(xl.dataset.xlsx === 'tabla'); return; }
   if (POP.kind.startsWith('cf:')) {
     const { tab, k } = POP.cf, oc = e.target.closest('[data-only-k]');
-    if (oc) { e.preventDefault(); const f = cfGet(tab, k); f.off = new Set(POP.cf.vals.map(v => v.t).filter(t => t !== oc.dataset.onlyK)); cfRefresh(true); return; }
+    if (oc) { e.preventDefault(); const f = cfGet(tab, k); f.on = new Set([oc.dataset.onlyK]); f.off = new Set(); cfRefresh(true); return; }
     if (e.target.closest('[data-cf-clear]')) { if (S.colF[tab]) delete S.colF[tab][k]; POP.cf.q = ''; cfRefresh(false); return; }
     return;
   }
@@ -2983,7 +2996,8 @@ $('#view').addEventListener('click', e => {
   if (go) {
     const id = go.dataset.goto; S.open.add(id); setTab('pagos', true);
     const tr = $(`#view tr[data-line="${id}"]`);
-    if (tr) { tr.scrollIntoView({ block: 'center' }); tr.focus({ preventScroll: true }); }
+    if (tr) { const i = S.lazy.indexOf(tr), end = Math.min(S.lazy.length, i + 2); for (let j = S.revealed; j < end; j++) S.lazy[j].classList.remove('lz'); S.revealed = Math.max(S.revealed, end); // si cayó entre las filas aún no dibujadas
+      tr.scrollIntoView({ block: 'center' }); tr.focus({ preventScroll: true }); }
     return;
   }
   const sec = e.target.closest('tr[data-sec]'); if (sec) return toggleSec(sec.dataset.sec);
@@ -3020,7 +3034,7 @@ $('#view').addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); setFiltersOpen(true); $('#q').focus(); }
-  if (e.key === 'Escape') { if (POP.kind) { const b = POP.btn; closePop(); b?.focus(); return; } $('#rulesModal').hidden = true; $('#hioModal').hidden = true; if (document.body.classList.contains('fullview') && $('#pdfModal').hidden && $('#copyModal').hidden && !tipEl) setFull(false); hideTip(); $('#copyModal').hidden = true; $('#pdfModal').hidden = true; }
+  if (e.key === 'Escape') { if (POP.kind) { const b = POP.btn; closePop(); b?.focus(); return; } $('#rulesModal').hidden = true; $('#hioModal').hidden = true; if (!$('#guide').hidden && $('#pdfModal').hidden && $('#copyModal').hidden && !tipEl) setGuide(false); if (document.body.classList.contains('fullview') && $('#pdfModal').hidden && $('#copyModal').hidden && !tipEl) setFull(false); hideTip(); $('#copyModal').hidden = true; $('#pdfModal').hidden = true; }
 });
 $('#fileLabel').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fileInput').click(); } });
 
@@ -3149,7 +3163,7 @@ function hioKeep(cred) { // después de un login que anduvo: que Chrome ofrezca 
 }
 function hioForget() { HIO.mem = null; if (HIO_PC && navigator.credentials.preventSilentAccess) navigator.credentials.preventSilentAccess().catch(() => {}); }
 function hioOpenBuf(b64, name) { // siempre viene de un botón Clientes/Proveedores
-  const bin = atob(b64), buf = new Uint8Array(bin.length);
+  let bin; try { bin = atob(b64); } catch (e) { throw new Error('el archivo llegó dañado'); } const buf = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
   readBuf(buf.buffer, name, true);
 }
@@ -3157,10 +3171,10 @@ async function hioFetch(k, cred, phase = () => {}) {
   phase('Conectando con HIOFFICE…');
   const login = 'https://cloudlicense.icg.eu/services/cloud/getCustomerWithAuthToken?email=' + encodeURIComponent(cred.email) + '&password=' + encodeURIComponent(cred.pass) + '&isoLanguage=ES';
   let r;
-  try { r = await fetch(login); } catch (e) { throw new Error('NET'); }
-  const xml = new DOMParser().parseFromString(await r.text(), 'text/xml'), tag = t => xml.getElementsByTagName(t)[0]?.textContent || '';
+  try { r = await fetch(login, { signal: AbortSignal.timeout(60e3) }); } catch (e) { throw new Error('NET'); }
+  const xml = new DOMParser().parseFromString(await r.text().catch(() => { throw new Error('NET'); }), 'text/xml'), tag = t => xml.getElementsByTagName(t)[0]?.textContent || '';
   const token = tag('authToken'), addr = tag('address'), port = tag('port');
-  if (!r.ok) throw new Error('HTTP ' + r.status); // HIOFFICE caído: no es la contraseña
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'LOGIN' : 'HTTP ' + r.status); // HIOFFICE caído: no es la contraseña
   if (!token || !addr) throw new Error('LOGIN');
   const base = `https://${addr}${port && port !== '443' ? ':' + port : ''}/ErpCloud`, H = { 'x-auth-token': token };
   try {
@@ -3171,7 +3185,7 @@ async function hioFetch(k, cred, phase = () => {}) {
       if (intento) { phase(`HIOFFICE todavía no mandó el archivo; vuelvo a pedirlo (${intento + 1} de ${N})…`); await new Promise(res => setTimeout(res, ESPERAS[intento - 1] * 1000)); }
       else phase('HIOFFICE está armando el extracto…');
       let resp;
-      try { resp = await fetch(base + '/exportation/launch', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ exportationId: HIO.ids[k], startDate: HIO.desde, endDate: new Date().toISOString().slice(0, 10), filters: [] }) }); }
+      try { resp = await fetch(base + '/exportation/launch', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ exportationId: HIO.ids[k], startDate: HIO.desde, endDate: new Date().toISOString().slice(0, 10), filters: [] }), signal: AbortSignal.timeout(120e3) }); }
       catch (e) { throw new Error('NET'); }
       if (!resp.ok) { if (intento === N - 1) throw new Error('HTTP ' + resp.status); continue; }
       const txt = await resp.text().catch(() => ''); let j = null; try { j = JSON.parse(txt); } catch (e) {} // respuesta que no es JSON = vacía, reintenta
@@ -3204,7 +3218,7 @@ async function hioUpdate(k) {
     else showAlert(m.startsWith('HTTP') ? `HIOFFICE no está respondiendo (${m}). Probá de nuevo en un rato.`
       : m === 'NET' ? 'La página no pudo comunicarse con HIOFFICE. Revisá la conexión a internet; si sigue igual, puede que el navegador esté bloqueando la conexión directa.'
       : m === 'VACIO' ? 'HIOFFICE respondió pero no mandó el archivo, aunque se lo pedimos varias veces durante más de un minuto. Probá exportarlo desde HIOFFICE: si ahí tampoco sale, el problema está en la exportación.' + (err.detail ? ` Respuesta de HIOFFICE: ${err.detail}` : '')
-      : `HIOFFICE devolvió un error (${m}). Esperá un momento y volvé a intentar.`);
+      : `HIOFFICE devolvió un error (${m}). Esperá un momento y volvé a intentar.`, 'No se pudo actualizar desde HIOFFICE.');
   } finally {
     prog.end(); HIO.busy = false; btns.forEach((b, i) => { b.disabled = false; b.textContent = lbl[i]; });
   }
@@ -3277,7 +3291,7 @@ if (location.protocol !== 'file:') {
       if (!v?.build || v.build === build) { if (manual) toast('Ya tenés la última versión' + (v?.label ? ` (${v.label})` : '')); return; }
       if (v.build === seen && !manual) return;
       seen = v.build;
-      if (!S.loaded && ss.get('recarga-version') !== v.build) { ss.set('recarga-version', v.build); location.reload(); return; }
+      if (!S.loaded && !HIO.busy && $('#hioModal').hidden && ss.get('recarga-version') !== v.build) { ss.set('recarga-version', v.build); location.reload(); return; }
       $('#updVer').textContent = v.label ? ` (${v.label})` : ''; $('#updBar').hidden = false;
     };
     $('#updBtn').addEventListener('click', () => location.reload());
