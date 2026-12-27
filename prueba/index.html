@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227161246">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227161753">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -564,6 +564,14 @@ body.fullview #view>.tablewrap{flex:1 1 auto;max-height:none;min-height:0}
 .mr{display:flex;align-items:center;border-radius:8px;padding-right:8px}.mr:hover{background:var(--sunken)}
 .mr:has(>.mi[hidden]){display:none}.mr .tip{margin:0}
 .mi.btn{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:11px;width:auto;min-width:0;height:auto;min-height:40px;padding:8px 10px;border:0;background:none;box-shadow:none;color:var(--ink);font-weight:500;font-size:14px;text-align:left;white-space:nowrap}
+.mi .para{display:none}.opts[hidden]{display:none}
+.st-mas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;padding-top:26px;border-top:1px solid var(--line);text-align:left}
+.st-mas h3{font-family:var(--font-display);font-size:16px;font-weight:600;margin:0 0 6px;padding:0 10px}
+.st-mas .mr{padding:0}.st-mas .mr .tip{display:none}
+.st-mas .mi.btn{display:grid;grid-template-columns:17px 1fr;gap:2px 12px;padding:10px;white-space:normal}
+.st-mas .mi .tx{font-weight:600}.st-mas .mi .para{display:block;grid-column:2;font-size:13px;font-weight:400;line-height:1.4;color:var(--muted)}
+.st-mas .mi.btn>svg{color:var(--accent);stroke:currentColor}
+@media (max-width:620px){.st-mas{grid-template-columns:1fr;margin-top:24px;padding-top:20px}}
 .mi.btn>svg{color:var(--muted)}.mi .tx{display:block}
 #xlsxBtn{display:none}.mi.btn>svg{width:17px!important;height:17px!important}
 .summary.p{display:block;background:var(--surface);padding:18px 22px 16px;overflow:visible}
@@ -3550,7 +3558,7 @@ const fila = k => { const [b, ico, para] = OP[k], r = document.createElement('di
   if (['news', 'reglas', 'full', 'upd', 'inst'].includes(k) && viejo && viejo.classList.contains('tip')) viejo.remove();
   b.classList.add('mi'); b.removeAttribute('title'); const tx = document.createElement('span'); tx.className = 'tx'; [...b.childNodes].filter(n => !(n.nodeName.toLowerCase() === 'svg')).forEach(n => tx.append(n)); b.append(tx);
   if (ico) b.insertAdjacentHTML('afterbegin', svg(ico)); r.append(b);
-  r.append(nuevoTip(para));
+  b.insertAdjacentHTML('beforeend', `<span class="para">${para}</span>`); r.append(nuevoTip(para));
   const caja = b.id === 'updCheckBtn' ? $q('#updCheckBox') : b.id === 'installBtn' ? $q('#installBox') : null; if (caja) { const ver = () => { r.style.display = caja.hidden ? 'none' : ''; }; new MutationObserver(ver).observe(caja, { attributes: true }); ver(); }
   return r; };
 const menu = (nombre, ks) => { const d = document.createElement('details'); d.className = 'opts'; d.innerHTML = `<summary class="btn">${nombre}<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="opts-box"></div>`;
@@ -3559,6 +3567,13 @@ const menu = (nombre, ks) => { const d = document.createElement('details'); d.cl
   const tb = $q('#pdfBtn').parentElement; $q('#pdfBtn').nextElementSibling.remove(); const ex = menu('Exportar', ['pdf', 'xt', 'xl', 'csv', 'copiar']); ex.firstChild.classList.add('btn-primary');
   tb.append(ex, nuevoTip('Baja o copia lo que estás viendo, con los filtros puestos.'));
   fb.append(menu('Ayuda', ['cambio', 'guia', ...($q('#newsBtn') ? ['news'] : [])]), menu('Opciones', ['tema', 'reglas', 'upd', 'inst']));
+  /* Pantalla de inicio: lo de «Ayuda» y «Opciones» a la vista; al abrir un extracto vuelve a sus menús */
+  const ini = $q('#start'), cajas = [...fb.querySelectorAll('.opts')].map(m => [m, m.querySelector('.opts-box'), document.createElement('div')]), aLaVista = document.createElement('div');
+  aLaVista.className = 'st-mas'; ini.append(aLaVista);
+  for (const [m, , g] of cajas) { g.innerHTML = `<h3>${m.firstChild.textContent}</h3>`; aLaVista.append(g); }
+  const acomodar = () => { for (const [m, caja, g] of cajas) { (ini.hidden ? caja : g).append(...m.querySelectorAll('.mr'), ...g.querySelectorAll('.mr')); m.hidden = !ini.hidden; } };
+  new MutationObserver(acomodar).observe(ini, { attributes: true, attributeFilter: ['hidden'] }); acomodar();
+  $q('#guideBtn').addEventListener('click', () => { if (!S.loaded && !$q('#guide').hidden) $q('#guide').scrollIntoView({ block: 'nearest' }); });
 }
 const abiertos = () => document.querySelectorAll('.opts[open]');
 addEventListener('click', e => { for (const o of abiertos()) if (!o.contains(e.target) || e.target.closest('.mi')) o.open = false; });
@@ -3677,7 +3692,7 @@ function ir(n) { const P = PASOS(); if (n < 0) return; if (n >= P.length) return
   caja.scrollTop = 0; const el = p.el && q(p.el);
   if (el) { const r = el.getBoundingClientRect(), alto = r.height > innerHeight * .5; scrollBy({ top: alto ? r.top - 16 : r.top - Math.max(16, (innerHeight - r.height - caja.offsetHeight) / 2 - 12), behavior: 'instant' }); } else scrollTo({ top: 0, behavior: 'instant' });
   ubicar(); caja.focus({ preventScroll: true }); }
-window.verRecorrido = function () { if (i >= 0) return; if (!S.loaded) return toast('Primero abrí un extracto: el recorrido muestra tus montos.'); vuelveA = document.activeElement; volver = { tab: S.tab, y: scrollY, v: q('.segv [aria-pressed=true]').dataset.v };
+window.verRecorrido = function () { if (i >= 0) return; if (!S.loaded) { store.set(CL, '0'); return toast('Elegí Clientes o Proveedores: el recorrido arranca apenas se abra, con tus montos.'); } vuelveA = document.activeElement; volver = { tab: S.tab, y: scrollY, v: q('.segv [aria-pressed=true]').dataset.v };
   if (volver.v !== '1') { q('.segv [data-v="1"]').click(); }
   setGuide(false); store.set('guia-vista', '1'); closePop(); q('#toast').hidden = true;
   luz = document.createElement('div'); caja = document.createElement('div'); caja.className = 'tour'; caja.tabIndex = -1; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-labelledby', 'tourT');
