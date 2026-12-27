@@ -1,6 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227162704">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261227194335">
 </head><body>
-<title>Estados de Cuenta V0.37</title>
+<title>Estados de Cuenta V0.38</title>
 <meta name="theme-color" content="#2E43A3">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -682,7 +682,7 @@ body.no-data .file-block>#fileLabel+.tip{display:none}
   <header class="top">
     <div class="title-block">
       <p class="eyebrow" id="entity">Extracto de tesorería</p>
-      <h1>Estado de cuenta<span id="titleDir"></span> <button type="button" class="ver" id="verBtn" title="Ver novedades de esta versión">V0.37</button></h1>
+      <h1>Estado de cuenta<span id="titleDir"></span> <button type="button" class="ver" id="verBtn" title="Ver novedades de esta versión">V0.38</button></h1>
       <p class="meta" id="meta"></p>
     </div>
     <div class="file-block">
@@ -851,7 +851,7 @@ body.no-data .file-block>#fileLabel+.tip{display:none}
 
 <div class="modal" id="newsModal" hidden>
   <div class="modal-box news" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
-    <span class="modal-title" id="newsTitle">Estados de Cuenta · V0.37</span>
+    <span class="modal-title" id="newsTitle">Estados de Cuenta · V0.38</span>
     <div class="news-body">
       <h3>Qué es</h3>
       <p>Una página que arma el estado de cuenta de proveedores o clientes a partir del CSV del extracto de tesorería. Se abre con doble clic en cualquier navegador, no necesita instalación y el archivo no se envía a ningún lado.</p>
@@ -862,7 +862,12 @@ body.no-data .file-block>#fileLabel+.tip{display:none}
         <li>Revisá la pestaña Verificación: si todo está en verde, los importes cuadran con el extracto.</li>
         <li>Con «Exportar» bajás la tabla en PDF, Excel o CSV, o la copiás. Respeta los filtros elegidos.</li>
       </ol>
-      <p class="sub">Para seguir el proyecto: guardá cada versión como un archivo aparte (V0.37, V1.0…) y sumá sus cambios acá y en el LEEME.</p>
+      <p class="sub">Para seguir el proyecto: guardá cada versión como un archivo aparte (V0.38, V1.0…) y sumá sus cambios acá y en el LEEME.</p>
+      <h3>V0.38 <span class="sub">· diciembre 2026</span></h3>
+      <h4>Correcciones</h4>
+      <ul>
+        <li>Reglas: si el extracto no trae ningún cobro ni pago, «Concepto a consolidar» ahora dice «(ninguno: no hay cobros ni pagos)». Antes mostraba «Factura» como si estuviera elegido. Los montos no cambian.</li>
+      </ul>
       <h3>V0.37 <span class="sub">· diciembre 2026</span></h3>
       <h4>Comodidad</h4>
       <ul>
@@ -2708,7 +2713,7 @@ function populate() {
   $('#tab-mezcla').hidden = !S.nMezcla; $('#tab-mezcla').firstChild.textContent = S.dir === 'prov' ? 'Otro proveedor ' : 'Otro cliente ';
   $('#tab-medios').hidden = !S.hasMedio; $('#pdfMediosOpt').hidden = !S.hasMedio;
   if ((!S.hasMedio && S.tab === 'medios') || (!S.nMezcla && S.tab === 'mezcla')) setTabSel('estado');
-  $('#concept').innerHTML = S.concepts.map(c => `<option ${c === S.concept ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  $('#concept').innerHTML = (S.concepts.some(c => /cobro|pago/.test(norm(c))) ? '' : `<option value="" ${S.concept ? '' : 'selected'}>(ninguno: no hay cobros ni pagos)</option>`) + S.concepts.map(c => `<option ${c === S.concept ? 'selected' : ''}>${esc(c)}</option>`).join('');
   $('#splitProv').checked = S.splitProv; $('#byRut').checked = S.byRut;
   S.isoMin = dIsos[0] || ''; S.isoMax = dIsos[dIsos.length - 1] || '';
   S.salDates = S.isoMax ? [S.isoMax] : []; salCfClear();
