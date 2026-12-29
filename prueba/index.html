@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261229180457">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' file: data: blob:; connect-src 'self' https://cloudlicense.icg.eu https://*.hiopos.com:* https://*.icg.eu:*; worker-src 'self'; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="app-build" content="20261229182637">
 </head><body>
 <title>Estados de Cuenta</title>
 <meta name="theme-color" content="#2E43A3">
@@ -241,6 +241,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:12.5px;background:var(-
 .ck-d{grid-column:2;color:var(--muted);font-size:13px;line-height:1.5;max-width:80ch}
 .ck-d ul{margin:6px 0 0;padding-left:18px}
 .verif h2{font-family:var(--font-display);font-size:17px;font-weight:600;margin:0}
+.hio-rev td{color:var(--muted)}
 .verif details{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .verif details>summary{cursor:pointer;padding:11px 14px;font-weight:600;background:var(--sunken)}
 .verif details .tablewrap{max-height:520px}
@@ -1366,6 +1367,14 @@ const PEND_EST = [
   { k: 'sinpago', label: 'Sin pago', pill: 'p-fail' }, { k: 'parcial', label: 'Pago parcial', pill: 'p-warn' },
   { k: 'ncsin', label: 'NC sin aplicar', pill: 'p-warn' }, { k: 'demas', label: 'Pagado de más', pill: 'p-warn' }, { k: 'revisar', label: 'Revisar', pill: 'p-fail' },
   { k: 'sinns', label: 'Cobrado sin S/N', pill: 'p-suelto' }, { k: 'sinnro', label: 'Sin Nº de factura', pill: 'p-suelto' }];
+/* Facturas cuyo pendiente no coincide con HIOFFICE que el usuario ya revisó (botón «Ya lo revisé» en Verificación).
+   La clave lleva los importes: si cambian en un extracto nuevo, el aviso vuelve a salir. */
+const hioKey = mv => [mv.rut || mv.pkey, norm(mv.fac).replace(/\s+/g, ''), mv.hioD.hio, mv.hioD.pend].join('|');
+const hioRev = () => { try { const a = JSON.parse(store.get('hioffice-revisadas') || '[]'); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); } };
+function splitHio() {
+  const rev = hioRev(); S.difHio = []; S.difHioRev = [];
+  for (const mv of S.difAll || []) { const r = rev.has(hioKey(mv)); mv.difHio = r ? null : mv.hioD; (r ? S.difHioRev : S.difHio).push(mv); }
+}
 function buildPend(movs) {
   const sg = S.dir === 'cli' ? 1 : -1, fk = mv => mv.pkey + '|' + norm(mv.fac).replace(/\s+/g, '') + '|' + mv.almacen;
   const docs = new Map(), pays = new Map();
@@ -1376,7 +1385,7 @@ function buildPend(movs) {
   const keyOf = mv => { const fs = mv.orig && nfac(mv.orig) !== nfac(mv.fac) && facBy.get(mv.pkey + '|' + nfac(mv.orig));
     return fs ? fk(fs.find(x => x.almacen === mv.almacen) || fs[0]) : fk(mv); };
   for (const mv of movs) {
-    mv.pend = null; mv.difHio = null;
+    mv.pend = null; mv.difHio = null; mv.hioD = null;
     if (mv.cobro) { if (mv.fac) { const k = keyOf(mv); if (!pays.has(k)) pays.set(k, []); pays.get(k).push(mv); } continue; }
     if (!mv.fac) { const imp = sg * (mv.debe - mv.haber); if (imp) mv.pend = { est: 'sinnro', imp, pag: 0, pend: imp, pays: [] }; continue; }
     const k = keyOf(mv); if (!docs.has(k)) docs.set(k, []); docs.get(k).push(mv);
@@ -1410,13 +1419,14 @@ function buildPend(movs) {
   }
   /* Control contra HIOFFICE: el «Importe Pendiente» de cada documento tiene que dar lo mismo que restarle sus cobros del extracto.
      Se compara por grupo (la factura con sus NC por S/N Origen), así una NC que cancela su factura no sale como diferencia. */
-  S.difHio = [];
+  S.difAll = [];
   if (S.hasIPend) for (const list of docs.values()) {
     if (list.some(mv => mv.ipend == null)) continue;
     const pOf = mv => mv.pend ? mv.pend.pend : 0;
     if (list.reduce((a, mv) => a + mv.ipend, 0) === list.reduce((a, mv) => a + pOf(mv), 0)) continue;
-    for (const mv of list) if (mv.ipend !== pOf(mv)) { mv.difHio = { hio: mv.ipend, pend: pOf(mv) }; S.difHio.push(mv); }
+    for (const mv of list) if (mv.ipend !== pOf(mv)) { mv.hioD = { hio: mv.ipend, pend: pOf(mv) }; S.difAll.push(mv); }
   }
+  splitHio();
   S.pend = movs.filter(mv => mv.pend);
   for (const mv of S.pend) {
     const refs = [...new Set(mv.pend.pays.map(x => x.ref ? x.ref.label : 'Sin S/N'))];
@@ -2144,7 +2154,7 @@ function checksData() {
   if (S.hasIPend) { const l = S.difHio, cli = S.dir === 'cli', d = l.reduce((a, mv) => a + mv.difHio.pend - mv.difHio.hio, 0);
     out.push({ st: l.length ? 'warn' : 'ok', t: 'El pendiente de cada factura coincide con HIOFFICE',
       d: l.length ? `${plural(l.length, 'documento tiene', 'documentos tienen')} un «Importe Pendiente» de HIOFFICE distinto de lo que da restarle sus ${cli ? 'cobros' : 'pagos'} del extracto (diferencia ${moneyS(d)}). Puede faltar en el extracto una fila de ${cli ? 'cobro' : 'pago'}, o HIOFFICE lo dio por ${cli ? 'cobrado' : 'pagado'} sin estarlo. Revisá cada uno en HIOFFICE. La página muestra lo que dan los ${cli ? 'cobros' : 'pagos'} del extracto:`
-        : `El «Importe Pendiente» de HIOFFICE coincide con los ${cli ? 'cobros' : 'pagos'} del extracto en todos los documentos.`,
+        : S.difHioRev.length ? `Las diferencias con el «Importe Pendiente» de HIOFFICE (${plural(S.difHioRev.length, 'documento', 'documentos')}) ya están marcadas como revisadas.` : `El «Importe Pendiente» de HIOFFICE coincide con los ${cli ? 'cobros' : 'pagos'} del extracto en todos los documentos.`,
       items: capL(l.map(mv => `${mv.fac} · ${mv.prov} · ${mv.fecha} · HIOFFICE ${money(mv.difHio.hio)} · según el extracto ${money(mv.difHio.pend)} · diferencia ${money(mv.difHio.pend - mv.difHio.hio)}`)) }); }
   if (S.empSet.size) out.push({ st: 'info', t: 'Clientes empleados', d: `${plural(S.empSet.size, 'cliente figura', 'clientes figuran')} como Empleado en Tipo Cliente, con ${plural(S.movs.filter(x => x.emp).length, 'fila', 'filas')}. En Más filtros → Empleados podés incluirlos, sacarlos o ver solo a ellos; estos controles los incluyen siempre.` });
   if (S.hasMedio) out.push(
@@ -2167,6 +2177,14 @@ function hioNote() {
   const d = l.reduce((a, mv) => a + mv.difHio.pend - mv.difHio.hio, 0);
   return `<span class="kpi-note mez">⚠ ${plural(l.length, ...(l.some(esNC) ? ['documento', 'documentos'] : ['factura', 'facturas']))} con pendiente distinto al de HIOFFICE (${money(Math.abs(d))})${tip(TIPS.kHio)}${S.tab !== 'verificacion' ? ' · <button type="button" class="linkbtn" data-tab-go="verificacion">Ver →</button>' : ''}</span>`;
 }
+function hioTable() {
+  const all = [...S.difHio, ...S.difHioRev]; if (!all.length) return '';
+  const cli = S.dir === 'cli', rows = all.map(mv => { const d = mv.hioD, r = !mv.difHio;
+    return `<tr class="ln${r ? ' hio-rev' : ''}"><td class="mono">${esc(mv.fac)}</td><td><span class="prov">${esc(mv.prov)}</span></td><td class="c-fecha">${esc(mv.fecha)}</td><td class="num">${moneyH(d.hio)}</td><td class="num">${moneyH(d.pend)}</td><td class="num">${moneyH(d.pend - d.hio)}</td>
+      <td>${r ? `<span class="pill p-ok">Revisada</span> <button type="button" class="linkbtn" data-hio-rev="${esc(hioKey(mv))}">Volver a avisar</button>` : `<button type="button" class="btn" data-hio-rev="${esc(hioKey(mv))}">Ya lo revisé</button>`}</td></tr>`; }).join('');
+  return `<details open><summary>Pendiente distinto al de HIOFFICE (${plural(S.difHio.length, 'para revisar', 'para revisar')}${S.difHioRev.length ? ', ' + plural(S.difHioRev.length, 'revisada', 'revisadas') : ''})${tip(`Cuando ya miraste una factura en HIOFFICE y sabés cuál es el número correcto, tocá «Ya lo revisé»: deja de salir el aviso para esa factura en este navegador. Los números no cambian: la página sigue mostrando lo que dan los ${cli ? 'cobros' : 'pagos'} del extracto. Si en otro extracto cambian los importes de esa factura, el aviso vuelve a salir.`)}</summary>
+    <div class="tablewrap"><table class="ledger control"><thead><tr><th>Factura</th><th>${WHO('Proveedor o Cliente')}</th><th>Fecha</th><th class="num">Pendiente HIOFFICE</th><th class="num">Según el extracto</th><th class="num">Diferencia</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
 function renderVerif() {
   const C = S.checks;
   const icon = s => `<span class="ico ${s}" aria-hidden="true">${s === 'ok' ? '✓' : s === 'fail' ? '✗' : s === 'warn' ? '!' : 'i'}</span>`;
@@ -2174,7 +2192,7 @@ function renderVerif() {
   const pagos = S.lines.filter(L => L.cat === 'pago');
   const rows = pagos.map(L => { const k = C.per.get(L.id); return `<tr class="ln"><td class="ref">${esc(L.ref)}</td><td><span class="prov">${esc(L.prov)}</span></td><td class="num">${k.e.n}</td><td class="num">${moneyH(k.e.debe)}</td><td class="num">${moneyH(k.e.haber)}</td><td class="num">${moneyH(L.debe)}</td><td class="num">${moneyH(L.haber)}</td><td class="num">${moneyH(k.dif)}</td><td>${k.ok ? '<span class="pill p-ok">Cuadra</span>' : '<span class="pill p-fail">Revisar</span>'}</td></tr>`; }).join('');
   return hintHTML('verificacion') + `<div class="verif">
-    <ul class="checks">${items}</ul>
+    <ul class="checks">${items}</ul>${hioTable()}
     <details ${C.groupsOk ? '' : 'open'}><summary>Control pago por pago (${int(C.okGroups)} de ${int(C.nPagos)} cuadran)</summary>
       <div class="tablewrap"><table class="ledger control"><thead><tr><th>Pago</th><th>Proveedor o Cliente</th><th class="num">Filas</th><th class="num">Σ Debe filas</th><th class="num">Σ Haber filas</th><th class="num">Debe consolidado</th><th class="num">Haber consolidado</th><th class="num">Diferencia</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>
     </details>
@@ -3190,6 +3208,8 @@ function toggleIn(set, k, sel) { set.has(k) ? set.delete(k) : set.add(k); S.keep
 $('#view').addEventListener('click', e => {
   const hx = e.target.closest('[data-hint-x]');
   if (hx) { store.set('hint-oculto-' + hx.dataset.hintX, '1'); hx.closest('.hint').remove(); return; }
+  const hr = e.target.closest('[data-hio-rev]');
+  if (hr) { const rev = hioRev(), k = hr.dataset.hioRev; rev.has(k) ? rev.delete(k) : rev.add(k); store.set('hioffice-revisadas', JSON.stringify([...rev])); splitHio(); render(); return; }
   const pc = e.target.closest('[data-pend]');
   if (pc) { const k = pc.dataset.pend; S.pendOff.has(k) ? S.pendOff.delete(k) : S.pendOff.add(k); store.set('pendientes-ocultos', JSON.stringify([...S.pendOff].filter(k => k !== 'sinns'))); render(); return; }
   if (e.target.closest('[data-sal-add]')) { S.salDates.push(prevMonthEnd(S.salDates[0] || S.isoMax)); salFix(); render(); return; }
